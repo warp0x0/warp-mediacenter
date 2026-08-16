@@ -82,31 +82,111 @@ class _WarpDpadButtonState extends State<WarpDpadButton> {
                     widget.onSelect();
                   }
                 : null,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
+            child: _FocusSurface(
+              tokens: widget.tokens,
+              active: active,
+              focused: state.focused,
+              radius: radius,
               width: widget.width,
               height: widget.height,
               padding: widget.padding,
-              decoration: BoxDecoration(
-                color: active
-                    ? (widget.focusBackgroundColor ??
-                          Colors.white.withAlpha(26))
-                    : (widget.backgroundColor ?? Colors.white.withAlpha(13)),
-                borderRadius: BorderRadius.circular(radius),
-                border: Border.all(
-                  color: active
-                      ? (widget.focusBorderColor ?? WarpColors.accent)
-                      : (widget.borderColor ?? Colors.white.withAlpha(25)),
-                  width: state.focused ? widget.tokens.focusRingWidth : 1,
-                ),
-                boxShadow: active ? widget.focusBoxShadow : null,
-              ),
-              child: Center(child: child),
+              backgroundColor: widget.backgroundColor,
+              focusBackgroundColor: widget.focusBackgroundColor,
+              borderColor: widget.borderColor,
+              focusBorderColor: widget.focusBorderColor,
+              focusBoxShadow: widget.focusBoxShadow,
+              child: child,
             ),
           );
         },
         child: widget.child,
       ),
+    );
+  }
+}
+
+/// The focused/unfocused surface behind a [WarpDpadButton].
+///
+/// On TV this is a plain [Container] with no shadow: the focus state changes
+/// instantly and draws nothing but a flat fill and a border.
+///
+/// The reason is measured, not aesthetic. Every focus move repaints *two* of
+/// these — the one losing focus and the one gaining it — and with an implicit
+/// animation each of those is a 150ms tween running alongside the scroll that
+/// brings the new item into view. On a grid of 40+ cards on Android TV hardware
+/// that is enough to drop frames on every press, which reads as the D-pad
+/// itself being laggy. Glow (`focusBoxShadow`) compounds it: a blurred shadow
+/// is a separate, expensive raster pass, and it is the first thing to go.
+///
+/// The focus *indicator* stays — a thicker, accent-coloured border plus a
+/// brighter fill. Only its animation and its glow are dropped. Without any
+/// indicator there would be no way to tell what is selected, which is not a
+/// trade worth making for frame time.
+class _FocusSurface extends StatelessWidget {
+  const _FocusSurface({
+    required this.tokens,
+    required this.active,
+    required this.focused,
+    required this.radius,
+    required this.padding,
+    required this.child,
+    this.width,
+    this.height,
+    this.backgroundColor,
+    this.focusBackgroundColor,
+    this.borderColor,
+    this.focusBorderColor,
+    this.focusBoxShadow,
+  });
+
+  final WarpTokens tokens;
+  final bool active;
+  final bool focused;
+  final double radius;
+  final EdgeInsetsGeometry padding;
+  final Widget child;
+  final double? width;
+  final double? height;
+  final Color? backgroundColor;
+  final Color? focusBackgroundColor;
+  final Color? borderColor;
+  final Color? focusBorderColor;
+  final List<BoxShadow>? focusBoxShadow;
+
+  @override
+  Widget build(BuildContext context) {
+    final decoration = BoxDecoration(
+      color: active
+          ? (focusBackgroundColor ?? Colors.white.withAlpha(26))
+          : (backgroundColor ?? Colors.white.withAlpha(13)),
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(
+        color: active
+            ? (focusBorderColor ?? WarpColors.accent)
+            : (borderColor ?? Colors.white.withAlpha(25)),
+        width: focused ? tokens.focusRingWidth : 1,
+      ),
+      // No glow on TV, whatever the caller asked for.
+      boxShadow: (active && !tokens.isTV) ? focusBoxShadow : null,
+    );
+
+    if (tokens.isTV) {
+      return Container(
+        width: width,
+        height: height,
+        padding: padding,
+        decoration: decoration,
+        child: Center(child: child),
+      );
+    }
+
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 150),
+      width: width,
+      height: height,
+      padding: padding,
+      decoration: decoration,
+      child: Center(child: child),
     );
   }
 }

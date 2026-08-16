@@ -91,6 +91,15 @@ class _FakeAdapter implements HttpClientAdapter {
               _list('genre_27', 'Horror', group: 'genre'),
             ],
           },
+          {
+            'id': 'warp',
+            'label': 'My Library',
+            'kind': 'builtin',
+            'lists': [
+              _list('continue_watching', 'Continue Watching'),
+              _list('based_on_watched', 'Based on What You Watched'),
+            ],
+          },
           if (withPlugin)
             {
               'id': 'simkl-catalog',
@@ -112,6 +121,34 @@ class _FakeAdapter implements HttpClientAdapter {
             'active_plugin_id': null,
             'installed': withPlugin
                 ? [
+                    {
+                      'plugin_id': 'simkl-tracker',
+                      'category': 'tracker',
+                      'name': 'Simkl',
+                      'version': '1.0.0',
+                      'enabled': true,
+                      'exclusive': true,
+                      'has_settings': true,
+                      'auth_kind': 'custom',
+                      'icon': 'sync_outlined',
+                      'description': 'Simkl tracker',
+                      'capabilities': <String>[],
+                      'auth': {'required': true, 'connected': true},
+                    },
+                    {
+                      'plugin_id': 'tvdb-catalog',
+                      'category': 'catalog',
+                      'name': 'TheTVDB Catalogs',
+                      'version': '1.0.0',
+                      'enabled': true,
+                      'exclusive': false,
+                      'has_settings': true,
+                      'auth_kind': 'none',
+                      'icon': 'live_tv_outlined',
+                      'description': 'TheTVDB lists',
+                      'capabilities': ['catalog.lists', 'catalog.fetch'],
+                      'auth': {'required': false, 'connected': true},
+                    },
                     {
                       'plugin_id': 'simkl-catalog',
                       'category': 'catalog',
@@ -387,6 +424,47 @@ void main() {
       reason: 'the panel must show the saved configuration immediately',
     );
     expect(find.text('Trending Today'), findsNothing);
+  });
+
+  testWidgets('the picker does not offer the pinned My Library source', (
+    tester,
+  ) async {
+    await pumpSettings(tester, widgetCount: 6);
+    await openSection(tester, 'catalog');
+
+    // Open the picker on a configurable row.
+    expect(focusByLabel('catalog:configure:1'), isTrue);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+
+    expect(
+      find.text('TMDb'),
+      findsWidgets,
+      reason: 'the picker should be open with its source tabs',
+    );
+    expect(
+      find.text('My Library'),
+      findsNothing,
+      reason:
+          'Continue Watching is pinned as row 1, so its source has nothing '
+          'selectable to offer',
+    );
+  });
+
+  testWidgets('sidebar labels every plugin as <service>-<kind>', (
+    tester,
+  ) async {
+    await pumpSettings(tester, withPlugin: true);
+
+    // A catalog plugin reads as "<service>-Catalogs", hyphenated, with the
+    // plugin's own trailing "Catalogs" collapsed rather than repeated.
+    expect(find.text('Simkl-Catalogs'), findsOneWidget);
+    expect(find.text('TheTVDB-Catalogs'), findsOneWidget);
+    expect(find.text('Simkl Catalogs'), findsNothing);
+    expect(find.text('TheTVDB Catalogs'), findsNothing);
+
+    // The same service's tracker stays distinguishable beside its catalog.
+    expect(find.text('Simkl-Tracker'), findsOneWidget);
   });
 
   testWidgets('an installed catalog plugin gets its own sidebar section', (

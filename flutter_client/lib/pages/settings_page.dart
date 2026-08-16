@@ -39,8 +39,15 @@ bool _isTvScaled(BuildContext context) {
   return media.size.width > logicalViewportWidth * 1.2;
 }
 
+/// How long the scroll that reveals a newly focused control should take.
+///
+/// Zero on TV. The reveal runs on every single D-pad press, concurrently with
+/// the focus repaint, and an animated scroll on TV hardware is the difference
+/// between a press landing immediately and a press that visibly catches up.
+/// Jumping is not a downgrade here: the item is already adjacent, so there is
+/// no spatial context for the animation to convey.
 Duration _settingsFocusDuration(BuildContext context) => _isTvScaled(context)
-    ? const Duration(milliseconds: 100)
+    ? Duration.zero
     : const Duration(milliseconds: 160);
 
 Duration _settingsScrollDuration(BuildContext context) => _isTvScaled(context)
@@ -199,6 +206,46 @@ IconData _pluginIcon(String? name) => switch (name) {
   _ => Icons.extension_outlined,
 };
 
+/// How each plugin category is named in the sidebar.
+///
+/// Plural for catalog because one plugin publishes many lists; singular
+/// elsewhere because a plugin is one tracker, one provider, one skin.
+const _pluginSectionSuffix = <String, String>{
+  'tracker': 'Tracker',
+  'catalog': 'Catalogs',
+  'provider': 'Provider',
+  'skin': 'Skin',
+};
+
+/// Sidebar label for a plugin's own settings page: `<service>-<Kind>`.
+///
+/// A plugin is suffixed with its kind — "Simkl-Tracker", "Simkl-Catalogs" — so
+/// the entry says what the plugin *is* rather than just carrying a brand name,
+/// which reads as ambiguous sitting between built-ins like Catalog and
+/// Connection. It also disambiguates one service shipping several plugins: with
+/// both installed, Simkl appears once as a tracker and once as a catalog.
+///
+/// Derived from the plugin's declared category, so every plugin gets it without
+/// the host knowing anything about the particular one.
+///
+/// Any kind word already trailing the plugin's own name is stripped first, so
+/// "Simkl Catalogs" becomes "Simkl-Catalogs" rather than
+/// "Simkl Catalogs-Catalogs" — the plugin names itself however it likes and the
+/// sidebar still reads consistently.
+String _pluginSectionLabel(PluginSummary plugin) {
+  final suffix = _pluginSectionSuffix[plugin.category];
+  if (suffix == null) return plugin.name;
+
+  // Category ids are plain lowercase words, so they need no regex escaping.
+  final trailingKind = RegExp(
+    r'[\s\-_]*' + plugin.category + r's?$',
+    caseSensitive: false,
+  );
+  final service = plugin.name.replaceAll(trailingKind, '').trim();
+
+  return service.isEmpty ? suffix : '$service-$suffix';
+}
+
 /// Builtins plus one page per installed plugin that declares a settings UI.
 ///
 /// Plugin pages sit directly after the Plugins browser, so the browser and the
@@ -213,7 +260,7 @@ List<_SectionMeta> _buildSections(List<PluginSummary> plugins) {
       _SectionMeta(
         'plugin:${plugin.pluginId}',
         _pluginIcon(plugin.icon),
-        plugin.name,
+        _pluginSectionLabel(plugin),
         plugin.description ?? '${plugin.category} plugin',
         kind: _SectionKind.pluginConfig,
         pluginId: plugin.pluginId,
@@ -3135,6 +3182,14 @@ class _CatalogDialogPosition {
 /// the legacy Trakt integration and every enabled catalog plugin all contribute
 /// to. Nothing about a source is compiled in here, which is the whole point:
 /// installing a catalog plugin adds a tab and its lists with no client change.
+/// Catalog sources the picker does not offer.
+///
+/// `warp` publishes Continue Watching, which is now pinned as row 1 and cannot
+/// be chosen, so a tab holding it would be a tab of things you cannot pick.
+/// The source itself stays registered — the pinned row still fetches from it —
+/// it is only hidden from this menu.
+const _kHiddenPickerSources = {'warp'};
+
 class _ConfigureWidgetDialog extends ConsumerStatefulWidget {
   final int widgetIndex;
   final String mediaType; // 'movies' | 'shows'
@@ -3209,7 +3264,9 @@ class _ConfigureWidgetDialogState
     final wire = _wireMediaType;
     return [
       for (final source in defs.sources)
-        if (source.lists.any((l) => l.mediaTypes.contains(wire))) source,
+        if (!_kHiddenPickerSources.contains(source.id) &&
+            source.lists.any((l) => l.mediaTypes.contains(wire)))
+          source,
     ];
   }
 
@@ -3590,6 +3647,7 @@ class _ConfigureWidgetDialogState
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final modalScale = MediaQuery.textScalerOf(context).scale(1);
+    final isTv = widget.t.isTV;
     final defsAsync = ref.watch(catalogDefinitionsProvider);
     final defs = defsAsync.asData?.value ?? const CatalogDefinitions();
 
@@ -3631,16 +3689,22 @@ class _ConfigureWidgetDialogState
               ),
               child: Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1A1A24),
+                  color: const Color(0xFF15151E),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withAlpha(20)),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withAlpha(180),
-                      blurRadius: 40,
-                      spreadRadius: 4,
-                    ),
-                  ],
+                  border: Border.all(color: Colors.white.withAlpha(isTv ? 46 : 20)),
+                  // A 40px-blur drop shadow is a full extra raster pass behind
+                  // a full-screen modal, repeated every frame the grid scrolls.
+                  // Dropped on TV; the modal already reads as a layer thanks to
+                  // the dimmed barrier and its border.
+                  boxShadow: isTv
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withAlpha(180),
+                            blurRadius: 40,
+                            spreadRadius: 4,
+                          ),
+                        ],
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -3691,10 +3755,14 @@ class _ConfigureWidgetDialogState
                                   ),
                                 ),
                                 Text(
-                                  '${widget.mediaType == 'movies' ? 'Movie' : 'Show'} catalog — click any source to assign it',
+                                  '${widget.mediaType == 'movies' ? 'Movie' : 'Show'} catalog — pick any list to assign it',
                                   style: TextStyle(
-                                    color: Colors.white.withAlpha(180),
-                                    fontSize: 12,
+                                    // Near-solid: this sits on the accent
+                                    // gradient and was the least legible line
+                                    // in the modal from across a room.
+                                    color: Colors.white.withAlpha(235),
+                                    fontSize: isTv ? 14 : 12,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                 ),
                               ],
@@ -3777,8 +3845,8 @@ class _ConfigureWidgetDialogState
                                             '${widget.mediaType == 'movies' ? 'movies' : 'shows'}.',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    color: Colors.white.withAlpha(120),
-                                    fontSize: 13,
+                                    color: Colors.white.withAlpha(210),
+                                    fontSize: isTv ? 15 : 13,
                                   ),
                                 ),
                               ),
@@ -3813,10 +3881,16 @@ class _ConfigureWidgetDialogState
                                                 child: Text(
                                                   '$label(${items.length})',
                                                   style: TextStyle(
-                                                    color: Colors.white
-                                                        .withAlpha(100),
-                                                    fontSize: 11,
-                                                    fontWeight: FontWeight.w600,
+                                                    // Group headers are the
+                                                    // scan targets when hunting
+                                                    // for a genre; at alpha 100
+                                                    // they vanished at TV
+                                                    // viewing distance.
+                                                    color: const Color(
+                                                      0xFF6FD8F5,
+                                                    ),
+                                                    fontSize: isTv ? 13 : 11,
+                                                    fontWeight: FontWeight.w700,
                                                     letterSpacing: 1.1,
                                                   ),
                                                 ),
@@ -3938,11 +4012,11 @@ class _SourceTab extends StatelessWidget {
         onSelect: onSelect,
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
         backgroundColor: isActive
-            ? const Color(0xFF0DB2E2).withAlpha(30)
-            : Colors.white.withAlpha(8),
+            ? const Color(0xFF0DB2E2).withAlpha(52)
+            : Colors.white.withAlpha(t.isTV ? 20 : 8),
         borderColor: isActive
-            ? const Color(0xFF0DB2E2).withAlpha(100)
-            : Colors.white.withAlpha(15),
+            ? const Color(0xFF0DB2E2).withAlpha(190)
+            : Colors.white.withAlpha(t.isTV ? 46 : 15),
         borderRadius: 10,
         child: Text(
           label,
@@ -3950,9 +4024,13 @@ class _SourceTab extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            color: isActive ? const Color(0xFF0DB2E2) : Colors.white.withAlpha(120),
-            fontSize: 13,
-            fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
+            // An inactive tab still has to be readable — it is how you know
+            // which other sources exist.
+            color: isActive
+                ? const Color(0xFF7FE0FA)
+                : Colors.white.withAlpha(t.isTV ? 190 : 120),
+            fontSize: t.isTV ? 15 : 13,
+            fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
           ),
         ),
       ),
@@ -3987,12 +4065,14 @@ class _CatalogCard extends StatelessWidget {
       onDirection: onDirection,
       onSelect: onTap,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      // Firmer fills and borders than the desktop defaults: at TV distance the
+      // old alpha-8 fill on alpha-15 border made a card's edges guesswork.
       backgroundColor: isSelected
-          ? const Color(0xFF0DB2E2).withAlpha(30)
-          : Colors.white.withAlpha(8),
+          ? const Color(0xFF0DB2E2).withAlpha(48)
+          : Colors.white.withAlpha(t.isTV ? 20 : 8),
       borderColor: isSelected
-          ? const Color(0xFF0DB2E2).withAlpha(120)
-          : Colors.white.withAlpha(15),
+          ? const Color(0xFF0DB2E2).withAlpha(190)
+          : Colors.white.withAlpha(t.isTV ? 46 : 15),
       borderRadius: 10,
       child: SizedBox(
         width: double.infinity,
@@ -4021,11 +4101,13 @@ class _CatalogCard extends StatelessWidget {
                   Text(
                     def.title,
                     style: TextStyle(
+                      // A lighter accent than the fill colour: 0xFF0DB2E2 on a
+                      // dark card is well under the contrast a TV needs.
                       color: isSelected
-                          ? const Color(0xFF0DB2E2)
+                          ? const Color(0xFF7FE0FA)
                           : Colors.white,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
+                      fontSize: t.isTV ? 15 : 13,
+                      fontWeight: FontWeight.w700,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -4036,8 +4118,8 @@ class _CatalogCard extends StatelessWidget {
                     // not write one for every list it publishes.
                     def.description ?? '',
                     style: TextStyle(
-                      color: Colors.white.withAlpha(100),
-                      fontSize: 11,
+                      color: Colors.white.withAlpha(t.isTV ? 185 : 100),
+                      fontSize: t.isTV ? 12 : 11,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

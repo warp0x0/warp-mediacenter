@@ -87,13 +87,24 @@ class WarpApp extends ConsumerWidget {
       theme: WarpTheme.build(tokens),
       routerConfig: router,
       builder: (context, child) {
+        final isTv = density == UiDensity.tv;
         final dpadWrapped = Dpad.wrap(
           // Page/dialog-level handlers own Back/Escape. The root dpad has no
           // onBack callback, so mapping these keys here can preempt focused
           // text fields and route-specific shortcuts.
           keySet: const DpadKeySet(back: []),
+          // dpad runs its own `ensureVisible` on every focus change, and several
+          // of our screens run one too. On TV that is two animated scrolls
+          // competing on every single press — the grid in the catalog picker
+          // made it obvious. Zero here leaves exactly one instant reveal.
+          theme: isTv
+              ? const DpadThemeData(
+                  scrollDuration: Duration.zero,
+                  scrollCurve: Curves.linear,
+                )
+              : null,
         )(context, child);
-        if (density != UiDensity.tv) return dpadWrapped;
+        if (!isTv) return dpadWrapped;
         return _TvViewportScale(child: dpadWrapped);
       },
     );
