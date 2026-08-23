@@ -49,7 +49,20 @@ typedef TabDownHandler = bool Function();
 
 class TabBarFocusRegistry {
   final _nodes = <String, FocusNode>{}; // keyed by route path, e.g. '/', '/shows'
-  final _onDown = <String, TabDownHandler>{};
+
+  // ── Why Down handlers are a stack, not one entry per route ─────────────────
+  //
+  // A route's pill is shared with everything pushed on top of it. The catalog
+  // browse page is a child of '/', so it uses the Movies pill — and with a
+  // single entry per route, Down from that pill ran *MoviesPage's* handler and
+  // focused the page underneath the one the user was looking at. Focus landed
+  // on a row of a page that was not on screen, which then rebuilt and threw.
+  //
+  // Stacking makes the innermost route win for as long as it is mounted, and
+  // makes its removal restore the parent's handler rather than leaving the
+  // route with none — which a plain `remove` did, since the child's
+  // registration had already overwritten the parent's.
+  final _onDown = <String, List<TabDownHandler>>{};
 
   void register(String route, FocusNode node) => _nodes[route] = node;
 
@@ -64,15 +77,28 @@ class TabBarFocusRegistry {
   /// [handler] runs when Down is pressed while [route]'s tab pill has focus.
   /// Return true once the page has taken over placing focus itself (even if
   /// asynchronously); return false to fall through to default spatial nav.
+  ///
+  /// The most recently registered handler for a route wins, so a pushed child
+  /// route takes Down over from its parent for as long as it is mounted.
   void registerOnDown(String route, TabDownHandler handler) =>
-      _onDown[route] = handler;
+      _onDown.putIfAbsent(route, () => <TabDownHandler>[]).add(handler);
 
-  /// Drops [route]'s handler only if it is still [handler].
+  /// Drops [handler] from [route]'s stack, wherever in it that handler sits.
+  ///
+  /// Removal is by identity and not restricted to the top of the stack:
+  /// dispose order is not guaranteed to be the reverse of registration, and
+  /// popping blindly would discard a live page's handler.
   void unregisterOnDown(String route, TabDownHandler handler) {
-    if (identical(_onDown[route], handler)) _onDown.remove(route);
+    final stack = _onDown[route];
+    if (stack == null) return;
+    stack.removeWhere((h) => identical(h, handler));
+    if (stack.isEmpty) _onDown.remove(route);
   }
 
-  TabDownHandler? onDownFor(String route) => _onDown[route];
+  TabDownHandler? onDownFor(String route) {
+    final stack = _onDown[route];
+    return (stack == null || stack.isEmpty) ? null : stack.last;
+  }
 }
 
 final tabBarFocusRegistryProvider = Provider<TabBarFocusRegistry>(

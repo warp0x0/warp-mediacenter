@@ -69,6 +69,11 @@ MEDIA_TYPES: tuple[str, ...] = ("movie", "show")
 #: Fallback page size when a list does not declare one.
 DEFAULT_PAGE_SIZE = 20
 
+#: Entries per page when browsing a directory.  Larger than a media page because
+#: these are one-line rows, not cards, and a user scanning for a named list wants
+#: as few pages to walk as possible.
+DEFAULT_DIRECTORY_PAGE_SIZE = 50
+
 
 class CatalogAction:
     """Action names the host dispatches to a catalog plugin."""
@@ -82,6 +87,11 @@ class CatalogAction:
 
     #: Fetch one page of one list.
     FETCH = "catalog.fetch"
+
+    #: Browse one page of a *directory* — a list of lists.  Dispatched only for
+    #: defs that set ``directory``, and never mixed with ``FETCH``: one returns
+    #: descriptors the user picks between, the other returns media.
+    DIRECTORY = "catalog.directory"
 
     CACHE_CLEAR = "catalog.cache.clear"
 
@@ -99,6 +109,10 @@ class CatalogCapability:
     #: Declared when ``catalog.fetch`` honours ``page`` > 1.  Without it the host
     #: never asks for a second page, whatever a list def claims.
     PAGINATE = "catalog.paginate"
+    #: Declared when the plugin answers ``catalog.directory``.  A def marked
+    #: ``directory`` is ignored by the picker unless this is present, so a
+    #: plugin cannot advertise a directory it has no handler for.
+    DIRECTORY = "catalog.directory"
     #: Defined so plugins and future host versions agree on the name.  The host
     #: does not dispatch search yet — unified search still runs host-side.
     SEARCH = "catalog.search"
@@ -108,6 +122,7 @@ class CatalogCapability:
 ACTION_CAPABILITY: Dict[str, str] = {
     CatalogAction.LISTS: CatalogCapability.LISTS,
     CatalogAction.FETCH: CatalogCapability.FETCH,
+    CatalogAction.DIRECTORY: CatalogCapability.DIRECTORY,
 }
 
 
@@ -189,6 +204,18 @@ class CatalogListDef:
     #: destructive: Continue Watching sorted by recency is the whole point of
     #: the row, and a "recently added" list shuffled is just a random list.
     preserve_order: bool = False
+    #: This def is a *directory* of lists, not a list of media.
+    #:
+    #: Selecting it in the picker opens a second modal that browses it via
+    #: ``catalog.directory``; the entry the user picks contributes its ``params``
+    #: to the saved row.  ``catalog.fetch`` is never called with the bare def —
+    #: it is always called with a selection merged in.
+    #:
+    #: A directory def must *declare* the param keys its entries will supply
+    #: (``params={"list_id": None}``), because ``CatalogService._resolve_params``
+    #: keeps a supplied key only if the def already names it.  Omit that and the
+    #: user's choice is silently dropped on the way to fetch.
+    directory: bool = False
     #: Opaque to the host: stored in the widget config, handed back on fetch.
     params: Dict[str, Any] = field(default_factory=dict)
     sort_hint: Optional[str] = None
@@ -222,6 +249,7 @@ class CatalogListDef:
             supports_pagination=bool(data.get("supports_pagination", False)),
             page_size=page_size,
             preserve_order=bool(data.get("preserve_order", False)),
+            directory=bool(data.get("directory", False)),
             params=_clean_params(data.get("params")),
             sort_hint=(str(data["sort_hint"]) if data.get("sort_hint") else None),
         )
@@ -240,6 +268,8 @@ class CatalogListDef:
         }
         if self.preserve_order:
             payload["preserve_order"] = True
+        if self.directory:
+            payload["directory"] = True
         if self.description:
             payload["description"] = self.description
         if self.params:
@@ -405,6 +435,128 @@ def parse_catalog_page(data: Mapping[str, Any]) -> CatalogPage:
     )
 
 
+@dataclass
+class DirectoryEntry:
+    """One row in a directory — a list the user can choose, not a piece of media.
+
+    Deliberately not a ``CatalogListDef``.  A def is something the plugin
+    publishes and the host caches; an entry is discovered at browse time, exists
+    only for as long as the modal is open, and contributes nothing but its
+    ``params`` to the saved row.  Conflating them would put thousands of
+    transient entries into the cached definitions payload, which is the exact
+    problem the directory action exists to avoid.
+    """
+
+    id: str
+    title: str
+    subtitle: Optional[str] = None
+    media_types: List[str] = field(default_factory=lambda: list(MEDIA_TYPES))
+    #: Merged over the def's params when the user picks this entry.
+    params: Dict[str, Any] = field(default_factory=dict)
+    item_count: Optional[int] = None
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "DirectoryEntry":
+        if not isinstance(data, Mapping):
+            raise ValueError("Directory entry must be an object")
+        entry_id = str(data.get("id") or "").strip()
+        if not entry_id:
+            raise ValueError("Directory entry is missing 'id'")
+
+        return cls(
+            id=entry_id,
+            title=str(data.get("title") or entry_id),
+            subtitle=(str(data["subtitle"]) if data.get("subtitle") else None),
+            media_types=_clean_media_types(data.get("media_types")),
+            params=_clean_params(data.get("params")),
+            item_count=_try_int(data.get("item_count")),
+        )
+
+    def as_dict(self) -> Dict[str, Any]:
+        payload: Dict[str, Any] = {
+            "id": self.id,
+            "title": self.title,
+            "media_types": list(self.media_types),
+            "params": dict(self.params),
+        }
+        if self.subtitle:
+            payload["subtitle"] = self.subtitle
+        if self.item_count is not None:
+            payload["item_count"] = int(self.item_count)
+        return payload
+
+
+@dataclass
+class DirectoryPage:
+    """A ``catalog.directory`` response, parsed.
+
+    ``has_more`` is read strictly, for the same reason ``CatalogPage`` reads it
+    strictly: a plugin that omits it gets ``False``, because a short page the
+    user can see is a better failure than a browse loop they cannot stop.
+    """
+
+    entries: List[DirectoryEntry] = field(default_factory=list)
+    page: int = 1
+    has_more: bool = False
+    total: Optional[int] = None
+
+
+def parse_directory_page(data: Mapping[str, Any]) -> DirectoryPage:
+    """Read a ``catalog.directory`` response body.
+
+    A malformed entry is skipped rather than failing the page — one bad
+    descriptor should cost the user that one row in the browser, not the whole
+    directory.
+    """
+
+    if not isinstance(data, Mapping):
+        return DirectoryPage()
+
+    raw_entries = data.get("entries")
+    entries: List[DirectoryEntry] = []
+    seen: set[str] = set()
+    if isinstance(raw_entries, (list, tuple)):
+        for raw in raw_entries:
+            try:
+                entry = DirectoryEntry.from_dict(raw)
+            except (ValueError, TypeError):
+                continue
+            # Duplicate ids would make the user's pick ambiguous; first wins.
+            if entry.id in seen:
+                continue
+            seen.add(entry.id)
+            entries.append(entry)
+
+    page = _try_int(data.get("page")) or 1
+    total = _try_int(data.get("total"))
+    if total is not None and total < 0:
+        total = None
+
+    return DirectoryPage(
+        entries=entries,
+        page=page if page >= 1 else 1,
+        has_more=bool(data.get("has_more", False)),
+        total=total,
+    )
+
+
+def directory_payload(
+    directory_id: str,
+    *,
+    media_type: str,
+    page: int = 1,
+    page_size: int = DEFAULT_DIRECTORY_PAGE_SIZE,
+) -> Dict[str, Any]:
+    """Build the ``catalog.directory`` payload — one construction site, host-side."""
+
+    return {
+        "directory_id": str(directory_id),
+        "media_type": str(media_type),
+        "page": max(1, int(page)),
+        "page_size": max(1, int(page_size)),
+    }
+
+
 def fetch_payload(
     list_id: str,
     *,
@@ -431,6 +583,7 @@ def lists_as_dicts(defs: Sequence[CatalogListDef]) -> List[Dict[str, Any]]:
 __all__ = [
     "ACTION_CAPABILITY",
     "CATALOG_GROUPS",
+    "DEFAULT_DIRECTORY_PAGE_SIZE",
     "DEFAULT_PAGE_SIZE",
     "GROUP_DECADE",
     "GROUP_DISCOVER",
@@ -444,9 +597,13 @@ __all__ = [
     "CatalogItem",
     "CatalogListDef",
     "CatalogPage",
+    "DirectoryEntry",
+    "DirectoryPage",
+    "directory_payload",
     "fetch_payload",
     "lists_as_dicts",
     "parse_catalog_items",
     "parse_catalog_lists",
     "parse_catalog_page",
+    "parse_directory_page",
 ]

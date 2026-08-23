@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:warp_mediacenter_client/api/api_client.dart';
 import 'package:warp_mediacenter_client/main.dart';
+import 'package:warp_mediacenter_client/theme/warp_tokens.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // D-pad traversal on the Settings page, driven by real arrow keys against the
@@ -53,6 +54,18 @@ class _FakeAdapter implements HttpClientAdapter {
   int widgetCount;
   bool withPlugin;
 
+  /// Every request the app made, as "METHOD path".  A mutation that never
+  /// leaves the client is indistinguishable on screen from one that failed
+  /// upstream, so the only honest assertion is whether the call was issued.
+  final List<String> requests = <String>[];
+
+  /// Latency for mutations.  Zero is the *unrealistic* case: it lets a
+  /// pending-state rebuild resolve inside one microtask, so a control that
+  /// vanishes while its request is in flight never renders as missing and a
+  /// focus loss caused by that gap cannot be observed.  Real hardware always
+  /// has this gap.
+  Duration mutationDelay = Duration.zero;
+
   @override
   Future<ResponseBody> fetch(
     RequestOptions options,
@@ -60,6 +73,10 @@ class _FakeAdapter implements HttpClientAdapter {
     Future<void>? cancelFuture,
   ) async {
     final path = options.path;
+    requests.add('${options.method} $path');
+    if (options.method != 'GET' && mutationDelay > Duration.zero) {
+      await Future<void>.delayed(mutationDelay);
+    }
     Object payload = <String, dynamic>{};
 
     if (path == '/api/v1/settings/widgets') {
@@ -89,6 +106,11 @@ class _FakeAdapter implements HttpClientAdapter {
               _list('list_0', 'List 0'),
               _list('list_1', 'List 1'),
               _list('genre_27', 'Horror', group: 'genre'),
+              {
+                ..._list('curated', 'Curated Lists'),
+                'directory': true,
+                'params': {'list_id': null},
+              },
             ],
           },
           {
@@ -111,8 +133,64 @@ class _FakeAdapter implements HttpClientAdapter {
         ],
       };
     } else if (path == '/api/v1/plugins/categories') {
+      // The real shape: four categories, most of them empty, and the catalog
+      // plugins grouped under `catalog` rather than all in one bucket. The
+      // empty categories are not filler — each still renders a header and an
+      // Install button, so they are rows the D-pad has to cross to reach the
+      // plugins below them.
+      Map<String, dynamic> plugin(
+        String id,
+        String category,
+        String name, {
+        required String icon,
+        String authKind = 'none',
+        bool exclusive = false,
+      }) => {
+        'plugin_id': id,
+        'category': category,
+        'name': name,
+        'version': '1.0.0',
+        'enabled': true,
+        'exclusive': exclusive,
+        'has_settings': true,
+        'auth_kind': authKind,
+        'icon': icon,
+        'description': '$name description',
+        'capabilities': const <String>[],
+        'auth': authKind == 'none'
+            ? {'required': false, 'connected': true}
+            : {'required': true, 'connected': true},
+      };
+
       payload = {
         'categories': [
+          {
+            'id': 'tracker',
+            'label': 'Trackers',
+            'description': 'Watch state',
+            'exclusive': true,
+            'active_plugin_id': withPlugin ? 'simkl-tracker' : null,
+            'installed': withPlugin
+                ? [
+                    plugin(
+                      'simkl-tracker',
+                      'tracker',
+                      'Simkl',
+                      icon: 'sync_outlined',
+                      authKind: 'custom',
+                      exclusive: true,
+                    ),
+                  ]
+                : <Map<String, dynamic>>[],
+          },
+          {
+            'id': 'provider',
+            'label': 'Providers',
+            'description': 'Stream sources',
+            'exclusive': false,
+            'active_plugin_id': null,
+            'installed': <Map<String, dynamic>>[],
+          },
           {
             'id': 'catalog',
             'label': 'Catalogs',
@@ -121,52 +199,63 @@ class _FakeAdapter implements HttpClientAdapter {
             'active_plugin_id': null,
             'installed': withPlugin
                 ? [
-                    {
-                      'plugin_id': 'simkl-tracker',
-                      'category': 'tracker',
-                      'name': 'Simkl',
-                      'version': '1.0.0',
-                      'enabled': true,
-                      'exclusive': true,
-                      'has_settings': true,
-                      'auth_kind': 'custom',
-                      'icon': 'sync_outlined',
-                      'description': 'Simkl tracker',
-                      'capabilities': <String>[],
-                      'auth': {'required': true, 'connected': true},
-                    },
-                    {
-                      'plugin_id': 'tvdb-catalog',
-                      'category': 'catalog',
-                      'name': 'TheTVDB Catalogs',
-                      'version': '1.0.0',
-                      'enabled': true,
-                      'exclusive': false,
-                      'has_settings': true,
-                      'auth_kind': 'none',
-                      'icon': 'live_tv_outlined',
-                      'description': 'TheTVDB lists',
-                      'capabilities': ['catalog.lists', 'catalog.fetch'],
-                      'auth': {'required': false, 'connected': true},
-                    },
-                    {
-                      'plugin_id': 'simkl-catalog',
-                      'category': 'catalog',
-                      'name': 'Simkl Catalogs',
-                      'version': '1.0.0',
-                      'enabled': true,
-                      'exclusive': false,
-                      'has_settings': true,
-                      'auth_kind': 'none',
-                      'icon': 'grid_view_outlined',
-                      'description': 'Simkl lists',
-                      'capabilities': ['catalog.lists', 'catalog.fetch'],
-                      'auth': {'required': false, 'connected': true},
-                    },
+                    plugin(
+                      'mdblist-catalog',
+                      'catalog',
+                      'MDBList Catalogs',
+                      icon: 'list_alt_outlined',
+                    ),
+                    plugin(
+                      'simkl-catalog',
+                      'catalog',
+                      'Simkl Catalogs',
+                      icon: 'grid_view_outlined',
+                    ),
+                    plugin(
+                      'tvdb-catalog',
+                      'catalog',
+                      'TheTVDB Catalogs',
+                      icon: 'live_tv_outlined',
+                    ),
                   ]
                 : <Map<String, dynamic>>[],
           },
+          {
+            'id': 'skin',
+            'label': 'Skins',
+            'description': 'Appearance',
+            'exclusive': true,
+            'active_plugin_id': null,
+            'installed': <Map<String, dynamic>>[],
+          },
         ],
+      };
+    } else if (path.contains('/directory/')) {
+      payload = {
+        'source': 'tmdb',
+        'directory_id': 'curated',
+        'entries': [
+          {
+            'id': '97710',
+            'title': 'A24',
+            'subtitle': 'vancityguy · 181 items',
+            'media_types': ['movie', 'show'],
+            'params': {'list_id': 97710},
+            'item_count': 181,
+          },
+          {
+            'id': '121077',
+            'title': 'Psychological Thrillers',
+            'subtitle': 'w2dwave · 199 items',
+            'media_types': ['movie', 'show'],
+            'params': {'list_id': 121077},
+            'item_count': 199,
+          },
+        ],
+        'count': 2,
+        'page': 1,
+        'has_more': false,
+        'total': 2,
       };
     } else if (path.startsWith('/api/v1/catalog/')) {
       payload = {
@@ -195,20 +284,25 @@ String? _focusLabel() => FocusManager.instance.primaryFocus?.debugLabel;
 
 void main() {
   late ProviderContainer container;
+  late _FakeAdapter adapter;
 
   Future<void> pumpSettings(
     WidgetTester tester, {
     int widgetCount = 6,
     bool withPlugin = false,
+    UiDensity density = UiDensity.desktop,
   }) async {
     final client = ApiClient('http://test.local');
-    client.dio.httpClientAdapter = _FakeAdapter(
-      widgetCount: widgetCount,
-      withPlugin: withPlugin,
-    );
+    adapter = _FakeAdapter(widgetCount: widgetCount, withPlugin: withPlugin);
+    client.dio.httpClientAdapter = adapter;
 
     container = ProviderContainer(
-      overrides: [apiClientProvider.overrideWithValue(client)],
+      overrides: [
+        apiClientProvider.overrideWithValue(client),
+        // The device this ships to is always TV density, and that branch takes
+        // different code in the focus surface and the app-level dpad theme.
+        uiDensityProvider.overrideWith(() => UiDensityNotifier(density)),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -426,6 +520,122 @@ void main() {
     expect(find.text('Trending Today'), findsNothing);
   });
 
+  /// Open the picker on a configurable row and land on its card grid.
+  Future<void> openPicker(WidgetTester tester) async {
+    expect(focusByLabel('catalog:configure:1'), isTrue);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+  }
+
+  testWidgets('the focused Movies tab shows a ring against its own fill', (
+    tester,
+  ) async {
+    await pumpSettings(tester, widgetCount: 6);
+    await openSection(tester, 'catalog');
+
+    // Arrive on the pre-selected Movies tab the way Right-from-sidebar does.
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(_focusLabel(), 'Settings/catalog:movies');
+
+    // Find the decorated surface behind the focused tab's label.
+    final decorated = tester
+        .widgetList<Container>(
+          find.ancestor(
+            of: find.text('Movies'),
+            matching: find.byType(Container),
+          ),
+        )
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .where((d) => d.border != null)
+        .toList();
+    expect(decorated, isNotEmpty, reason: 'the tab must draw a border');
+
+    final decoration = decorated.first;
+    final ring = (decoration.border as Border).top.color;
+    final fill = decoration.color;
+
+    // The whole bug: the selected tab's fill is the accent colour, and the
+    // ring defaulted to that same accent — drawn, but invisible. A ring the
+    // same colour as what it sits on is not a focus indicator.
+    expect(
+      ring,
+      isNot(equals(fill)),
+      reason: 'the focus ring must contrast with the fill underneath it',
+    );
+  });
+
+  testWidgets('a directory def opens a second modal instead of closing', (
+    tester,
+  ) async {
+    await pumpSettings(tester, widgetCount: 6);
+    await openSection(tester, 'catalog');
+    await openPicker(tester);
+
+    expect(find.text('Curated Lists'), findsWidgets);
+    await tester.tap(find.text('Curated Lists').first, warnIfMissed: false);
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    // The nested modal is up, listing entries...
+    expect(
+      find.text('A24'),
+      findsOneWidget,
+      reason: 'the directory browser must list the source\'s entries',
+    );
+    // ...and the outer picker is still mounted underneath, not popped.
+    expect(
+      find.text('TMDb'),
+      findsWidgets,
+      reason: 'the outer picker stays open beneath the directory browser',
+    );
+  });
+
+  testWidgets('D-pad walks the directory entries', (tester) async {
+    await pumpSettings(tester, widgetCount: 6);
+    await openSection(tester, 'catalog');
+    await openPicker(tester);
+
+    await tester.tap(find.text('Curated Lists').first, warnIfMissed: false);
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    // Autofocus lands on the first entry; Down reaches the second.
+    expect(_focusLabel(), 'CatalogDirectoryEntry-0');
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(_focusLabel(), 'CatalogDirectoryEntry-1');
+    // Past the last entry sits the close button — no `has_more`, so no
+    // Load More row in the grid.
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(_focusLabel(), 'CatalogDirectoryClose');
+    await press(tester, LogicalKeyboardKey.arrowUp);
+    expect(_focusLabel(), 'CatalogDirectoryEntry-1');
+  });
+
+  testWidgets('picking a directory entry writes its params into the row', (
+    tester,
+  ) async {
+    await pumpSettings(tester, widgetCount: 6);
+    await openSection(tester, 'catalog');
+    await openPicker(tester);
+
+    await tester.tap(find.text('Curated Lists').first, warnIfMissed: false);
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.tap(find.text('A24'), warnIfMissed: false);
+    for (var i = 0; i < 14; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    // Both modals are gone and the row carries the *entry's* name, not the
+    // bucket's — proof the selection travelled back out through both layers.
+    expect(find.text('A24'), findsOneWidget);
+    expect(find.text('Curated Lists'), findsNothing);
+  });
+
   testWidgets('the picker does not offer the pinned My Library source', (
     tester,
   ) async {
@@ -478,6 +688,215 @@ void main() {
       reason:
           'a catalog plugin declaring settings must appear in the sidebar '
           'with no client-side change',
+    );
+  });
+
+  // ── Plugins panel ───────────────────────────────────────────────────────
+  //
+  // Disable and Remove are the two controls that can leave a user stuck with a
+  // plugin they cannot get rid of, and neither shows anything on screen when it
+  // silently does nothing. Asserting the HTTP call was issued is the only check
+  // that distinguishes "did not fire" from "fired and the row looks the same".
+
+  testWidgets('Select on a plugin toggle issues the disable call', (
+    tester,
+  ) async {
+    await pumpSettings(tester, withPlugin: true);
+    await openSection(tester, 'plugins');
+
+    expect(
+      focusByLabel('plugins:catalog:row:simkl-catalog'),
+      isTrue,
+      reason: 'the enable/disable toggle must be rendered and focusable',
+    );
+    await tester.pump();
+
+    await press(tester, LogicalKeyboardKey.enter);
+
+    expect(
+      adapter.requests,
+      contains('POST /api/v1/plugins/simkl-catalog/disable'),
+      reason: 'Select on an enabled plugin toggle must disable it',
+    );
+  });
+
+  testWidgets('Select on a plugin toggle issues the disable call (TV)', (
+    tester,
+  ) async {
+    await pumpSettings(tester, withPlugin: true, density: UiDensity.tv);
+    await openSection(tester, 'plugins');
+
+    expect(focusByLabel('plugins:catalog:row:simkl-catalog'), isTrue);
+    await tester.pump();
+
+    await press(tester, LogicalKeyboardKey.enter);
+
+    expect(
+      adapter.requests,
+      contains('POST /api/v1/plugins/simkl-catalog/disable'),
+      reason: 'the toggle must work at the density the device actually runs',
+    );
+  });
+
+  testWidgets('the panel keeps focus while a toggle is in flight', (
+    tester,
+  ) async {
+    await pumpSettings(tester, withPlugin: true);
+    adapter.mutationDelay = const Duration(milliseconds: 400);
+    await openSection(tester, 'plugins');
+
+    expect(focusByLabel('plugins:catalog:row:simkl-catalog'), isTrue);
+    await tester.pump();
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // Mid-flight: the row swaps its controls for a spinner. If that takes the
+    // focused node with it, the remote is dead from here on — every later
+    // press goes nowhere, which reads as "the button does nothing".
+    expect(
+      _focusLabel(),
+      isNotNull,
+      reason: 'a pending toggle must not leave the page with nothing focused',
+    );
+
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(
+      _focusLabel(),
+      startsWith('Settings/plugins:'),
+      reason: 'once the toggle settles, focus must be back on a live control',
+    );
+  });
+
+  testWidgets('Select on Remove issues the uninstall call', (tester) async {
+    await pumpSettings(tester, withPlugin: true);
+    await openSection(tester, 'plugins');
+
+    expect(
+      focusByLabel('plugins:catalog:remove:simkl-catalog'),
+      isTrue,
+      reason: 'the Remove control must be rendered and focusable',
+    );
+    await tester.pump();
+
+    await press(tester, LogicalKeyboardKey.enter);
+
+    // The confirmation is the point of the control, so it must be reachable
+    // with the remote — not merely present in the tree.
+    expect(
+      find.text('Remove Simkl Catalogs?'),
+      findsOneWidget,
+      reason: 'Select on Remove must open the confirmation',
+    );
+
+    // A Material AlertDialog leaves primaryFocus null here: Select does
+    // nothing, and once it closes the panel behind it is dead too. The
+    // confirmation must own focus.
+    expect(
+      _focusLabel(),
+      'WarpConfirm/cancel',
+      reason:
+          'the confirmation must take focus, defaulting to the safe answer',
+    );
+
+    // Right to Remove, then Select.
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(_focusLabel(), 'WarpConfirm/confirm');
+
+    await press(tester, LogicalKeyboardKey.enter);
+
+    expect(
+      adapter.requests.where((r) => r.startsWith('DELETE /api/v1/plugins/')),
+      isNotEmpty,
+      reason: 'confirming must issue the uninstall',
+    );
+  });
+
+  testWidgets('the remote can walk from the sidebar to every plugin control', (
+    tester,
+  ) async {
+    // No focusByLabel here on purpose. Jumping straight to a node proves the
+    // node exists; it does not prove the remote can get to it, which is the
+    // only thing that matters when the complaint is "the button does nothing".
+    await pumpSettings(tester, withPlugin: true, density: UiDensity.tv);
+    await openSection(tester, 'plugins');
+
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    final visited = <String>{if (_focusLabel() != null) _focusLabel()!};
+
+    // Walk the panel the way a user does: Down the left column, and Right onto
+    // the sibling toggle wherever a row has one. The Install rows are a single
+    // control, so Right there leaves the panel by design — nothing to probe.
+    for (var i = 0; i < 24; i++) {
+      final here = _focusLabel();
+      if (here != null && here.contains(':remove:')) {
+        await press(tester, LogicalKeyboardKey.arrowRight);
+        final right = _focusLabel();
+        if (right != null) visited.add(right);
+        await press(tester, LogicalKeyboardKey.arrowLeft);
+      }
+      await press(tester, LogicalKeyboardKey.arrowDown);
+      final down = _focusLabel();
+      if (down != null) visited.add(down);
+    }
+
+    const expected = {
+      'tracker': ['simkl-tracker'],
+      'catalog': ['mdblist-catalog', 'simkl-catalog', 'tvdb-catalog'],
+    };
+    for (final entry in expected.entries) {
+      for (final plugin in entry.value) {
+        expect(
+          visited,
+          contains('Settings/plugins:${entry.key}:row:$plugin'),
+          reason: 'the enable/disable toggle for $plugin must be reachable',
+        );
+        expect(
+          visited,
+          contains('Settings/plugins:${entry.key}:remove:$plugin'),
+          reason: 'the Remove control for $plugin must be reachable',
+        );
+      }
+    }
+  });
+
+  testWidgets('backing out of Remove leaves the panel usable', (tester) async {
+    // The reported sequence, end to end. Cancelling a confirmation used to
+    // leave primaryFocus null, which killed the *toggle* as well — one broken
+    // dialog is enough to make every other control on the panel look broken.
+    await pumpSettings(tester, withPlugin: true, density: UiDensity.tv);
+    await openSection(tester, 'plugins');
+
+    expect(focusByLabel('plugins:catalog:remove:simkl-catalog'), isTrue);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(find.text('Remove Simkl Catalogs?'), findsOneWidget);
+
+    await press(tester, LogicalKeyboardKey.escape);
+    expect(find.text('Remove Simkl Catalogs?'), findsNothing);
+    expect(
+      adapter.requests.where((r) => r.startsWith('DELETE /api/v1/plugins/')),
+      isEmpty,
+      reason: 'backing out must not uninstall anything',
+    );
+
+    expect(
+      _focusLabel(),
+      startsWith('Settings/plugins:'),
+      reason: 'focus must come back to the panel, not vanish',
+    );
+
+    // And the toggle still works — the symptom that sent us looking here.
+    expect(focusByLabel('plugins:catalog:row:simkl-catalog'), isTrue);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(
+      adapter.requests,
+      contains('POST /api/v1/plugins/simkl-catalog/disable'),
     );
   });
 }

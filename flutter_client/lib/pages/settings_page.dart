@@ -656,14 +656,12 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
   DpadDirectionCallback? _pluginDirection(String key) {
     const removeMarker = ':remove:';
     const toggleMarker = ':row:';
-
     String? siblingKey;
     if (key.contains(removeMarker)) {
       siblingKey = key.replaceFirst(removeMarker, toggleMarker);
     } else if (key.contains(toggleMarker)) {
       siblingKey = key.replaceFirst(toggleMarker, removeMarker);
     }
-
     return (TraversalDirection direction) {
       if (siblingKey != null) {
         final isToggle = key.contains(toggleMarker);
@@ -2947,6 +2945,15 @@ class _MediaToggle extends StatelessWidget {
                 ? const Color(0xFF0DB2E2)
                 : Colors.white.withAlpha(20),
             borderColor: Colors.transparent,
+            // The focus ring must contrast with the fill it sits on, and the
+            // selected tab's fill *is* the accent colour. Left to default, the
+            // ring is drawn accent-on-accent and is invisible — so arriving
+            // from the sidebar onto the already-selected tab looked like focus
+            // had gone nowhere, and the ring only "appeared" once you arrowed
+            // onto the unselected tab, which has a transparent fill.
+            focusBorderColor: isActive
+                ? Colors.white
+                : const Color(0xFF7FE0FA),
             borderRadius: 8,
             child: Text(
               tab[0].toUpperCase() + tab.substring(1),
@@ -3314,6 +3321,10 @@ class _ConfigureWidgetDialogState
   }
 
   void _select(CatalogListDef def, String sourceId) {
+    if (def.directory) {
+      _openDirectory(def, sourceId);
+      return;
+    }
     Navigator.of(context).pop(
       WidgetConfig(
         source: sourceId,
@@ -3323,6 +3334,64 @@ class _ConfigureWidgetDialogState
         category: def.id,
         title: def.title,
         params: (def.params?.isEmpty ?? true) ? null : def.params,
+      ),
+    );
+  }
+
+  /// Browse a directory in a second modal, then assign whatever the user picks.
+  ///
+  /// This dialog stays mounted underneath. The focused card is captured *before*
+  /// opening so it can be restored on cancel — dismissing a modal with a remote
+  /// dirties nothing, so the restore has to be scheduled with `afterNextFrame`
+  /// or it may simply never run.
+  Future<void> _openDirectory(CatalogListDef def, String sourceId) async {
+    final restore = FocusManager.instance.primaryFocus;
+    final sources = _sourcesFor(
+      ref.read(catalogDefinitionsProvider).asData?.value ??
+          const CatalogDefinitions(),
+    );
+    final label = sources
+        .firstWhere(
+          (s) => s.id == sourceId,
+          orElse: () => CatalogSourceDef(id: sourceId, label: sourceId),
+        )
+        .label;
+
+    final entry = await showDialog<CatalogDirectoryEntry>(
+      context: context,
+      barrierColor: Colors.black.withAlpha(160),
+      builder: (_) => _ListDirectoryDialog(
+        sourceId: sourceId,
+        sourceLabel: label,
+        definition: def,
+        mediaType: widget.mediaType,
+        current: widget.current,
+        t: widget.t,
+      ),
+    );
+
+    if (!mounted) return;
+
+    if (entry == null) {
+      // Cancelled — put focus back where it was rather than leaving it nowhere.
+      afterNextFrame((_) {
+        if (mounted && restore?.context != null) {
+          _focusSettingsNode(context, restore!);
+        }
+      });
+      return;
+    }
+
+    Navigator.of(context).pop(
+      WidgetConfig(
+        source: sourceId,
+        provider: sourceId,
+        category: def.id,
+        // The entry's own name, not the bucket's — the row should read
+        // "A24", not "Curated Lists".
+        title: entry.title,
+        params: {...?def.params, ...?entry.params}
+          ..removeWhere((_, value) => value == null),
       ),
     );
   }
@@ -4549,6 +4618,508 @@ class _InfoRow extends StatelessWidget {
             style: TextStyle(color: Colors.white70, fontSize: t.fontSubtitle),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// List directory browser — the second modal
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Browses one directory of lists and returns the entry the user picks.
+///
+/// Opened from [_ConfigureWidgetDialog] when the selected def is a *directory*
+/// rather than a list. Sits on top of that dialog, which stays mounted
+/// underneath — the precedent is `FileBrowserModal` opened from `ScanDialog`.
+///
+/// Single-column by design: list names run long ("Top Watched Movies of The
+/// Week / Weekly Updated"), and the outer dialog's two-column card grid
+/// truncates them to uselessness.
+class _ListDirectoryDialog extends ConsumerStatefulWidget {
+  final String sourceId;
+  final String sourceLabel;
+  final CatalogListDef definition;
+  final String mediaType; // 'movies' | 'shows'
+  final WidgetConfig current;
+  final WarpTokens t;
+
+  const _ListDirectoryDialog({
+    required this.sourceId,
+    required this.sourceLabel,
+    required this.definition,
+    required this.mediaType,
+    required this.current,
+    required this.t,
+  });
+
+  @override
+  ConsumerState<_ListDirectoryDialog> createState() =>
+      _ListDirectoryDialogState();
+}
+
+class _ListDirectoryDialogState extends ConsumerState<_ListDirectoryDialog>
+    with WidgetsBindingObserver, ModalFocusRestore<_ListDirectoryDialog> {
+  /// Accumulated across pages — Load More appends rather than replacing.
+  final List<CatalogDirectoryEntry> _entries = [];
+  final List<FocusNode> _entryFocusNodes = [];
+  final _closeFocusNode = FocusNode(debugLabel: 'CatalogDirectoryClose');
+  final _loadMoreFocusNode = FocusNode(debugLabel: 'CatalogDirectoryLoadMore');
+  final _scrollController = ScrollController();
+
+  int _page = 1;
+  bool _hasMore = false;
+  bool _loading = true;
+  bool _loadingMore = false;
+  String? _error;
+  int? _total;
+
+  String get _wireMediaType => widget.mediaType == 'movies' ? 'movie' : 'show';
+
+  @override
+  void initState() {
+    super.initState();
+    _load(1);
+  }
+
+  @override
+  void dispose() {
+    _closeFocusNode.dispose();
+    _loadMoreFocusNode.dispose();
+    _scrollController.dispose();
+    for (final node in _entryFocusNodes) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  void _syncEntryNodes(int length) {
+    while (_entryFocusNodes.length > length) {
+      _entryFocusNodes.removeLast().dispose();
+    }
+    while (_entryFocusNodes.length < length) {
+      _entryFocusNodes.add(
+        FocusNode(debugLabel: 'CatalogDirectoryEntry-${_entryFocusNodes.length}'),
+      );
+    }
+  }
+
+  Future<void> _load(int page) async {
+    try {
+      final result = await ref.read(
+        catalogDirectoryProvider(
+          source: widget.sourceId,
+          directoryId: widget.definition.id,
+          mediaType: _wireMediaType,
+          page: page,
+        ).future,
+      );
+      if (!mounted) return;
+      setState(() {
+        if (page == 1) {
+          _entries
+            ..clear()
+            ..addAll(result.entries);
+        } else {
+          _entries.addAll(result.entries);
+        }
+        _page = page;
+        _hasMore = result.hasMore;
+        _total = result.total;
+        _loading = false;
+        _error = result.entries.isEmpty && page == 1
+            ? 'This list source returned nothing. Check the plugin\'s settings.'
+            : null;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        if (page == 1) _error = 'Could not load lists. Is the backend running?';
+      });
+    }
+  }
+
+  /// Which entry should hold focus when the browser opens.
+  ///
+  /// The list this row already points at, else the first. Declared rather than
+  /// requested imperatively after load: an explicit `requestFocus` races the
+  /// layout of the very nodes it targets, and the close button — first
+  /// focusable in tree order — wins that race.
+  int get _initialEntryIndex {
+    if (_entries.isEmpty) return -1;
+    final currentParams = widget.current.params ?? const {};
+    final index = _entries.indexWhere(
+      (e) => _isCurrent(e, currentParams),
+    );
+    return index < 0 ? 0 : index;
+  }
+
+  Future<void> _loadMore() async {
+    // The latch guards a D-pad repeat, which fires far faster than a request
+    // returns; `_hasMore` stops the button re-arming on an exhausted directory.
+    if (_loadingMore || !_hasMore) return;
+    final firstNewIndex = _entries.length;
+    setState(() => _loadingMore = true);
+    await _load(_page + 1);
+    if (!mounted) return;
+    setState(() => _loadingMore = false);
+    afterNextFrame((_) {
+      if (!mounted) return;
+      if (firstNewIndex < _entryFocusNodes.length) {
+        _focusSettingsNode(context, _entryFocusNodes[firstNewIndex]);
+      }
+    });
+  }
+
+  void _select(CatalogDirectoryEntry entry) {
+    Navigator.of(context).pop(entry);
+  }
+
+  // ── D-pad ────────────────────────────────────────────────────────────────
+  //
+  // Same rows-derived model the Catalog panel uses: one function produces both
+  // the render order and the traversal grid, so the two cannot drift. Every
+  // focus bug in this project has come from those two disagreeing.
+
+  List<List<String>> _directoryRows() => [
+    for (var i = 0; i < _entries.length; i++) ['dir:entry:$i'],
+    if (_hasMore) ['dir:loadMore'],
+    ['dir:close'],
+  ];
+
+  FocusNode _nodeFor(String key) {
+    if (key == 'dir:close') return _closeFocusNode;
+    if (key == 'dir:loadMore') return _loadMoreFocusNode;
+    final index = int.tryParse(key.split(':').last) ?? -1;
+    if (index >= 0 && index < _entryFocusNodes.length) {
+      return _entryFocusNodes[index];
+    }
+    return _closeFocusNode;
+  }
+
+  bool _focusMounted(FocusNode node) {
+    if (node.context == null) return false;
+    return _focusSettingsNode(context, node);
+  }
+
+  DpadDirectionCallback _directionFor(String key) {
+    return (TraversalDirection direction) => resolveGridDirection(
+      rows: _directoryRows(),
+      key: key,
+      direction: direction,
+      focusFor: _nodeFor,
+      focusMounted: _focusMounted,
+      // Left and Right both stay inside: this modal is a single column with
+      // nowhere sideways to go, and letting focus escape would drop the user
+      // behind the dialog they are looking at.
+      onFocusLeft: () => true,
+      onFocusRight: () => true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.t;
+    final size = MediaQuery.sizeOf(context);
+    final modalScale = MediaQuery.textScalerOf(context).scale(1);
+    final isTv = t.isTV;
+
+    _syncEntryNodes(_entries.length);
+
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: EdgeInsets.symmetric(
+        horizontal: ((size.width - 720) / 2).clamp(24.0, double.infinity),
+        vertical: (size.height * 0.06).clamp(32.0, 60.0),
+      ),
+      child: TvModalChromeScale(
+        child: CallbackShortcuts(
+          bindings: {
+            const SingleActivator(LogicalKeyboardKey.escape): () =>
+                Navigator.of(context).pop(),
+            const SingleActivator(LogicalKeyboardKey.goBack): () =>
+                Navigator.of(context).pop(),
+            const SingleActivator(LogicalKeyboardKey.browserBack): () =>
+                Navigator.of(context).pop(),
+          },
+          child: DpadRegion(
+            // A memoryKey distinct from the outer dialog's is what keeps the two
+            // regions' focus memory separate; sharing one would have this modal
+            // restore focus onto a card belonging to the dialog underneath.
+            memoryKey: 'settings-catalog-list-directory',
+            horizontalEdge: DpadEdgeBehavior.stop,
+            verticalEdge: DpadEdgeBehavior.stop,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: 720,
+                maxHeight: size.height * 0.88 / modalScale,
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: const Color(0xFF15151E),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(
+                    color: Colors.white.withAlpha(isTv ? 46 : 20),
+                  ),
+                  boxShadow: isTv
+                      ? null
+                      : [
+                          BoxShadow(
+                            color: Colors.black.withAlpha(180),
+                            blurRadius: 40,
+                            spreadRadius: 4,
+                          ),
+                        ],
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildHeader(t, isTv),
+                    Flexible(child: _buildBody(t, isTv)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader(WarpTokens t, bool isTv) {
+    final count = _total ?? _entries.length;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(22, 20, 16, 18),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Colors.white.withAlpha(18)),
+        ),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF0DB2E2), Color(0xFF0A8FBA)],
+        ),
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(16),
+          topRight: Radius.circular(16),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              color: Colors.white.withAlpha(25),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: const Icon(
+              Icons.list_alt_outlined,
+              color: Colors.white,
+              size: 16,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.definition.title,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: isTv ? 18 : 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                Text(
+                  '${widget.sourceLabel} · $count list${count == 1 ? '' : 's'} — pick one to assign',
+                  style: TextStyle(
+                    color: Colors.white.withAlpha(235),
+                    fontSize: isTv ? 14 : 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+          WarpDpadButton(
+            tokens: widget.t,
+            focusNode: _closeFocusNode,
+            onDirection: _directionFor('dir:close'),
+            onSelect: () => Navigator.of(context).pop(),
+            padding: const EdgeInsets.all(6),
+            backgroundColor: Colors.white.withAlpha(20),
+            borderColor: Colors.transparent,
+            focusBackgroundColor: const Color(0x330DB2E2),
+            focusBorderColor: Colors.white,
+            borderRadius: 6,
+            child: const Icon(Icons.close, color: Colors.white, size: 16),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBody(WarpTokens t, bool isTv) {
+    if (_loading) {
+      return const Padding(
+        padding: EdgeInsets.all(48),
+        child: Center(
+          child: CircularProgressIndicator(color: Color(0xFF0DB2E2)),
+        ),
+      );
+    }
+    if (_error != null && _entries.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(40),
+        child: Center(
+          child: Text(
+            _error!,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white.withAlpha(210),
+              fontSize: isTv ? 15 : 13,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final currentParams = widget.current.params ?? const {};
+    final initialIndex = _initialEntryIndex;
+    return SingleChildScrollView(
+      controller: _scrollController,
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (var i = 0; i < _entries.length; i++) ...[
+            if (i > 0) const SizedBox(height: 6),
+            _DirectoryRow(
+              entry: _entries[i],
+              isSelected: _isCurrent(_entries[i], currentParams),
+              autofocus: i == initialIndex,
+              t: t,
+              focusNode: _entryFocusNodes[i],
+              onDirection: _directionFor('dir:entry:$i'),
+              onSelect: () => _select(_entries[i]),
+            ),
+          ],
+          if (_hasMore) ...[
+            const SizedBox(height: 10),
+            _ActionButton(
+              label: _loadingMore ? 'Loading…' : 'Load More',
+              icon: Icons.expand_more,
+              onTap: _loadingMore ? null : _loadMore,
+              t: t,
+              accent: false,
+              focusNode: _loadMoreFocusNode,
+              onDirection: _directionFor('dir:loadMore'),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  bool _isCurrent(CatalogDirectoryEntry entry, Map<String, dynamic> current) {
+    final p = entry.params ?? const {};
+    if (p.isEmpty || current.isEmpty) return false;
+    return p.entries.every((kv) => current[kv.key] == kv.value);
+  }
+}
+
+/// One list row inside the directory browser.
+class _DirectoryRow extends StatelessWidget {
+  final CatalogDirectoryEntry entry;
+  final bool isSelected;
+  final bool autofocus;
+  final WarpTokens t;
+  final FocusNode focusNode;
+  final DpadDirectionCallback onDirection;
+  final VoidCallback onSelect;
+
+  const _DirectoryRow({
+    required this.entry,
+    required this.isSelected,
+    required this.autofocus,
+    required this.t,
+    required this.focusNode,
+    required this.onDirection,
+    required this.onSelect,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isTv = t.isTV;
+    return WarpDpadButton(
+      tokens: t,
+      focusNode: focusNode,
+      autofocus: autofocus,
+      entry: autofocus,
+      onDirection: onDirection,
+      onSelect: onSelect,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+      backgroundColor: isSelected
+          ? const Color(0xFF0DB2E2).withAlpha(48)
+          : Colors.white.withAlpha(isTv ? 20 : 8),
+      borderColor: isSelected
+          ? const Color(0xFF0DB2E2).withAlpha(190)
+          : Colors.white.withAlpha(isTv ? 46 : 15),
+      borderRadius: 10,
+      child: SizedBox(
+        width: double.infinity,
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    entry.title,
+                    style: TextStyle(
+                      color: isSelected
+                          ? const Color(0xFF7FE0FA)
+                          : Colors.white,
+                      fontSize: isTv ? 15 : 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  if (entry.subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      entry.subtitle!,
+                      style: TextStyle(
+                        color: Colors.white.withAlpha(isTv ? 185 : 100),
+                        fontSize: isTv ? 12 : 11,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            if (isSelected)
+              const Padding(
+                padding: EdgeInsets.only(left: 10),
+                child: Icon(
+                  Icons.check_circle,
+                  color: Color(0xFF10B981),
+                  size: 16,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

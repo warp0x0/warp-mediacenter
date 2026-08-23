@@ -331,7 +331,12 @@ as int,
 /// @nodoc
 mixin _$CatalogListDef {
 
- String get id; String get title; List<String> get mediaTypes; String get group; String? get description; bool get supportsPagination; int get pageSize; Map<String, dynamic>? get params; String? get sortHint;
+ String get id; String get title; List<String> get mediaTypes; String get group; String? get description; bool get supportsPagination; int get pageSize;/// This entry is a *directory* of lists, not a list of media.
+///
+/// Selecting it opens a second modal that browses it; the entry the user
+/// picks there contributes its `params` to the saved row. The bare def is
+/// never assigned to a row on its own.
+ bool get directory; Map<String, dynamic>? get params; String? get sortHint;
 /// Create a copy of CatalogListDef
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -344,16 +349,16 @@ $CatalogListDefCopyWith<CatalogListDef> get copyWith => _$CatalogListDefCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogListDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other.mediaTypes, mediaTypes)&&(identical(other.group, group) || other.group == group)&&(identical(other.description, description) || other.description == description)&&(identical(other.supportsPagination, supportsPagination) || other.supportsPagination == supportsPagination)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&const DeepCollectionEquality().equals(other.params, params)&&(identical(other.sortHint, sortHint) || other.sortHint == sortHint));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogListDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other.mediaTypes, mediaTypes)&&(identical(other.group, group) || other.group == group)&&(identical(other.description, description) || other.description == description)&&(identical(other.supportsPagination, supportsPagination) || other.supportsPagination == supportsPagination)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.directory, directory) || other.directory == directory)&&const DeepCollectionEquality().equals(other.params, params)&&(identical(other.sortHint, sortHint) || other.sortHint == sortHint));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,const DeepCollectionEquality().hash(mediaTypes),group,description,supportsPagination,pageSize,const DeepCollectionEquality().hash(params),sortHint);
+int get hashCode => Object.hash(runtimeType,id,title,const DeepCollectionEquality().hash(mediaTypes),group,description,supportsPagination,pageSize,directory,const DeepCollectionEquality().hash(params),sortHint);
 
 @override
 String toString() {
-  return 'CatalogListDef(id: $id, title: $title, mediaTypes: $mediaTypes, group: $group, description: $description, supportsPagination: $supportsPagination, pageSize: $pageSize, params: $params, sortHint: $sortHint)';
+  return 'CatalogListDef(id: $id, title: $title, mediaTypes: $mediaTypes, group: $group, description: $description, supportsPagination: $supportsPagination, pageSize: $pageSize, directory: $directory, params: $params, sortHint: $sortHint)';
 }
 
 
@@ -364,7 +369,7 @@ abstract mixin class $CatalogListDefCopyWith<$Res>  {
   factory $CatalogListDefCopyWith(CatalogListDef value, $Res Function(CatalogListDef) _then) = _$CatalogListDefCopyWithImpl;
 @useResult
 $Res call({
- String id, String title, List<String> mediaTypes, String group, String? description, bool supportsPagination, int pageSize, Map<String, dynamic>? params, String? sortHint
+ String id, String title, List<String> mediaTypes, String group, String? description, bool supportsPagination, int pageSize, bool directory, Map<String, dynamic>? params, String? sortHint
 });
 
 
@@ -381,7 +386,7 @@ class _$CatalogListDefCopyWithImpl<$Res>
 
 /// Create a copy of CatalogListDef
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? mediaTypes = null,Object? group = null,Object? description = freezed,Object? supportsPagination = null,Object? pageSize = null,Object? params = freezed,Object? sortHint = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? mediaTypes = null,Object? group = null,Object? description = freezed,Object? supportsPagination = null,Object? pageSize = null,Object? directory = null,Object? params = freezed,Object? sortHint = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -390,7 +395,8 @@ as List<String>,group: null == group ? _self.group : group // ignore: cast_nulla
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,supportsPagination: null == supportsPagination ? _self.supportsPagination : supportsPagination // ignore: cast_nullable_to_non_nullable
 as bool,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
-as int,params: freezed == params ? _self.params : params // ignore: cast_nullable_to_non_nullable
+as int,directory: null == directory ? _self.directory : directory // ignore: cast_nullable_to_non_nullable
+as bool,params: freezed == params ? _self.params : params // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,sortHint: freezed == sortHint ? _self.sortHint : sortHint // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -477,10 +483,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  Map<String, dynamic>? params,  String? sortHint)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  bool directory,  Map<String, dynamic>? params,  String? sortHint)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CatalogListDef() when $default != null:
-return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.params,_that.sortHint);case _:
+return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.directory,_that.params,_that.sortHint);case _:
   return orElse();
 
 }
@@ -498,10 +504,10 @@ return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.descript
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  Map<String, dynamic>? params,  String? sortHint)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  bool directory,  Map<String, dynamic>? params,  String? sortHint)  $default,) {final _that = this;
 switch (_that) {
 case _CatalogListDef():
-return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.params,_that.sortHint);case _:
+return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.directory,_that.params,_that.sortHint);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -518,10 +524,10 @@ return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.descript
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  Map<String, dynamic>? params,  String? sortHint)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  List<String> mediaTypes,  String group,  String? description,  bool supportsPagination,  int pageSize,  bool directory,  Map<String, dynamic>? params,  String? sortHint)?  $default,) {final _that = this;
 switch (_that) {
 case _CatalogListDef() when $default != null:
-return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.params,_that.sortHint);case _:
+return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.description,_that.supportsPagination,_that.pageSize,_that.directory,_that.params,_that.sortHint);case _:
   return null;
 
 }
@@ -533,7 +539,7 @@ return $default(_that.id,_that.title,_that.mediaTypes,_that.group,_that.descript
 @JsonSerializable()
 
 class _CatalogListDef implements CatalogListDef {
-  const _CatalogListDef({required this.id, required this.title, final  List<String> mediaTypes = const ['movie', 'show'], this.group = 'other', this.description, this.supportsPagination = false, this.pageSize = 20, final  Map<String, dynamic>? params, this.sortHint}): _mediaTypes = mediaTypes,_params = params;
+  const _CatalogListDef({required this.id, required this.title, final  List<String> mediaTypes = const ['movie', 'show'], this.group = 'other', this.description, this.supportsPagination = false, this.pageSize = 20, this.directory = false, final  Map<String, dynamic>? params, this.sortHint}): _mediaTypes = mediaTypes,_params = params;
   factory _CatalogListDef.fromJson(Map<String, dynamic> json) => _$CatalogListDefFromJson(json);
 
 @override final  String id;
@@ -549,6 +555,12 @@ class _CatalogListDef implements CatalogListDef {
 @override final  String? description;
 @override@JsonKey() final  bool supportsPagination;
 @override@JsonKey() final  int pageSize;
+/// This entry is a *directory* of lists, not a list of media.
+///
+/// Selecting it opens a second modal that browses it; the entry the user
+/// picks there contributes its `params` to the saved row. The bare def is
+/// never assigned to a row on its own.
+@override@JsonKey() final  bool directory;
  final  Map<String, dynamic>? _params;
 @override Map<String, dynamic>? get params {
   final value = _params;
@@ -573,16 +585,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogListDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other._mediaTypes, _mediaTypes)&&(identical(other.group, group) || other.group == group)&&(identical(other.description, description) || other.description == description)&&(identical(other.supportsPagination, supportsPagination) || other.supportsPagination == supportsPagination)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&const DeepCollectionEquality().equals(other._params, _params)&&(identical(other.sortHint, sortHint) || other.sortHint == sortHint));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogListDef&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&const DeepCollectionEquality().equals(other._mediaTypes, _mediaTypes)&&(identical(other.group, group) || other.group == group)&&(identical(other.description, description) || other.description == description)&&(identical(other.supportsPagination, supportsPagination) || other.supportsPagination == supportsPagination)&&(identical(other.pageSize, pageSize) || other.pageSize == pageSize)&&(identical(other.directory, directory) || other.directory == directory)&&const DeepCollectionEquality().equals(other._params, _params)&&(identical(other.sortHint, sortHint) || other.sortHint == sortHint));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,const DeepCollectionEquality().hash(_mediaTypes),group,description,supportsPagination,pageSize,const DeepCollectionEquality().hash(_params),sortHint);
+int get hashCode => Object.hash(runtimeType,id,title,const DeepCollectionEquality().hash(_mediaTypes),group,description,supportsPagination,pageSize,directory,const DeepCollectionEquality().hash(_params),sortHint);
 
 @override
 String toString() {
-  return 'CatalogListDef(id: $id, title: $title, mediaTypes: $mediaTypes, group: $group, description: $description, supportsPagination: $supportsPagination, pageSize: $pageSize, params: $params, sortHint: $sortHint)';
+  return 'CatalogListDef(id: $id, title: $title, mediaTypes: $mediaTypes, group: $group, description: $description, supportsPagination: $supportsPagination, pageSize: $pageSize, directory: $directory, params: $params, sortHint: $sortHint)';
 }
 
 
@@ -593,7 +605,7 @@ abstract mixin class _$CatalogListDefCopyWith<$Res> implements $CatalogListDefCo
   factory _$CatalogListDefCopyWith(_CatalogListDef value, $Res Function(_CatalogListDef) _then) = __$CatalogListDefCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String title, List<String> mediaTypes, String group, String? description, bool supportsPagination, int pageSize, Map<String, dynamic>? params, String? sortHint
+ String id, String title, List<String> mediaTypes, String group, String? description, bool supportsPagination, int pageSize, bool directory, Map<String, dynamic>? params, String? sortHint
 });
 
 
@@ -610,7 +622,7 @@ class __$CatalogListDefCopyWithImpl<$Res>
 
 /// Create a copy of CatalogListDef
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? mediaTypes = null,Object? group = null,Object? description = freezed,Object? supportsPagination = null,Object? pageSize = null,Object? params = freezed,Object? sortHint = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? mediaTypes = null,Object? group = null,Object? description = freezed,Object? supportsPagination = null,Object? pageSize = null,Object? directory = null,Object? params = freezed,Object? sortHint = freezed,}) {
   return _then(_CatalogListDef(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -619,7 +631,8 @@ as List<String>,group: null == group ? _self.group : group // ignore: cast_nulla
 as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,supportsPagination: null == supportsPagination ? _self.supportsPagination : supportsPagination // ignore: cast_nullable_to_non_nullable
 as bool,pageSize: null == pageSize ? _self.pageSize : pageSize // ignore: cast_nullable_to_non_nullable
-as int,params: freezed == params ? _self._params : params // ignore: cast_nullable_to_non_nullable
+as int,directory: null == directory ? _self.directory : directory // ignore: cast_nullable_to_non_nullable
+as bool,params: freezed == params ? _self._params : params // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>?,sortHint: freezed == sortHint ? _self.sortHint : sortHint // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -903,6 +916,588 @@ as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non
 as String,icon: freezed == icon ? _self.icon : icon // ignore: cast_nullable_to_non_nullable
 as String?,lists: null == lists ? _self._lists : lists // ignore: cast_nullable_to_non_nullable
 as List<CatalogListDef>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CatalogDirectoryEntry {
+
+ String get id; String get title; String? get subtitle; List<String> get mediaTypes; Map<String, dynamic>? get params; int? get itemCount;
+/// Create a copy of CatalogDirectoryEntry
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CatalogDirectoryEntryCopyWith<CatalogDirectoryEntry> get copyWith => _$CatalogDirectoryEntryCopyWithImpl<CatalogDirectoryEntry>(this as CatalogDirectoryEntry, _$identity);
+
+  /// Serializes this CatalogDirectoryEntry to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogDirectoryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&const DeepCollectionEquality().equals(other.mediaTypes, mediaTypes)&&const DeepCollectionEquality().equals(other.params, params)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,const DeepCollectionEquality().hash(mediaTypes),const DeepCollectionEquality().hash(params),itemCount);
+
+@override
+String toString() {
+  return 'CatalogDirectoryEntry(id: $id, title: $title, subtitle: $subtitle, mediaTypes: $mediaTypes, params: $params, itemCount: $itemCount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CatalogDirectoryEntryCopyWith<$Res>  {
+  factory $CatalogDirectoryEntryCopyWith(CatalogDirectoryEntry value, $Res Function(CatalogDirectoryEntry) _then) = _$CatalogDirectoryEntryCopyWithImpl;
+@useResult
+$Res call({
+ String id, String title, String? subtitle, List<String> mediaTypes, Map<String, dynamic>? params, int? itemCount
+});
+
+
+
+
+}
+/// @nodoc
+class _$CatalogDirectoryEntryCopyWithImpl<$Res>
+    implements $CatalogDirectoryEntryCopyWith<$Res> {
+  _$CatalogDirectoryEntryCopyWithImpl(this._self, this._then);
+
+  final CatalogDirectoryEntry _self;
+  final $Res Function(CatalogDirectoryEntry) _then;
+
+/// Create a copy of CatalogDirectoryEntry
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? subtitle = freezed,Object? mediaTypes = null,Object? params = freezed,Object? itemCount = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,mediaTypes: null == mediaTypes ? _self.mediaTypes : mediaTypes // ignore: cast_nullable_to_non_nullable
+as List<String>,params: freezed == params ? _self.params : params // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,itemCount: freezed == itemCount ? _self.itemCount : itemCount // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CatalogDirectoryEntry].
+extension CatalogDirectoryEntryPatterns on CatalogDirectoryEntry {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CatalogDirectoryEntry value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CatalogDirectoryEntry value)  $default,){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CatalogDirectoryEntry value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String title,  String? subtitle,  List<String> mediaTypes,  Map<String, dynamic>? params,  int? itemCount)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry() when $default != null:
+return $default(_that.id,_that.title,_that.subtitle,_that.mediaTypes,_that.params,_that.itemCount);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String title,  String? subtitle,  List<String> mediaTypes,  Map<String, dynamic>? params,  int? itemCount)  $default,) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry():
+return $default(_that.id,_that.title,_that.subtitle,_that.mediaTypes,_that.params,_that.itemCount);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String title,  String? subtitle,  List<String> mediaTypes,  Map<String, dynamic>? params,  int? itemCount)?  $default,) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryEntry() when $default != null:
+return $default(_that.id,_that.title,_that.subtitle,_that.mediaTypes,_that.params,_that.itemCount);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CatalogDirectoryEntry implements CatalogDirectoryEntry {
+  const _CatalogDirectoryEntry({required this.id, required this.title, this.subtitle, final  List<String> mediaTypes = const ['movie', 'show'], final  Map<String, dynamic>? params, this.itemCount}): _mediaTypes = mediaTypes,_params = params;
+  factory _CatalogDirectoryEntry.fromJson(Map<String, dynamic> json) => _$CatalogDirectoryEntryFromJson(json);
+
+@override final  String id;
+@override final  String title;
+@override final  String? subtitle;
+ final  List<String> _mediaTypes;
+@override@JsonKey() List<String> get mediaTypes {
+  if (_mediaTypes is EqualUnmodifiableListView) return _mediaTypes;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_mediaTypes);
+}
+
+ final  Map<String, dynamic>? _params;
+@override Map<String, dynamic>? get params {
+  final value = _params;
+  if (value == null) return null;
+  if (_params is EqualUnmodifiableMapView) return _params;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(value);
+}
+
+@override final  int? itemCount;
+
+/// Create a copy of CatalogDirectoryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CatalogDirectoryEntryCopyWith<_CatalogDirectoryEntry> get copyWith => __$CatalogDirectoryEntryCopyWithImpl<_CatalogDirectoryEntry>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CatalogDirectoryEntryToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogDirectoryEntry&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle)&&const DeepCollectionEquality().equals(other._mediaTypes, _mediaTypes)&&const DeepCollectionEquality().equals(other._params, _params)&&(identical(other.itemCount, itemCount) || other.itemCount == itemCount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,title,subtitle,const DeepCollectionEquality().hash(_mediaTypes),const DeepCollectionEquality().hash(_params),itemCount);
+
+@override
+String toString() {
+  return 'CatalogDirectoryEntry(id: $id, title: $title, subtitle: $subtitle, mediaTypes: $mediaTypes, params: $params, itemCount: $itemCount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CatalogDirectoryEntryCopyWith<$Res> implements $CatalogDirectoryEntryCopyWith<$Res> {
+  factory _$CatalogDirectoryEntryCopyWith(_CatalogDirectoryEntry value, $Res Function(_CatalogDirectoryEntry) _then) = __$CatalogDirectoryEntryCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String title, String? subtitle, List<String> mediaTypes, Map<String, dynamic>? params, int? itemCount
+});
+
+
+
+
+}
+/// @nodoc
+class __$CatalogDirectoryEntryCopyWithImpl<$Res>
+    implements _$CatalogDirectoryEntryCopyWith<$Res> {
+  __$CatalogDirectoryEntryCopyWithImpl(this._self, this._then);
+
+  final _CatalogDirectoryEntry _self;
+  final $Res Function(_CatalogDirectoryEntry) _then;
+
+/// Create a copy of CatalogDirectoryEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? title = null,Object? subtitle = freezed,Object? mediaTypes = null,Object? params = freezed,Object? itemCount = freezed,}) {
+  return _then(_CatalogDirectoryEntry(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,mediaTypes: null == mediaTypes ? _self._mediaTypes : mediaTypes // ignore: cast_nullable_to_non_nullable
+as List<String>,params: freezed == params ? _self._params : params // ignore: cast_nullable_to_non_nullable
+as Map<String, dynamic>?,itemCount: freezed == itemCount ? _self.itemCount : itemCount // ignore: cast_nullable_to_non_nullable
+as int?,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$CatalogDirectoryPage {
+
+ String get source; String get directoryId; List<CatalogDirectoryEntry> get entries; int get count; int get page; bool get hasMore; int? get total; String? get error;
+/// Create a copy of CatalogDirectoryPage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CatalogDirectoryPageCopyWith<CatalogDirectoryPage> get copyWith => _$CatalogDirectoryPageCopyWithImpl<CatalogDirectoryPage>(this as CatalogDirectoryPage, _$identity);
+
+  /// Serializes this CatalogDirectoryPage to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CatalogDirectoryPage&&(identical(other.source, source) || other.source == source)&&(identical(other.directoryId, directoryId) || other.directoryId == directoryId)&&const DeepCollectionEquality().equals(other.entries, entries)&&(identical(other.count, count) || other.count == count)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.error, error) || other.error == error));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,source,directoryId,const DeepCollectionEquality().hash(entries),count,page,hasMore,total,error);
+
+@override
+String toString() {
+  return 'CatalogDirectoryPage(source: $source, directoryId: $directoryId, entries: $entries, count: $count, page: $page, hasMore: $hasMore, total: $total, error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CatalogDirectoryPageCopyWith<$Res>  {
+  factory $CatalogDirectoryPageCopyWith(CatalogDirectoryPage value, $Res Function(CatalogDirectoryPage) _then) = _$CatalogDirectoryPageCopyWithImpl;
+@useResult
+$Res call({
+ String source, String directoryId, List<CatalogDirectoryEntry> entries, int count, int page, bool hasMore, int? total, String? error
+});
+
+
+
+
+}
+/// @nodoc
+class _$CatalogDirectoryPageCopyWithImpl<$Res>
+    implements $CatalogDirectoryPageCopyWith<$Res> {
+  _$CatalogDirectoryPageCopyWithImpl(this._self, this._then);
+
+  final CatalogDirectoryPage _self;
+  final $Res Function(CatalogDirectoryPage) _then;
+
+/// Create a copy of CatalogDirectoryPage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? source = null,Object? directoryId = null,Object? entries = null,Object? count = null,Object? page = null,Object? hasMore = null,Object? total = freezed,Object? error = freezed,}) {
+  return _then(_self.copyWith(
+source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String,directoryId: null == directoryId ? _self.directoryId : directoryId // ignore: cast_nullable_to_non_nullable
+as String,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
+as List<CatalogDirectoryEntry>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,total: freezed == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [CatalogDirectoryPage].
+extension CatalogDirectoryPagePatterns on CatalogDirectoryPage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _CatalogDirectoryPage value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _CatalogDirectoryPage value)  $default,){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _CatalogDirectoryPage value)?  $default,){
+final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String source,  String directoryId,  List<CatalogDirectoryEntry> entries,  int count,  int page,  bool hasMore,  int? total,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage() when $default != null:
+return $default(_that.source,_that.directoryId,_that.entries,_that.count,_that.page,_that.hasMore,_that.total,_that.error);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String source,  String directoryId,  List<CatalogDirectoryEntry> entries,  int count,  int page,  bool hasMore,  int? total,  String? error)  $default,) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage():
+return $default(_that.source,_that.directoryId,_that.entries,_that.count,_that.page,_that.hasMore,_that.total,_that.error);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String source,  String directoryId,  List<CatalogDirectoryEntry> entries,  int count,  int page,  bool hasMore,  int? total,  String? error)?  $default,) {final _that = this;
+switch (_that) {
+case _CatalogDirectoryPage() when $default != null:
+return $default(_that.source,_that.directoryId,_that.entries,_that.count,_that.page,_that.hasMore,_that.total,_that.error);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _CatalogDirectoryPage implements CatalogDirectoryPage {
+  const _CatalogDirectoryPage({required this.source, required this.directoryId, final  List<CatalogDirectoryEntry> entries = const [], this.count = 0, this.page = 1, this.hasMore = false, this.total, this.error}): _entries = entries;
+  factory _CatalogDirectoryPage.fromJson(Map<String, dynamic> json) => _$CatalogDirectoryPageFromJson(json);
+
+@override final  String source;
+@override final  String directoryId;
+ final  List<CatalogDirectoryEntry> _entries;
+@override@JsonKey() List<CatalogDirectoryEntry> get entries {
+  if (_entries is EqualUnmodifiableListView) return _entries;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_entries);
+}
+
+@override@JsonKey() final  int count;
+@override@JsonKey() final  int page;
+@override@JsonKey() final  bool hasMore;
+@override final  int? total;
+@override final  String? error;
+
+/// Create a copy of CatalogDirectoryPage
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CatalogDirectoryPageCopyWith<_CatalogDirectoryPage> get copyWith => __$CatalogDirectoryPageCopyWithImpl<_CatalogDirectoryPage>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CatalogDirectoryPageToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CatalogDirectoryPage&&(identical(other.source, source) || other.source == source)&&(identical(other.directoryId, directoryId) || other.directoryId == directoryId)&&const DeepCollectionEquality().equals(other._entries, _entries)&&(identical(other.count, count) || other.count == count)&&(identical(other.page, page) || other.page == page)&&(identical(other.hasMore, hasMore) || other.hasMore == hasMore)&&(identical(other.total, total) || other.total == total)&&(identical(other.error, error) || other.error == error));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,source,directoryId,const DeepCollectionEquality().hash(_entries),count,page,hasMore,total,error);
+
+@override
+String toString() {
+  return 'CatalogDirectoryPage(source: $source, directoryId: $directoryId, entries: $entries, count: $count, page: $page, hasMore: $hasMore, total: $total, error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CatalogDirectoryPageCopyWith<$Res> implements $CatalogDirectoryPageCopyWith<$Res> {
+  factory _$CatalogDirectoryPageCopyWith(_CatalogDirectoryPage value, $Res Function(_CatalogDirectoryPage) _then) = __$CatalogDirectoryPageCopyWithImpl;
+@override @useResult
+$Res call({
+ String source, String directoryId, List<CatalogDirectoryEntry> entries, int count, int page, bool hasMore, int? total, String? error
+});
+
+
+
+
+}
+/// @nodoc
+class __$CatalogDirectoryPageCopyWithImpl<$Res>
+    implements _$CatalogDirectoryPageCopyWith<$Res> {
+  __$CatalogDirectoryPageCopyWithImpl(this._self, this._then);
+
+  final _CatalogDirectoryPage _self;
+  final $Res Function(_CatalogDirectoryPage) _then;
+
+/// Create a copy of CatalogDirectoryPage
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? source = null,Object? directoryId = null,Object? entries = null,Object? count = null,Object? page = null,Object? hasMore = null,Object? total = freezed,Object? error = freezed,}) {
+  return _then(_CatalogDirectoryPage(
+source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
+as String,directoryId: null == directoryId ? _self.directoryId : directoryId // ignore: cast_nullable_to_non_nullable
+as String,entries: null == entries ? _self._entries : entries // ignore: cast_nullable_to_non_nullable
+as List<CatalogDirectoryEntry>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
+as int,hasMore: null == hasMore ? _self.hasMore : hasMore // ignore: cast_nullable_to_non_nullable
+as bool,total: freezed == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
+as int?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

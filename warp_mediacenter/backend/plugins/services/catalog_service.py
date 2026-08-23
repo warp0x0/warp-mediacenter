@@ -38,8 +38,13 @@ from warp_mediacenter.backend.information_handlers.enrichment import (
     enrich_many,
     resolve_many,
 )
-from warp_mediacenter.backend.plugins.contracts.catalog import CatalogListDef
+from warp_mediacenter.backend.plugins.contracts.catalog import (
+    DEFAULT_DIRECTORY_PAGE_SIZE,
+    CatalogListDef,
+    DirectoryPage,
+)
 from warp_mediacenter.backend.plugins.contracts.common import CATEGORY_CATALOG
+from warp_mediacenter.backend.plugins.services.tracker_cache import TrackerCache
 from warp_mediacenter.backend.plugins.services.catalog_cache import (
     CatalogPool,
     CatalogPoolCache,
@@ -79,6 +84,10 @@ GROWTH_TIMEOUT = 30.0
 #: Watching's 12s because a catalog block is up to 100 items rather than 25, and
 #: this never sits in the playback path.
 ENRICH_TIMEOUT = 20.0
+
+#: How long a browsed directory page stays cached.  Short — the point is one
+#: modal session, not a day.
+DIRECTORY_TTL = 300.0
 
 #: Params every list understands regardless of what it declares.  See
 #: ``CatalogService._resolve_params`` for why the set is deliberately tiny.
@@ -138,6 +147,11 @@ class CatalogService:
         #: built-ins, so they are cached and invalidated on registry change
         #: rather than re-derived per request.  The Settings picker asks for them
         #: on every open.
+        #: Directory pages, reusing the tracker cache's TTL-map shape.  Small
+        #: and short-lived: this only collapses the repeat requests a user makes
+        #: paging back and forth inside one modal session.
+        self._directory_cache = TrackerCache()
+
         self._defs_lock = threading.Lock()
         self._defs_cache: Optional[List[Dict[str, Any]]] = None
         self._defs_registry_version: Optional[int] = None
@@ -223,6 +237,93 @@ class CatalogService:
             if definition.id == list_id:
                 return source, definition
         return source, None
+
+    # ------------------------------------------------------------------
+    # Directories
+    # ------------------------------------------------------------------
+
+    def directory(
+        self,
+        source_id: str,
+        directory_id: str,
+        *,
+        media_type: str = "movie",
+        page: int = 1,
+        page_size: int = DEFAULT_DIRECTORY_PAGE_SIZE,
+    ) -> Dict[str, Any]:
+        """One page of a directory — a list of lists the user picks between.
+
+        Deliberately none of the machinery ``fetch`` uses.  A directory returns
+        *descriptors*, not media, so pooling, the daily shuffle, TMDb id
+        resolution and enrichment would all be applied to the wrong kind of
+        thing — shuffling a directory would reorder the user's search target on
+        them, and resolving it would drop every entry for having no TMDb id.
+
+        A small TTL cache is all that is warranted: the user pages this by hand,
+        a handful of times, while a modal is open.
+        """
+
+        source = self.source_by_id(source_id)
+        empty = {
+            "source": source_id,
+            "directory_id": directory_id,
+            "media_type": media_type,
+            "entries": [],
+            "count": 0,
+            "page": page,
+            "page_size": page_size,
+            "has_more": False,
+            "total": 0,
+        }
+        if source is None:
+            log.warning("catalog_directory_unknown_source", source=source_id)
+            return {**empty, "error": "unknown_source"}
+
+        browse = getattr(source, "browse_directory", None)
+        if browse is None:
+            return empty
+
+        cache_key = f"{source_id}:{directory_id}:{media_type}:{page}:{page_size}"
+        cached = self._directory_cache.get(cache_key, DIRECTORY_TTL)
+        if cached is not None:
+            return cached
+
+        try:
+            result: DirectoryPage = browse(
+                directory_id,
+                media_type=media_type,
+                page=page,
+                page_size=page_size,
+            )
+        except Exception as exc:  # noqa: BLE001 - an empty browser beats a 500
+            log.warning(
+                "catalog_directory_failed",
+                source=source_id,
+                directory_id=directory_id,
+                error=str(exc),
+            )
+            return empty
+
+        entries = [entry.as_dict() for entry in result.entries]
+        response = {
+            "source": source_id,
+            "directory_id": directory_id,
+            "media_type": media_type,
+            "entries": entries,
+            "count": len(entries),
+            "page": result.page,
+            "page_size": page_size,
+            "has_more": bool(result.has_more),
+            "total": result.total if result.total is not None else len(entries),
+        }
+        # Never cache an empty page.  A directory comes back empty when the
+        # plugin is unconfigured or upstream failed — caching that pins the
+        # failure in place for the whole TTL, so entering a key and reopening
+        # the browser still showed nothing.  A genuinely empty bucket costs one
+        # cheap repeat call; a stale empty one costs the user the feature.
+        if entries:
+            self._directory_cache.set(cache_key, response)
+        return response
 
     # ------------------------------------------------------------------
     # Fetch
@@ -681,6 +782,7 @@ class CatalogService:
         """
 
         self.invalidate_definitions()
+        self._directory_cache.clear()
         if plugin_id:
             self._pools.drop_source(plugin_id)
         # A shadow going up or down changes which source answers for `trakt`.

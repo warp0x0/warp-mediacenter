@@ -8,8 +8,18 @@ Catalog is a **non-exclusive** category. Every enabled catalog plugin contribute
 lists at once, alongside the built-in TMDb source, and the user picks per home
 row which list to show.
 
-Reference implementations: [`plugins/simkl-catalog`](../../plugins/simkl-catalog)
-and [`plugins/tvdb-catalog`](../../plugins/tvdb-catalog).
+**No plugin source lives in this repository.** Plugins are developed and
+published separately, so the application ships with none and carries no index of
+any; installing one is an explicit act by the user. Sources are maintained in
+`warp-mediacenter-plugin-store-sources`, packages are published from
+`warp-mediacenter-plugin-store`, and `reference/fake-tracker` in the sources repo
+is the worked example of the contract — a complete, installable plugin that
+records watch state locally and reaches no network.
+
+The only plugin code under this tree is what a user has installed, at
+`warp_mediacenter/var/plugins/<id>/<version>/`. That is runtime state and
+gitignored. `simkl-catalog` and `tvdb-catalog` are worth reading there for fixed
+list sets, `mdblist-catalog` for the directory pattern below.
 
 ---
 
@@ -155,6 +165,61 @@ Deliberately thin. Ids and a title are enough:
 }
 ```
 
+## `catalog.directory` — when a plugin cannot know its lists in advance
+
+Simkl and TheTVDB know every list they offer at build time. MDBList does not:
+its value is *other people's* lists, thousands of them, discovered at runtime.
+Publishing one `CatalogListDef` each would put them all into the cached
+definitions payload the picker loads on every open.
+
+A **directory** is the answer. Publish one def per *bucket*, mark it
+`directory: true`, and the picker opens a second modal that browses it:
+
+```python
+# catalog.lists
+{
+  "id": "curated",
+  "title": "Curated Lists",
+  "directory": True,
+  "media_types": ["movie", "show"],
+  "params": {"list_id": None},   # ← required, see below
+}
+```
+
+```python
+# payload  -> {directory_id, media_type, page, page_size}
+ok({"entries": [
+      {"id": "97710",
+       "title": "A24",
+       "subtitle": "vancityguy · 181 items",   # one line, shown under the title
+       "media_types": ["movie", "show"],
+       "params": {"list_id": 97710},           # merged into the saved row
+       "item_count": 181},
+    ],
+    "page": 1, "has_more": False, "total": 50})
+```
+
+When the user picks an entry, the row is saved with the **bucket's** `id` as its
+category and the **entry's** `params` merged in. `catalog.fetch` then arrives with
+those params and is never called with a bare directory def.
+
+**Declare your param keys or lose them.** `CatalogService._resolve_params` keeps
+a supplied key only if the def already names it. A directory def whose entries
+supply `list_id` *must* declare `params: {"list_id": None}` — otherwise the
+user's choice is silently dropped from both the pool key and the fetch, and the
+row renders whatever the bucket's default is. This is the single most likely
+thing to get wrong.
+
+**Entry ids must be unique within the page.** `parse_directory_page` drops
+collisions, first wins. Do not key on anything a service lets two users share:
+MDBList slugs are per-user, so two authors both publish `latest-tv-shows` and
+keying on slug loses one of them silently. Use whatever id the service
+guarantees unique.
+
+Declare `catalog.directory` in `capabilities` too — a def marked `directory`
+under a plugin that never declared the capability has the flag stripped, so the
+picker will not open a modal that can never populate.
+
 ## Enrichment — what the host does for you
 
 The host fills in what a plugin does not have, so a plugin that can only produce
@@ -210,6 +275,7 @@ migrating a configuration.
 |---|---|
 | `GET /api/v1/catalog/definitions` | every source and its lists — drives the Settings picker |
 | `GET /api/v1/catalog/source/{source_id}/{list_id}` | fetch a window (`media_type`, `limit`, `offset`, `params` as JSON) |
+| `GET /api/v1/catalog/source/{source_id}/directory/{directory_id}` | browse a directory (`media_type`, `page`, `page_size`) |
 | `GET /api/v1/catalog/tmdb/{category}` | legacy alias, delegates to the same service |
 | `GET /api/v1/catalog/trakt/{category}` | legacy alias, follows the shadow |
 

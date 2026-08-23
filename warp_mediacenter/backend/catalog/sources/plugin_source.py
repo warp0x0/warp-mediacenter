@@ -27,9 +27,12 @@ from warp_mediacenter.backend.plugins.contracts.catalog import (
     CatalogCapability,
     CatalogItem,
     CatalogListDef,
+    DirectoryPage,
+    directory_payload,
     fetch_payload,
     parse_catalog_lists,
     parse_catalog_page,
+    parse_directory_page,
 )
 from warp_mediacenter.backend.plugins.contracts.common import (
     ErrorCode,
@@ -128,6 +131,9 @@ class PluginCatalogSource:
     def supports_pagination(self) -> bool:
         return bool(self._record.supports(CatalogCapability.PAGINATE))
 
+    def supports_directory(self) -> bool:
+        return bool(self._record.supports(CatalogCapability.DIRECTORY))
+
     # ------------------------------------------------------------------
     # Source interface
     # ------------------------------------------------------------------
@@ -143,6 +149,12 @@ class PluginCatalogSource:
             return []
 
         defs = parse_catalog_lists(response_data(result))
+        if not self.supports_directory():
+            # The manifest is the authority, same rule as pagination below: a
+            # directory def with no handler behind it would open a modal that
+            # can never populate.
+            for definition in defs:
+                definition.directory = False
         if not self.supports_pagination():
             # The manifest is the authority.  A list claiming to paginate under a
             # plugin that never declared the capability would have the host ask
@@ -196,6 +208,42 @@ class PluginCatalogSource:
             has_more = False
 
         return SourcePage(items=rows, has_more=has_more, total=parsed.total)
+
+    def browse_directory(
+        self,
+        directory_id: str,
+        *,
+        media_type: str,
+        page: int,
+        page_size: int,
+    ) -> DirectoryPage:
+        """One page of a directory.  Empty on any failure; never raises."""
+
+        result = self._invoke(
+            CatalogAction.DIRECTORY,
+            directory_payload(
+                directory_id,
+                media_type=media_type,
+                page=page,
+                page_size=page_size,
+            ),
+        )
+        if not is_ok(result):
+            log.warning(
+                "catalog_plugin_directory_failed",
+                plugin_id=self.id,
+                directory_id=directory_id,
+                page=page,
+                error=error_code(result),
+            )
+            return DirectoryPage()
+
+        parsed = parse_directory_page(response_data(result))
+        # An empty page that still claims more would spin a browsing client;
+        # treat it as the end regardless of the claim, as `fetch_page` does.
+        if not parsed.entries:
+            parsed.has_more = False
+        return parsed
 
     def clear_cache(self, scope: str = "all") -> None:
         self._invoke(CatalogAction.CACHE_CLEAR, {"scope": scope})

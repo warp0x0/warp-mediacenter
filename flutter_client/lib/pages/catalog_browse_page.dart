@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:dpad/dpad.dart';
@@ -56,6 +57,7 @@ class CatalogBrowsePage extends ConsumerStatefulWidget {
     required this.category,
     this.mediaType = 'movie',
     this.title,
+    this.params,
     this.returnFocusNode,
   });
 
@@ -63,6 +65,10 @@ class CatalogBrowsePage extends ConsumerStatefulWidget {
   final String category;
   final String mediaType;
   final String? title;
+
+  /// The row's saved params, forwarded verbatim to the fetch.
+  final Map<String, dynamic>? params;
+
   final FocusNode? returnFocusNode;
 
   @override
@@ -85,6 +91,15 @@ class _CatalogBrowsePageState extends ConsumerState<CatalogBrowsePage>
   bool _appActive = true;
   bool _initialFocusRequested = false;
 
+  /// The tab pill this page's Up lands on.
+  ///
+  /// The browse route is a child of '/', so it shares the Movies pill rather
+  /// than having one of its own.
+  static const _pillRoute = '/';
+
+  late final TabBarFocusRegistry _tabRegistry;
+  late final TabDownHandler _onTabDown;
+
   @override
   void initState() {
     super.initState();
@@ -95,6 +110,21 @@ class _CatalogBrowsePageState extends ConsumerState<CatalogBrowsePage>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(backdropProvider.notifier).clear();
     });
+
+    // Take Down on the shared pill for as long as this page is on screen.
+    // Without it, Up from Back reached the Movies pill and Down from there ran
+    // MoviesPage's handler — focusing a row of the page *underneath* this one,
+    // which is both wrong and what triggered the rebuild-during-build crash.
+    //
+    // Captured in fields so dispose() can deregister by identity without
+    // touching `ref`, which throws once a widget is being unmounted.
+    _tabRegistry = ref.read(tabBarFocusRegistryProvider);
+    _onTabDown = () {
+      if (!mounted || _backFocusNode.context == null) return false;
+      return _focus(_backFocusNode);
+    };
+    _tabRegistry.registerOnDown(_pillRoute, _onTabDown);
+
     _fetchPage(0);
   }
 
@@ -130,15 +160,20 @@ class _CatalogBrowsePageState extends ConsumerState<CatalogBrowsePage>
     // /source/... path is what reaches plugin sources; the older
     // /{provider}/{category} aliases only cover tmdb and trakt.
     //
-    // Params are not carried in the deep link: the picker only ever stores a
-    // list's own declared params, and the service merges those back in as
-    // defaults, so the row resolves identically without them.
+    // The row's params come with it. For an ordinary list they only restate
+    // what the definition declares and the service would have merged back in
+    // anyway — but a *directory* list declares its param keys as `null`
+    // placeholders, so its defaults identify no list at all. Omitting them
+    // asked the plugin for the bucket instead of the chosen list, and an
+    // MDBList row that filled fine on the home screen opened empty here.
     final raw = await client.get<Map<String, dynamic>>(
       catalogPath(source: widget.provider, listId: widget.category),
       params: {
         'media_type': widget.mediaType,
         'limit': limit,
         'offset': offset,
+        if (widget.params != null && widget.params!.isNotEmpty)
+          'params': jsonEncode(widget.params),
       },
     );
     final data = CatalogResponse.fromJson(raw);
@@ -212,6 +247,9 @@ class _CatalogBrowsePageState extends ConsumerState<CatalogBrowsePage>
 
   @override
   void dispose() {
+    // Hands Down on the shared pill back to whatever registered before this
+    // page did — MoviesPage, in practice.
+    _tabRegistry.unregisterOnDown(_pillRoute, _onTabDown);
     _backFocusNode.removeListener(_handleBackFocusChanged);
     _loadMoreFocusNode.removeListener(_handleLoadMoreFocusChanged);
     FocusManager.instance.removeListener(_rememberCatalogBrowseFocus);

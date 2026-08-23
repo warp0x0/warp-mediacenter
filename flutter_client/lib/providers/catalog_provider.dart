@@ -16,6 +16,12 @@ const kCatalogRowSize = 40;
 /// Items each "Load More" press adds on the browse grid.
 const kCatalogLoadMoreSize = 20;
 
+/// Entries per page when browsing a directory of lists.
+///
+/// Larger than a media page because these are one-line rows, not cards, and a
+/// user scanning for a named list wants as few pages to walk as possible.
+const kCatalogDirectoryPageSize = 50;
+
 /// Build the fetch path for a configured row.
 ///
 /// Sources published by the catalog registry go through the canonical
@@ -59,6 +65,31 @@ Future<CatalogDefinitions> catalogDefinitions(Ref ref) async {
     '/api/v1/catalog/definitions',
   );
   return CatalogDefinitions.fromJson(raw);
+}
+
+/// One page of a directory — a list of lists the user picks between.
+///
+/// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+/// not media, and none of the pooling, shuffling or TMDb enrichment that path
+/// applies makes sense for them.
+@riverpod
+Future<CatalogDirectoryPage> catalogDirectory(
+  Ref ref, {
+  required String source,
+  required String directoryId,
+  required String mediaType,
+  int page = 1,
+}) async {
+  final client = ref.watch(apiClientProvider);
+  final raw = await client.get<Map<String, dynamic>>(
+    '/api/v1/catalog/source/$source/directory/$directoryId',
+    params: {
+      'media_type': mediaType,
+      'page': page,
+      'page_size': kCatalogDirectoryPageSize,
+    },
+  );
+  return CatalogDirectoryPage.fromJson(raw);
 }
 
 @riverpod

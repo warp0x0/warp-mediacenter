@@ -10,6 +10,7 @@ import '../../providers/catalog_provider.dart';
 import '../../providers/plugin_provider.dart';
 import '../../theme/warp_tokens.dart';
 import '../shared/dpad_controls.dart';
+import '../shared/warp_confirm_dialog.dart';
 import 'plugin_auth_panel.dart';
 import 'plugin_common.dart';
 
@@ -176,28 +177,13 @@ class _PluginSettingsPanelState extends ConsumerState<PluginSettingsPanel> {
 
   Future<void> _runAction(PluginField field) async {
     if (field.confirm) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          backgroundColor: const Color(0xFF15181C),
-          title: Text(field.label, style: const TextStyle(color: Colors.white)),
-          content: const Text(
-            'This cannot be undone. Continue?',
-            style: TextStyle(color: Colors.white70),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(false),
-              child: const Text('Cancel'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(ctx).pop(true),
-              child: const Text('Continue'),
-            ),
-          ],
-        ),
+      final ok = await WarpConfirmDialog.show(
+        context,
+        tokens: widget.t,
+        title: field.label,
+        message: 'This cannot be undone. Continue?',
       );
-      if (ok != true || !mounted) return;
+      if (!ok || !mounted) return;
     }
 
     setState(() {

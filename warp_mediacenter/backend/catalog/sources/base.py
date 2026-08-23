@@ -15,7 +15,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Mapping, Optional, Protocol, Sequence
 
-from warp_mediacenter.backend.plugins.contracts.catalog import CatalogListDef
+from warp_mediacenter.backend.plugins.contracts.catalog import (
+    CatalogListDef,
+    DirectoryPage,
+)
 
 KIND_BUILTIN = "builtin"
 KIND_LEGACY = "legacy"
@@ -59,6 +62,22 @@ class CatalogSource(Protocol):
         page_size: int,
     ) -> SourcePage:
         """One page of one list.  ``page`` is 1-based."""
+        ...
+
+    def browse_directory(
+        self,
+        directory_id: str,
+        *,
+        media_type: str,
+        page: int,
+        page_size: int,
+    ) -> DirectoryPage:
+        """One page of a directory — a list of lists the user picks between.
+
+        Only sources with directory defs implement this meaningfully; the
+        built-ins publish none, so the default empty page is the honest answer
+        rather than an error.
+        """
         ...
 
 

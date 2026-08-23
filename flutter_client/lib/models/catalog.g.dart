@@ -53,6 +53,7 @@ _CatalogListDef _$CatalogListDefFromJson(Map<String, dynamic> json) =>
       description: json['description'] as String?,
       supportsPagination: json['supports_pagination'] as bool? ?? false,
       pageSize: (json['page_size'] as num?)?.toInt() ?? 20,
+      directory: json['directory'] as bool? ?? false,
       params: json['params'] as Map<String, dynamic>?,
       sortHint: json['sort_hint'] as String?,
     );
@@ -66,6 +67,7 @@ Map<String, dynamic> _$CatalogListDefToJson(_CatalogListDef instance) =>
       'description': instance.description,
       'supports_pagination': instance.supportsPagination,
       'page_size': instance.pageSize,
+      'directory': instance.directory,
       'params': instance.params,
       'sort_hint': instance.sortHint,
     };
@@ -91,6 +93,64 @@ Map<String, dynamic> _$CatalogSourceDefToJson(_CatalogSourceDef instance) =>
       'icon': instance.icon,
       'lists': instance.lists.map((e) => e.toJson()).toList(),
     };
+
+_CatalogDirectoryEntry _$CatalogDirectoryEntryFromJson(
+  Map<String, dynamic> json,
+) => _CatalogDirectoryEntry(
+  id: json['id'] as String,
+  title: json['title'] as String,
+  subtitle: json['subtitle'] as String?,
+  mediaTypes:
+      (json['media_types'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const ['movie', 'show'],
+  params: json['params'] as Map<String, dynamic>?,
+  itemCount: (json['item_count'] as num?)?.toInt(),
+);
+
+Map<String, dynamic> _$CatalogDirectoryEntryToJson(
+  _CatalogDirectoryEntry instance,
+) => <String, dynamic>{
+  'id': instance.id,
+  'title': instance.title,
+  'subtitle': instance.subtitle,
+  'media_types': instance.mediaTypes,
+  'params': instance.params,
+  'item_count': instance.itemCount,
+};
+
+_CatalogDirectoryPage _$CatalogDirectoryPageFromJson(
+  Map<String, dynamic> json,
+) => _CatalogDirectoryPage(
+  source: json['source'] as String,
+  directoryId: json['directory_id'] as String,
+  entries:
+      (json['entries'] as List<dynamic>?)
+          ?.map(
+            (e) => CatalogDirectoryEntry.fromJson(e as Map<String, dynamic>),
+          )
+          .toList() ??
+      const [],
+  count: (json['count'] as num?)?.toInt() ?? 0,
+  page: (json['page'] as num?)?.toInt() ?? 1,
+  hasMore: json['has_more'] as bool? ?? false,
+  total: (json['total'] as num?)?.toInt(),
+  error: json['error'] as String?,
+);
+
+Map<String, dynamic> _$CatalogDirectoryPageToJson(
+  _CatalogDirectoryPage instance,
+) => <String, dynamic>{
+  'source': instance.source,
+  'directory_id': instance.directoryId,
+  'entries': instance.entries.map((e) => e.toJson()).toList(),
+  'count': instance.count,
+  'page': instance.page,
+  'has_more': instance.hasMore,
+  'total': instance.total,
+  'error': instance.error,
+};
 
 _CatalogDefinitions _$CatalogDefinitionsFromJson(Map<String, dynamic> json) =>
     _CatalogDefinitions(

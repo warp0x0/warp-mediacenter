@@ -48,6 +48,12 @@ abstract class CatalogListDef with _$CatalogListDef {
     String? description,
     @Default(false) bool supportsPagination,
     @Default(20) int pageSize,
+    /// This entry is a *directory* of lists, not a list of media.
+    ///
+    /// Selecting it opens a second modal that browses it; the entry the user
+    /// picks there contributes its `params` to the saved row. The bare def is
+    /// never assigned to a row on its own.
+    @Default(false) bool directory,
     Map<String, dynamic>? params,
     String? sortHint,
   }) = _CatalogListDef;
@@ -72,6 +78,43 @@ abstract class CatalogSourceDef with _$CatalogSourceDef {
 
   factory CatalogSourceDef.fromJson(Map<String, dynamic> json) =>
       _$CatalogSourceDefFromJson(json);
+}
+
+/// One row inside a directory — a list the user can choose.
+///
+/// Deliberately not a [CatalogListDef]: a def is published by a plugin and
+/// cached by the host, while an entry is discovered when the modal opens and
+/// exists only to contribute its `params` to the row.
+@freezed
+abstract class CatalogDirectoryEntry with _$CatalogDirectoryEntry {
+  const factory CatalogDirectoryEntry({
+    required String id,
+    required String title,
+    String? subtitle,
+    @Default(['movie', 'show']) List<String> mediaTypes,
+    Map<String, dynamic>? params,
+    int? itemCount,
+  }) = _CatalogDirectoryEntry;
+
+  factory CatalogDirectoryEntry.fromJson(Map<String, dynamic> json) =>
+      _$CatalogDirectoryEntryFromJson(json);
+}
+
+@freezed
+abstract class CatalogDirectoryPage with _$CatalogDirectoryPage {
+  const factory CatalogDirectoryPage({
+    required String source,
+    required String directoryId,
+    @Default([]) List<CatalogDirectoryEntry> entries,
+    @Default(0) int count,
+    @Default(1) int page,
+    @Default(false) bool hasMore,
+    int? total,
+    String? error,
+  }) = _CatalogDirectoryPage;
+
+  factory CatalogDirectoryPage.fromJson(Map<String, dynamic> json) =>
+      _$CatalogDirectoryPageFromJson(json);
 }
 
 @freezed

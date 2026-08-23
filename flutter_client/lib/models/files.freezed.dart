@@ -15,7 +15,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$FileBrowseEntry {
 
- String get name; String get path; bool get isDir;
+ String get name; String get path; bool get isDir;/// One line of detail under the name, supplied only by an indexed remote
+/// store — "TheTVDB Catalogs 1.0.0 · 12 KB", or a folder's package count.
+/// A local filesystem listing has nothing to say here and omits it.
+ String? get subtitle;
 /// Create a copy of FileBrowseEntry
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +31,16 @@ $FileBrowseEntryCopyWith<FileBrowseEntry> get copyWith => _$FileBrowseEntryCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,path,isDir);
+int get hashCode => Object.hash(runtimeType,name,path,isDir,subtitle);
 
 @override
 String toString() {
-  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir)';
+  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir, subtitle: $subtitle)';
 }
 
 
@@ -48,7 +51,7 @@ abstract mixin class $FileBrowseEntryCopyWith<$Res>  {
   factory $FileBrowseEntryCopyWith(FileBrowseEntry value, $Res Function(FileBrowseEntry) _then) = _$FileBrowseEntryCopyWithImpl;
 @useResult
 $Res call({
- String name, String path, bool isDir
+ String name, String path, bool isDir, String? subtitle
 });
 
 
@@ -65,12 +68,13 @@ class _$FileBrowseEntryCopyWithImpl<$Res>
 
 /// Create a copy of FileBrowseEntry
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? path = null,Object? isDir = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? path = null,Object? isDir = null,Object? subtitle = freezed,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,isDir: null == isDir ? _self.isDir : isDir // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -155,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String path,  bool isDir)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String path,  bool isDir,  String? subtitle)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FileBrowseEntry() when $default != null:
-return $default(_that.name,_that.path,_that.isDir);case _:
+return $default(_that.name,_that.path,_that.isDir,_that.subtitle);case _:
   return orElse();
 
 }
@@ -176,10 +180,10 @@ return $default(_that.name,_that.path,_that.isDir);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String path,  bool isDir)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String path,  bool isDir,  String? subtitle)  $default,) {final _that = this;
 switch (_that) {
 case _FileBrowseEntry():
-return $default(_that.name,_that.path,_that.isDir);case _:
+return $default(_that.name,_that.path,_that.isDir,_that.subtitle);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -196,10 +200,10 @@ return $default(_that.name,_that.path,_that.isDir);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String path,  bool isDir)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String path,  bool isDir,  String? subtitle)?  $default,) {final _that = this;
 switch (_that) {
 case _FileBrowseEntry() when $default != null:
-return $default(_that.name,_that.path,_that.isDir);case _:
+return $default(_that.name,_that.path,_that.isDir,_that.subtitle);case _:
   return null;
 
 }
@@ -211,12 +215,16 @@ return $default(_that.name,_that.path,_that.isDir);case _:
 @JsonSerializable()
 
 class _FileBrowseEntry implements FileBrowseEntry {
-  const _FileBrowseEntry({required this.name, required this.path, required this.isDir});
+  const _FileBrowseEntry({required this.name, required this.path, required this.isDir, this.subtitle});
   factory _FileBrowseEntry.fromJson(Map<String, dynamic> json) => _$FileBrowseEntryFromJson(json);
 
 @override final  String name;
 @override final  String path;
 @override final  bool isDir;
+/// One line of detail under the name, supplied only by an indexed remote
+/// store — "TheTVDB Catalogs 1.0.0 · 12 KB", or a folder's package count.
+/// A local filesystem listing has nothing to say here and omits it.
+@override final  String? subtitle;
 
 /// Create a copy of FileBrowseEntry
 /// with the given fields replaced by the non-null parameter values.
@@ -231,16 +239,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,path,isDir);
+int get hashCode => Object.hash(runtimeType,name,path,isDir,subtitle);
 
 @override
 String toString() {
-  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir)';
+  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir, subtitle: $subtitle)';
 }
 
 
@@ -251,7 +259,7 @@ abstract mixin class _$FileBrowseEntryCopyWith<$Res> implements $FileBrowseEntry
   factory _$FileBrowseEntryCopyWith(_FileBrowseEntry value, $Res Function(_FileBrowseEntry) _then) = __$FileBrowseEntryCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String path, bool isDir
+ String name, String path, bool isDir, String? subtitle
 });
 
 
@@ -268,12 +276,13 @@ class __$FileBrowseEntryCopyWithImpl<$Res>
 
 /// Create a copy of FileBrowseEntry
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? path = null,Object? isDir = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? path = null,Object? isDir = null,Object? subtitle = freezed,}) {
   return _then(_FileBrowseEntry(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,isDir: null == isDir ? _self.isDir : isDir // ignore: cast_nullable_to_non_nullable
-as bool,
+as bool,subtitle: freezed == subtitle ? _self.subtitle : subtitle // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -284,7 +293,8 @@ as bool,
 /// @nodoc
 mixin _$FileBrowseResponse {
 
- String get path; String? get parent; List<FileBrowseEntry> get entries;
+ String get path; String? get parent; List<FileBrowseEntry> get entries;/// Name the remote store calls itself, when the listing came from one.
+ String? get store;
 /// Create a copy of FileBrowseResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -297,16 +307,16 @@ $FileBrowseResponseCopyWith<FileBrowseResponse> get copyWith => _$FileBrowseResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other.entries, entries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other.entries, entries)&&(identical(other.store, store) || other.store == store));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(entries));
+int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(entries),store);
 
 @override
 String toString() {
-  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries)';
+  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries, store: $store)';
 }
 
 
@@ -317,7 +327,7 @@ abstract mixin class $FileBrowseResponseCopyWith<$Res>  {
   factory $FileBrowseResponseCopyWith(FileBrowseResponse value, $Res Function(FileBrowseResponse) _then) = _$FileBrowseResponseCopyWithImpl;
 @useResult
 $Res call({
- String path, String? parent, List<FileBrowseEntry> entries
+ String path, String? parent, List<FileBrowseEntry> entries, String? store
 });
 
 
@@ -334,12 +344,13 @@ class _$FileBrowseResponseCopyWithImpl<$Res>
 
 /// Create a copy of FileBrowseResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? path = null,Object? parent = freezed,Object? entries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? path = null,Object? parent = freezed,Object? entries = null,Object? store = freezed,}) {
   return _then(_self.copyWith(
 path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
 as String?,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
-as List<FileBrowseEntry>,
+as List<FileBrowseEntry>,store: freezed == store ? _self.store : store // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -424,10 +435,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String path,  String? parent,  List<FileBrowseEntry> entries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String path,  String? parent,  List<FileBrowseEntry> entries,  String? store)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _FileBrowseResponse() when $default != null:
-return $default(_that.path,_that.parent,_that.entries);case _:
+return $default(_that.path,_that.parent,_that.entries,_that.store);case _:
   return orElse();
 
 }
@@ -445,10 +456,10 @@ return $default(_that.path,_that.parent,_that.entries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String path,  String? parent,  List<FileBrowseEntry> entries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String path,  String? parent,  List<FileBrowseEntry> entries,  String? store)  $default,) {final _that = this;
 switch (_that) {
 case _FileBrowseResponse():
-return $default(_that.path,_that.parent,_that.entries);case _:
+return $default(_that.path,_that.parent,_that.entries,_that.store);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -465,10 +476,10 @@ return $default(_that.path,_that.parent,_that.entries);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String path,  String? parent,  List<FileBrowseEntry> entries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String path,  String? parent,  List<FileBrowseEntry> entries,  String? store)?  $default,) {final _that = this;
 switch (_that) {
 case _FileBrowseResponse() when $default != null:
-return $default(_that.path,_that.parent,_that.entries);case _:
+return $default(_that.path,_that.parent,_that.entries,_that.store);case _:
   return null;
 
 }
@@ -480,7 +491,7 @@ return $default(_that.path,_that.parent,_that.entries);case _:
 @JsonSerializable()
 
 class _FileBrowseResponse implements FileBrowseResponse {
-  const _FileBrowseResponse({required this.path, this.parent, required final  List<FileBrowseEntry> entries}): _entries = entries;
+  const _FileBrowseResponse({required this.path, this.parent, required final  List<FileBrowseEntry> entries, this.store}): _entries = entries;
   factory _FileBrowseResponse.fromJson(Map<String, dynamic> json) => _$FileBrowseResponseFromJson(json);
 
 @override final  String path;
@@ -492,6 +503,8 @@ class _FileBrowseResponse implements FileBrowseResponse {
   return EqualUnmodifiableListView(_entries);
 }
 
+/// Name the remote store calls itself, when the listing came from one.
+@override final  String? store;
 
 /// Create a copy of FileBrowseResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -506,16 +519,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other._entries, _entries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other._entries, _entries)&&(identical(other.store, store) || other.store == store));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(_entries));
+int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(_entries),store);
 
 @override
 String toString() {
-  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries)';
+  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries, store: $store)';
 }
 
 
@@ -526,7 +539,7 @@ abstract mixin class _$FileBrowseResponseCopyWith<$Res> implements $FileBrowseRe
   factory _$FileBrowseResponseCopyWith(_FileBrowseResponse value, $Res Function(_FileBrowseResponse) _then) = __$FileBrowseResponseCopyWithImpl;
 @override @useResult
 $Res call({
- String path, String? parent, List<FileBrowseEntry> entries
+ String path, String? parent, List<FileBrowseEntry> entries, String? store
 });
 
 
@@ -543,12 +556,13 @@ class __$FileBrowseResponseCopyWithImpl<$Res>
 
 /// Create a copy of FileBrowseResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? path = null,Object? parent = freezed,Object? entries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? path = null,Object? parent = freezed,Object? entries = null,Object? store = freezed,}) {
   return _then(_FileBrowseResponse(
 path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
 as String?,entries: null == entries ? _self._entries : entries // ignore: cast_nullable_to_non_nullable
-as List<FileBrowseEntry>,
+as List<FileBrowseEntry>,store: freezed == store ? _self.store : store // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 

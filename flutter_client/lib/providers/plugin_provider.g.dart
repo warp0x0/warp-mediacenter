@@ -105,7 +105,7 @@ final class ConfigurablePluginsProvider
 }
 
 String _$configurablePluginsHash() =>
-    r'95c86b39fab3f130e2ef569db75ade7dadb40499';
+    r'9dc1e90dc3c47511571abbf1daec0fa0b19eebb4';
 
 @ProviderFor(pluginSettingsSchema)
 final pluginSettingsSchemaProvider = PluginSettingsSchemaFamily._();

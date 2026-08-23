@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:async';
 import 'package:dpad/dpad.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,17 @@ class WidgetSection extends ConsumerStatefulWidget {
   final String mediaType;
   final String? provider;
   final String? category;
+
+  /// The row's saved params, carried through to "See More".
+  ///
+  /// For most lists these only repeat what the definition already declares, so
+  /// dropping them changed nothing. A *directory* list is the exception and the
+  /// reason this exists: its declared params are all `null` placeholders, and
+  /// the user's actual choice — which MDBList list this row points at — lives
+  /// only here. Without it the browse page asks for the bucket rather than the
+  /// list, and the plugin correctly answers with nothing.
+  final Map<String, dynamic>? params;
+
   final int rowIndex;
   // Stable identity for this row (its configIndex in the page's widget-config
   // list), independent of rowIndex's shifting visible position. Used only for
@@ -68,6 +80,7 @@ class WidgetSection extends ConsumerStatefulWidget {
     this.mediaType = 'movie',
     this.provider,
     this.category,
+    this.params,
     this.initialFocus = false,
     this.onRowFocusRequested,
     this.onFirstCardRegistered,
@@ -353,7 +366,19 @@ class _WidgetSectionState extends ConsumerState<WidgetSection>
       _registerFirstCard();
     }
     if (hadFocus && widget.items.isNotEmpty) {
-      _setBackdropForIndex(_selectedIdx.clamp(0, widget.items.length - 1));
+      // Deferred out of the build phase on purpose. `didUpdateWidget` runs
+      // while the tree is building, and Riverpod forbids writing a provider
+      // there — it throws "Tried to modify a provider while the widget tree
+      // was building" and abandons the rebuild.
+      //
+      // It went unnoticed because this only fires for a row that *has focus*
+      // while its widget is being updated, which needs something to move focus
+      // into a row that is rebuilding — a focus escape from another page did
+      // exactly that. The trigger was the escape; this was the crash.
+      final index = _selectedIdx.clamp(0, widget.items.length - 1);
+      afterNextFrame((_) {
+        if (mounted) _setBackdropForIndex(index);
+      });
     }
   }
 
@@ -511,6 +536,7 @@ class _WidgetSectionState extends ConsumerState<WidgetSection>
                           title: widget.title,
                           provider: widget.provider,
                           category: widget.category,
+                          params: widget.params,
                           mediaType: widget.mediaType,
                           t: t,
                           seeMoreFocusNode: _seeMoreFocusNode,
@@ -856,6 +882,7 @@ class _SectionHeader extends StatelessWidget {
   final String title;
   final String? provider;
   final String? category;
+  final Map<String, dynamic>? params;
   final String mediaType;
   final WarpTokens t;
   final FocusNode seeMoreFocusNode;
@@ -865,11 +892,27 @@ class _SectionHeader extends StatelessWidget {
     required this.title,
     required this.provider,
     required this.category,
+    required this.params,
     required this.mediaType,
     required this.t,
     required this.seeMoreFocusNode,
     required this.onDirection,
   });
+
+  /// The browse route for this row, params included.
+  ///
+  /// They travel as a JSON query parameter rather than in `extra`, matching the
+  /// wire format the catalog endpoint already takes — and unlike `extra`, a
+  /// query parameter survives a deep link or a restored route.
+  String get _browseRoute {
+    final query = <String>[
+      'type=$mediaType',
+      'title=${Uri.encodeComponent(title)}',
+      if (params != null && params!.isNotEmpty)
+        'params=${Uri.encodeComponent(jsonEncode(params))}',
+    ];
+    return '/catalog/$provider/$category?${query.join('&')}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -891,7 +934,7 @@ class _SectionHeader extends StatelessWidget {
           onDirection: onDirection,
           onTap: (provider != null && category != null)
               ? () => context.push(
-                  '/catalog/$provider/$category?type=$mediaType&title=${Uri.encodeComponent(title)}',
+                  _browseRoute,
                   extra: CatalogBrowseRouteExtra(
                     returnFocusNode: seeMoreFocusNode,
                   ),

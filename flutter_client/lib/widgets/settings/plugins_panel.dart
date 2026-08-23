@@ -7,6 +7,7 @@ import '../../providers/plugin_provider.dart';
 import '../../theme/warp_tokens.dart';
 import '../media/file_browser_modal.dart';
 import '../shared/dpad_controls.dart';
+import '../shared/warp_confirm_dialog.dart';
 import 'plugin_common.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -45,6 +46,7 @@ class _PluginsPanelState extends ConsumerState<PluginsPanel> {
   String? _error;
 
   Future<void> _install(String category) async {
+    if (_busyPluginId != null) return;
     final path = await FileBrowserModal.show(
       context,
       title: 'Select a plugin package',
@@ -70,6 +72,10 @@ class _PluginsPanelState extends ConsumerState<PluginsPanel> {
   }
 
   Future<void> _toggle(PluginCategory category, PluginSummary plugin) async {
+    // Guarded here rather than by disabling the controls. A `DpadFocusable`
+    // that goes disabled stops being focusable, and if it is the focused one
+    // the remote is left pointing at nothing.
+    if (_busyPluginId != null) return;
     setState(() {
       _busyPluginId = plugin.pluginId;
       _error = null;
@@ -94,35 +100,17 @@ class _PluginsPanelState extends ConsumerState<PluginsPanel> {
   }
 
   Future<void> _uninstall(PluginSummary plugin) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: const Color(0xFF15181C),
-        title: Text(
-          'Remove ${plugin.name}?',
-          style: const TextStyle(color: Colors.white),
-        ),
-        content: const Text(
+    if (_busyPluginId != null) return;
+    final confirmed = await WarpConfirmDialog.show(
+      context,
+      tokens: widget.t,
+      title: 'Remove ${plugin.name}?',
+      message:
           'Its settings and stored credentials are deleted too. '
           'This cannot be undone.',
-          style: TextStyle(color: Colors.white70),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text(
-              'Remove',
-              style: TextStyle(color: Colors.redAccent),
-            ),
-          ),
-        ],
-      ),
+      confirmLabel: 'Remove',
     );
-    if (confirmed != true || !mounted) return;
+    if (!confirmed || !mounted) return;
 
     setState(() {
       _busyPluginId = plugin.pluginId;
@@ -323,7 +311,6 @@ class _CategoryGroup extends StatelessWidget {
               focusNode: focusFor(installKey),
               onDirection: directionFor(installKey),
               onSelect: onInstall,
-              enabled: busyPluginId == null,
               padding: EdgeInsets.symmetric(
                 horizontal: gap * 0.85,
                 vertical: gap * 0.5,
@@ -506,47 +493,55 @@ class _PluginRow extends StatelessWidget {
               ),
             ),
             SizedBox(width: gap * 0.7),
-            if (busy)
-              SizedBox(
-                width: t.fontBody * 1.1,
-                height: t.fontBody * 1.1,
-                child: const CircularProgressIndicator(
-                  color: kAccent,
-                  strokeWidth: 2,
-                ),
-              )
-            else ...[
-              WarpDpadButton(
-                tokens: t,
-                focusNode: focusFor(removeKey),
-                onDirection: directionFor(removeKey),
-                onSelect: onUninstall,
-                enabled: !disabled,
-                padding: EdgeInsets.all(gap * 0.45),
-                focusBackgroundColor: Colors.redAccent.withAlpha(38),
-                focusBorderColor: Colors.redAccent,
-                child: Icon(
-                  Icons.delete_outline,
-                  size: t.fontBody,
-                  color: Colors.white54,
-                ),
+            // Both controls stay mounted and focusable for the whole life of
+            // the row, including while a request is in flight. Swapping them
+            // out for a spinner disposed whichever one the user had just
+            // pressed, and focus went with it — leaving the panel unresponsive
+            // right after the only action that could explain why. The pending
+            // state is shown *inside* the toggle instead.
+            WarpDpadButton(
+              tokens: t,
+              focusNode: focusFor(removeKey),
+              onDirection: directionFor(removeKey),
+              onSelect: onUninstall,
+              padding: EdgeInsets.all(gap * 0.45),
+              focusBackgroundColor: Colors.redAccent.withAlpha(38),
+              focusBorderColor: Colors.redAccent,
+              child: Icon(
+                Icons.delete_outline,
+                size: t.fontBody,
+                color: disabled ? Colors.white24 : Colors.white54,
               ),
-              SizedBox(width: gap * 0.5),
-              WarpDpadButton(
-                tokens: t,
-                focusNode: focusFor(toggleKey),
-                onDirection: directionFor(toggleKey),
-                onSelect: onToggle,
-                enabled: !disabled,
-                padding: EdgeInsets.symmetric(
-                  horizontal: gap * 0.4,
-                  vertical: gap * 0.4,
-                ),
-                backgroundColor: Colors.transparent,
-                borderColor: Colors.transparent,
-                child: _ToggleTrack(on: on, t: t),
+            ),
+            SizedBox(width: gap * 0.5),
+            WarpDpadButton(
+              tokens: t,
+              focusNode: focusFor(toggleKey),
+              onDirection: directionFor(toggleKey),
+              onSelect: onToggle,
+              padding: EdgeInsets.symmetric(
+                horizontal: gap * 0.4,
+                vertical: gap * 0.4,
               ),
-            ],
+              backgroundColor: Colors.transparent,
+              borderColor: Colors.transparent,
+              child: busy
+                  ? SizedBox(
+                      width: t.fontBody * 1.85 * 1.25,
+                      height: t.fontBody * 1.25,
+                      child: Center(
+                        child: SizedBox(
+                          width: t.fontBody * 1.1,
+                          height: t.fontBody * 1.1,
+                          child: const CircularProgressIndicator(
+                            color: kAccent,
+                            strokeWidth: 2,
+                          ),
+                        ),
+                      ),
+                    )
+                  : _ToggleTrack(on: on, t: t),
+            ),
           ],
         ),
       ),

@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:warp_mediacenter_client/api/api_client.dart';
 import 'package:warp_mediacenter_client/main.dart';
 import 'package:warp_mediacenter_client/navigation/tab_bar_focus_registry.dart';
+import 'package:warp_mediacenter_client/pages/catalog_browse_page.dart';
 import 'package:warp_mediacenter_client/providers/catalog_provider.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -126,6 +127,21 @@ void main() {
     final node = container.read(tabBarFocusRegistryProvider).forRoute('/');
     expect(node, isNotNull, reason: 'Movies tab pill must be registered');
     return node!;
+  }
+
+  /// Focus a node by its debug label, through the real widget tree.
+  bool focusByLabel(String label) {
+    FocusNode? found;
+    void visit(FocusNode node) {
+      if (node.debugLabel == label) found ??= node;
+      for (final child in node.children) {
+        visit(child);
+      }
+    }
+
+    visit(FocusManager.instance.rootScope);
+    found?.requestFocus();
+    return found != null;
   }
 
   Future<void> press(WidgetTester tester, LogicalKeyboardKey key) async {
@@ -268,6 +284,90 @@ void main() {
       _focusLabel(),
       'RibbonCard-r0-c0',
       reason: 'one Down must be enough, exactly as on the first descent',
+    );
+  });
+
+  // ── The browse page shares the Movies pill ────────────────────────────────
+  //
+  // /catalog/... is a child route of '/', so Up from its Back button reaches
+  // the Movies pill. Down from there used to run MoviesPage's handler and
+  // focus a row of the page *underneath* the one on screen — which then
+  // rebuilt a focused WidgetSection and threw "Tried to modify a provider
+  // while the widget tree was building".
+
+  Future<void> openBrowsePage(WidgetTester tester) async {
+    moviesPill().requestFocus();
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(_focusLabel(), 'RibbonCard-r0-c0');
+
+    // Card -> hero -> See More, then open it.
+    await press(tester, LogicalKeyboardKey.arrowUp);
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(
+      _focusLabel(),
+      'SeeMore-row0',
+      reason: 'Right from the hero group must reach See More',
+    );
+    await press(tester, LogicalKeyboardKey.enter);
+    expect(
+      find.byType(CatalogBrowsePage),
+      findsOneWidget,
+      reason: 'Select on See More must open the browse page',
+    );
+  }
+
+  testWidgets('Down from the pill returns to the browse page, not behind it', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'continue_watching', 'trending_day', 'popular'});
+    await openBrowsePage(tester);
+
+    expect(focusByLabel('CatalogBrowseBack'), isTrue);
+    await tester.pump();
+
+    await press(tester, LogicalKeyboardKey.arrowUp);
+    expect(
+      _focusLabel(),
+      'TabPill-/',
+      reason: 'Up from Back reaches the shared Movies pill',
+    );
+
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(
+      _focusLabel(),
+      'CatalogBrowseBack',
+      reason:
+          'Down must come back to the page on screen, not to a row of the '
+          'Movies page underneath it',
+    );
+    expect(
+      tester.takeException(),
+      isNull,
+      reason: 'focusing a row of a page that is not on screen threw',
+    );
+  });
+
+  testWidgets('leaving the browse page hands Down back to Movies', (
+    tester,
+  ) async {
+    await pumpApp(tester, {'continue_watching', 'trending_day', 'popular'});
+    await openBrowsePage(tester);
+
+    expect(focusByLabel('CatalogBrowseBack'), isTrue);
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.enter); // Back
+    expect(find.byType(CatalogBrowsePage), findsNothing);
+
+    moviesPill().requestFocus();
+    await tester.pump();
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(
+      _focusLabel(),
+      'RibbonCard-r0-c0',
+      reason:
+          'the browse page must hand its Down handler back rather than leave '
+          'the route with none',
     );
   });
 }

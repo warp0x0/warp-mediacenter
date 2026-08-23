@@ -121,6 +121,39 @@ def _notify_catalog_changed(plugin_id: Optional[str] = None) -> None:
         catalog.on_enabled_changed(plugin_id)
 
 
+def _notify_plugin_output_changed(record: PluginRecord) -> None:
+    """Drop what the host has cached *from* a plugin after its config changed.
+
+    Saving a credential or running a settings action changes what a plugin
+    returns, but the host caches in front of it do not know that. The catalog
+    pool is the one that bites: it is day-scoped, so a row first fetched while a
+    plugin was unconfigured caches empty and keeps serving empty for the rest of
+    the day. The user then enters the API key the panel just asked them for,
+    sees nothing change, and has no way to tell that it worked.
+
+    Cheap to be indiscriminate here — this runs on an explicit user action, not
+    a hot path, and the cost of dropping a pool that did not need dropping is
+    one refetch.
+    """
+
+    catalog = _catalog()
+    if catalog is not None:
+        try:
+            catalog.on_enabled_changed(record.plugin_id)
+        except Exception:  # noqa: BLE001 - the save itself already succeeded
+            log.warning("catalog_invalidate_failed", plugin_id=record.plugin_id, exc_info=True)
+
+    # A tracker's credentials changing means its watch state is now somebody
+    # else's — and Continue Watching is served through the catalog pool too.
+    if record.category == "tracker":
+        tracker = _tracker()
+        if tracker is not None:
+            try:
+                tracker.invalidate()
+            except Exception:  # noqa: BLE001
+                log.warning("tracker_invalidate_failed", plugin_id=record.plugin_id, exc_info=True)
+
+
 def _require(plugin_id: str) -> PluginRecord:
     record = _registry().get(plugin_id)
     if record is None:
@@ -275,6 +308,14 @@ async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
     where the plugin has to land. A URL source (e.g. a package published on
     GitHub Pages) is downloaded to a temp file first, then installed exactly
     like a local pick; the temp file is removed either way.
+
+    Installing invalidates the host's caches for that plugin. That is redundant
+    for a first install, which lands disabled and contributes nothing until it
+    is enabled — but installing over an *existing* plugin is how an update
+    arrives, and ``keep_enabled`` means it stays on across the swap with no
+    enable call to invalidate anything. Without this the new build is on disk
+    and imported while the definitions and pooled rows in front of it are still
+    the old one's, until something unrelated happens to clear them.
     """
 
     source = str(payload.get("source") or "").strip()
@@ -297,6 +338,7 @@ async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
         finally:
             path.unlink(missing_ok=True)
         log.info("plugin_installed_via_api", plugin_id=record.plugin_id, source="url")
+        _notify_plugin_output_changed(record)
         return {"plugin": _summary(record)}
 
     path = Path(source).expanduser()
@@ -311,6 +353,7 @@ async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
         raise HTTPException(status_code=400, detail=str(exc))
 
     log.info("plugin_installed_via_api", plugin_id=record.plugin_id, source="local")
+    _notify_plugin_output_changed(record)
     return {"plugin": _summary(record)}
 
 
@@ -444,7 +487,7 @@ async def save_settings(
     plugin never receives ``"__set__"`` as if it were a real value.
     """
 
-    _require(plugin_id)
+    record = _require(plugin_id)
     values = payload.get("values")
     if not isinstance(values, dict):
         raise HTTPException(status_code=400, detail="values object is required")
@@ -455,6 +498,7 @@ async def save_settings(
         plugin_id, LifecycleAction.SETTINGS_SAVE, {"values": cleaned}
     )
     _raise_for_envelope(result, default_status=400)
+    _notify_plugin_output_changed(record)
     return {"saved": response_data(result).get("saved", list(cleaned)), "ok": True}
 
 
@@ -468,7 +512,7 @@ async def run_plugin_action(
     a general remote-invoke for arbitrary action names.
     """
 
-    _require(plugin_id)
+    record = _require(plugin_id)
 
     schema = await get_settings_schema(plugin_id)
     declared = {
@@ -485,6 +529,10 @@ async def run_plugin_action(
 
     result = _manager().execute(plugin_id, LifecycleAction.action(action_id), payload)
     _raise_for_envelope(result)
+    # An action clears the plugin's own caches; the host's pool in front of it
+    # has to go too, or a button labelled "Refresh Widgets" refreshes the layer
+    # the user cannot see and leaves the one they can.
+    _notify_plugin_output_changed(record)
     return {"ok": True, "result": response_data(result)}
 
 

@@ -371,6 +371,30 @@ def catalog_definitions() -> Dict[str, Any]:
     return _catalog_service().definitions()
 
 
+@catalog_router.get("/source/{source_id}/directory/{directory_id}")
+def catalog_directory(
+    source_id: str,
+    directory_id: str,
+    media_type: str = Query(default="movie", regex="^(movie|show)$"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=50, ge=1, le=200),
+) -> Dict[str, Any]:
+    """Browse one page of a directory — a list of lists, not media.
+
+    Declared above the two-segment `/source/{source_id}/{list_id}` route to keep
+    this file's ordering discipline, though the segment counts differ so there is
+    no actual ambiguity.
+    """
+
+    return _catalog_service().directory(
+        source_id,
+        directory_id,
+        media_type=media_type,
+        page=page,
+        page_size=page_size,
+    )
+
+
 @catalog_router.get("/source/{source_id}/{list_id}")
 def catalog_by_source(
     source_id: str,

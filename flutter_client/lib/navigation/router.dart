@@ -74,6 +74,9 @@ GoRouter warpRouter(Ref ref) {
                           mediaType:
                               state.uri.queryParameters['type'] ?? 'movie',
                           title: state.uri.queryParameters['title'],
+                          params: decodeRouteParams(
+                            state.uri.queryParameters['params'],
+                          ),
                           returnFocusNode: extra is CatalogBrowseRouteExtra
                               ? extra.returnFocusNode
                               : null,

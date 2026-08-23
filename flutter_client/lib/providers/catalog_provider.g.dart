@@ -192,6 +192,142 @@ final class CatalogDefinitionsProvider
 String _$catalogDefinitionsHash() =>
     r'd4f98505a5280b43e73d2dc619e36907ed18bd8d';
 
+/// One page of a directory — a list of lists the user picks between.
+///
+/// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+/// not media, and none of the pooling, shuffling or TMDb enrichment that path
+/// applies makes sense for them.
+
+@ProviderFor(catalogDirectory)
+final catalogDirectoryProvider = CatalogDirectoryFamily._();
+
+/// One page of a directory — a list of lists the user picks between.
+///
+/// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+/// not media, and none of the pooling, shuffling or TMDb enrichment that path
+/// applies makes sense for them.
+
+final class CatalogDirectoryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CatalogDirectoryPage>,
+          CatalogDirectoryPage,
+          FutureOr<CatalogDirectoryPage>
+        >
+    with
+        $FutureModifier<CatalogDirectoryPage>,
+        $FutureProvider<CatalogDirectoryPage> {
+  /// One page of a directory — a list of lists the user picks between.
+  ///
+  /// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+  /// not media, and none of the pooling, shuffling or TMDb enrichment that path
+  /// applies makes sense for them.
+  CatalogDirectoryProvider._({
+    required CatalogDirectoryFamily super.from,
+    required ({String source, String directoryId, String mediaType, int page})
+    super.argument,
+  }) : super(
+         retry: null,
+         name: r'catalogDirectoryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$catalogDirectoryHash();
+
+  @override
+  String toString() {
+    return r'catalogDirectoryProvider'
+        ''
+        '$argument';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<CatalogDirectoryPage> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<CatalogDirectoryPage> create(Ref ref) {
+    final argument =
+        this.argument
+            as ({
+              String source,
+              String directoryId,
+              String mediaType,
+              int page,
+            });
+    return catalogDirectory(
+      ref,
+      source: argument.source,
+      directoryId: argument.directoryId,
+      mediaType: argument.mediaType,
+      page: argument.page,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CatalogDirectoryProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$catalogDirectoryHash() => r'6cf55586104b267e6e87b0df51b6cedbcf081b82';
+
+/// One page of a directory — a list of lists the user picks between.
+///
+/// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+/// not media, and none of the pooling, shuffling or TMDb enrichment that path
+/// applies makes sense for them.
+
+final class CatalogDirectoryFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<CatalogDirectoryPage>,
+          ({String source, String directoryId, String mediaType, int page})
+        > {
+  CatalogDirectoryFamily._()
+    : super(
+        retry: null,
+        name: r'catalogDirectoryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// One page of a directory — a list of lists the user picks between.
+  ///
+  /// Kept out of [catalogDataProvider] deliberately: these are list *descriptors*,
+  /// not media, and none of the pooling, shuffling or TMDb enrichment that path
+  /// applies makes sense for them.
+
+  CatalogDirectoryProvider call({
+    required String source,
+    required String directoryId,
+    required String mediaType,
+    int page = 1,
+  }) => CatalogDirectoryProvider._(
+    argument: (
+      source: source,
+      directoryId: directoryId,
+      mediaType: mediaType,
+      page: page,
+    ),
+    from: this,
+  );
+
+  @override
+  String toString() => r'catalogDirectoryProvider';
+}
+
 @ProviderFor(widgetsConfig)
 final widgetsConfigProvider = WidgetsConfigProvider._();
 

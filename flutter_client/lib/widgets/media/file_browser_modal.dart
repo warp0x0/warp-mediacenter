@@ -71,6 +71,10 @@ class _FileBrowserModalState extends ConsumerState<FileBrowserModal>
   // user browses locally again (breadcrumb, Up, or a folder tap).
   bool _remoteMode = false;
 
+  /// Name an indexed remote store calls itself, shown in place of the generic
+  /// remote-result label so the user can see which store they are inside.
+  String? _store;
+
   final _remoteUrlController = TextEditingController();
   final _remoteFieldFocusNode = FocusNode(
     debugLabel: 'FileBrowser-remote-field',
@@ -128,8 +132,17 @@ class _FileBrowserModalState extends ConsumerState<FileBrowserModal>
     }
   }
 
-  Future<void> _browseRemote() async {
-    final url = _remoteUrlController.text.trim();
+  Future<void> _browseRemote() => _browseRemoteUrl(_remoteUrlController.text);
+
+  /// Fetch one remote level.
+  ///
+  /// The response is the same shape a local listing has, so folders, files and
+  /// the parent link all come back already resolved to absolute URLs. That is
+  /// what lets a remote store be walked with the picker's ordinary navigation
+  /// rather than a second one built alongside it — the only thing that differs
+  /// is which endpoint a step goes to, which is what [_remoteMode] records.
+  Future<void> _browseRemoteUrl(String rawUrl) async {
+    final url = rawUrl.trim();
     if (url.isEmpty) return;
     setState(() {
       _loading = true;
@@ -146,23 +159,41 @@ class _FileBrowserModalState extends ConsumerState<FileBrowserModal>
         params: {'url': url},
       );
       final resp = FileBrowseResponse.fromJson(raw);
+      if (!mounted) return;
       setState(() {
         _path = resp.path;
         _parent = resp.parent;
         _entries = resp.entries;
+        _store = resp.store;
         _loading = false;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = _describeBrowseError(e);
         _loading = false;
       });
     }
   }
 
+  /// Surface the backend's own reason, not a Dio stack trace — "URL returned
+  /// HTTP 404" is actionable, `DioException [bad response]` is not.
+  String _describeBrowseError(Object error) {
+    final match = RegExp(
+      r'"detail"\s*:\s*"([^"]+)"',
+    ).firstMatch('$error');
+    return match?.group(1) ?? '$error';
+  }
+
   void _navigateTo(FileBrowseEntry entry) {
     if (entry.isDir) {
-      _browse(entry.path);
+      // A remote folder's path is a URL, which the local browse endpoint cannot
+      // stat — the step has to go back to the endpoint the listing came from.
+      if (_remoteMode) {
+        _browseRemoteUrl(entry.path);
+      } else {
+        _browse(entry.path);
+      }
     } else if (!widget.dirsOnly) {
       Navigator.of(context).pop(entry.path);
     }
@@ -256,8 +287,14 @@ class _FileBrowserModalState extends ConsumerState<FileBrowserModal>
                       // Up button
                       if (_parent != null)
                         _UpRow(onTap: () => _browse(_parent!), t: t),
-                    ] else
-                      _RemoteResultLabel(t: t),
+                    ] else ...[
+                      _RemoteResultLabel(store: _store, t: t),
+                      // A store hands back a parent URL for every level below
+                      // its root, so Up is the same control it is locally —
+                      // only the endpoint the step goes to differs.
+                      if (_parent != null)
+                        _UpRow(onTap: () => _browseRemoteUrl(_parent!), t: t),
+                    ],
 
                     // Body
                     Expanded(
@@ -513,12 +550,14 @@ class _OrDivider extends StatelessWidget {
 }
 
 class _RemoteResultLabel extends StatelessWidget {
+  final String? store;
   final WarpTokens t;
 
-  const _RemoteResultLabel({required this.t});
+  const _RemoteResultLabel({required this.store, required this.t});
 
   @override
   Widget build(BuildContext context) {
+    final named = store != null && store!.isNotEmpty;
     return Container(
       height: 36,
       alignment: Alignment.centerLeft,
@@ -526,13 +565,29 @@ class _RemoteResultLabel extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: Colors.white.withAlpha(8))),
       ),
-      child: Text(
-        'Remote result',
-        style: TextStyle(
-          color: Colors.white.withAlpha(140),
-          fontSize: 12,
-          fontWeight: FontWeight.w500,
-        ),
+      child: Row(
+        children: [
+          Icon(
+            named ? Icons.cloud_outlined : Icons.link,
+            size: 13,
+            color: Colors.white.withAlpha(140),
+          ),
+          const SizedBox(width: 7),
+          Flexible(
+            child: Text(
+              // A store that named itself is worth showing by name — it tells
+              // the user which one they are inside once they are several
+              // folders deep and the URL has scrolled out of view.
+              named ? store! : 'Remote result',
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white.withAlpha(140),
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -754,15 +809,37 @@ class _EntryList extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      entry.name,
-                      style: TextStyle(
-                        color: entry.isDir
-                            ? Colors.white
-                            : Colors.white.withAlpha(210),
-                        fontSize: t.fontBody,
-                      ),
-                      overflow: TextOverflow.ellipsis,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          entry.name,
+                          style: TextStyle(
+                            color: entry.isDir
+                                ? Colors.white
+                                : Colors.white.withAlpha(210),
+                            fontSize: t.fontBody,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        // Only an indexed store supplies this. A filename alone
+                        // does not say what a package is or which version it
+                        // is, and that is exactly what you want to know before
+                        // downloading one.
+                        if (entry.subtitle != null &&
+                            entry.subtitle!.isNotEmpty) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            entry.subtitle!,
+                            style: TextStyle(
+                              color: Colors.white.withAlpha(t.isTV ? 150 : 120),
+                              fontSize: t.fontSubtitle * 0.92,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ],
                     ),
                   ),
                   if (entry.isDir)
