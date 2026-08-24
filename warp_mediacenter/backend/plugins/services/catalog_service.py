@@ -21,6 +21,7 @@ keep working untouched for anyone who never installs a plugin.
 
 from __future__ import annotations
 
+import random
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -58,6 +59,29 @@ TARGET_BLOCK_ITEMS = 100
 
 #: Cap on pages pulled for block 0, whatever the arithmetic says.
 MAX_INITIAL_BLOCK_PAGES = 5
+
+#: How deep into a list the random start may reach.
+#:
+#: This is a *quality* limit, not a validity one, and the two are easy to
+#: conflate. ``max_page`` says which pages exist; this says which are worth
+#: showing. Allowing the full range is measurably wrong: TMDb permits 500 pages,
+#: and picking uniformly from them landed Horror on page 358 — titles like "My
+#: Bloody Banjo", the ten-thousandth most popular horror film. That is not
+#: variety, it is the bottom of the list.
+#:
+#: Expressed in pages rather than items so it scales with the source: 25 pages
+#: is TMDb's top 500 titles and TheTVDB's top 12,500, which is the right shape —
+#: a bigger page means a source that serves coarser slabs.
+RANDOM_PAGE_CEILING = 25
+
+#: How many times to retry a random start that landed past the end of the list.
+#:
+#: Each miss halves the range, so this is a bisection rather than a guess — an
+#: empty page *proves* the list is shorter than that page. Three is enough to
+#: cross two orders of magnitude, and page 1 is the floor, which always has
+#: content. Kept small because a miss costs a full round trip on TheTVDB (~3s)
+#: even though it is free on Simkl, which short-circuits past its own cap.
+MAX_RANDOM_PAGE_RETRIES = 3
 
 
 def initial_block_pages(page_size: int) -> int:
@@ -369,6 +393,7 @@ class CatalogService:
                 page_size=page_size,
                 preserve_order=preserve_order,
                 needed=needed,
+                definition=definition,
             )
             items = self._serve_window(
                 pool,
@@ -504,6 +529,124 @@ class CatalogService:
     # Pool growth
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _random_start_page(pool: CatalogPool, ceiling: int) -> int:
+        """Which page this list's day begins at.
+
+        Seeded from the same ``{date}-{key}`` the block shuffle uses, so the
+        choice is stable for the whole day and identical after a restart — a row
+        that reshuffled its window on every request would show the user
+        different titles each time they came back to the page.
+        """
+
+        if ceiling <= 1:
+            return 1
+        return random.Random(
+            f"{pool.day.isoformat()}-{pool.key}{pool.seed_salt}:start"
+        ).randint(1, ceiling)
+
+    @staticmethod
+    def _page_ceiling(
+        definition: Optional[CatalogListDef], pool: CatalogPool, page_size: int
+    ) -> int:
+        """Highest page worth starting at.
+
+        Two independent limits, and the smaller wins. [RANDOM_PAGE_CEILING] is
+        how deep is worth showing; the rest is how deep the list actually goes —
+        a bound already learned, then one declared by the list, then one derived
+        from a reported total. A short list is capped by its own length, a long
+        one by the depth limit, and neither can be exceeded by the other.
+        """
+
+        ceiling = RANDOM_PAGE_CEILING
+
+        limits = [pool.max_page, definition.max_page if definition else None]
+        if pool.total_hint and page_size > 0:
+            limits.append(max(1, -(-pool.total_hint // page_size)))  # ceil
+
+        for limit in limits:
+            if limit:
+                ceiling = min(ceiling, limit)
+        return max(1, ceiling)
+
+    def _seek_start_page(
+        self,
+        pool: CatalogPool,
+        source: Any,
+        list_id: str,
+        *,
+        definition: Optional[CatalogListDef],
+        media_type: str,
+        params: Mapping[str, Any],
+        page_size: int,
+    ) -> None:
+        """Place ``pool.next_page`` on a random page that actually has content.
+
+        A random page can land past the end of a list whose length the host
+        cannot know in advance — and an empty block 0 does not produce a short
+        row, it makes the row *vanish*, because a row with no items is hidden
+        entirely. So the landing is verified before it is committed to, and the
+        floor is page 1, which by definition has content if the list has any.
+        """
+
+        ceiling = self._page_ceiling(definition, pool, page_size)
+        candidate = self._random_start_page(pool, ceiling)
+        confirmed = False
+
+        for _ in range(MAX_RANDOM_PAGE_RETRIES):
+            if candidate <= 1:
+                break
+            try:
+                probe = source.fetch_page(
+                    list_id,
+                    media_type=media_type,
+                    params=params,
+                    page=candidate,
+                    page_size=page_size,
+                )
+            except Exception as exc:  # noqa: BLE001 - fall back, never fail the row
+                log.warning(
+                    "catalog_random_page_probe_failed",
+                    source=source.id,
+                    list_id=list_id,
+                    page=candidate,
+                    error=str(exc),
+                )
+                candidate = 1
+                break
+
+            if probe.items:
+                if probe.total is not None and pool.total_hint is None:
+                    pool.total_hint = probe.total
+                confirmed = True
+                break
+
+            # Empty: the list is shorter than this. That is information, not a
+            # failure — record it and bisect downward.
+            pool.note_end_of_list(candidate - 1)
+            if pool.max_page:
+                self._pools.remember_bound(pool.key, pool.max_page)
+            candidate //= 2
+
+        if not confirmed and candidate > 1:
+            # Retries ran out without ever seeing content. Committing to the
+            # last candidate would be committing to a page never shown to have
+            # any — which on a short list is most of them: bisecting 25 down
+            # three times reaches 3, and a one-page list has nothing there.
+            # Page 1 is the only page guaranteed to hold something.
+            candidate = 1
+
+        pool.start_page = max(1, candidate)
+        pool.next_page = pool.start_page
+        if pool.start_page > 1:
+            log.info(
+                "catalog_random_start",
+                source=source.id,
+                list_id=list_id,
+                page=pool.start_page,
+                ceiling=ceiling,
+            )
+
     def _grow_until(
         self,
         pool: CatalogPool,
@@ -515,11 +658,28 @@ class CatalogService:
         page_size: int,
         preserve_order: bool,
         needed: int,
+        definition: Optional[CatalogListDef] = None,
     ) -> None:
         """Pull upstream pages until the pool covers ``needed`` items.
 
         Caller holds ``pool.lock``.
         """
+
+        if (
+            pool.pages_fetched == 0
+            and definition is not None
+            and definition.random_page
+            and not preserve_order
+        ):
+            self._seek_start_page(
+                pool,
+                source,
+                list_id,
+                definition=definition,
+                media_type=media_type,
+                params=params,
+                page_size=page_size,
+            )
 
         while len(pool.items) < needed and pool.can_grow:
             added, reached_upstream = self._fetch_block(
@@ -643,7 +803,26 @@ class CatalogService:
 
         pool.pages_fetched += len(results)
         pool.next_page = start_page + len(page_numbers)
+
         if not upstream_has_more:
+            # A list read from page 1 is simply finished here. One started
+            # partway in is not: everything before its start page is still
+            # unfetched, so growth wraps rather than stopping — otherwise a row
+            # that happened to start near the end would hit Load More's wall
+            # after a handful of items.
+            pool.note_end_of_list(pool.next_page - 1)
+            if pool.max_page:
+                # Reaching the end during ordinary growth is the cheapest
+                # possible way to learn a list's length — it cost no extra
+                # request. Keep it so tomorrow's random start can use it.
+                self._pools.remember_bound(pool.key, pool.max_page)
+            if pool.start_page > 1 and not pool.wrapped:
+                pool.wrapped = True
+                pool.next_page = 1
+            else:
+                pool.exhausted = True
+        elif pool.wrapped and pool.next_page >= pool.start_page:
+            # Come full circle: every page has been seen once.
             pool.exhausted = True
 
         if not rows:
@@ -787,6 +966,26 @@ class CatalogService:
             self._pools.drop_source(plugin_id)
         # A shadow going up or down changes which source answers for `trakt`.
         self._pools.drop_source(self._trakt.id)
+
+    def reshuffle(self, source_id: str) -> None:
+        """Re-randomise everything this source serves, now.
+
+        Distinct from :meth:`on_enabled_changed`, which drops pools so they
+        rebuild from upstream. Rebuilding alone reproduces the *same* order —
+        the seed is date plus list identity, neither of which a refresh
+        changes — so a user pressing "Refresh Widgets" would watch the row
+        reload into exactly what it already showed.
+
+        Bumping the generation changes the seed, so the rebuild reshuffles and,
+        for a list that starts at a random page, lands somewhere new as well.
+        Definitions go too: the plugin may have just been told to stop
+        randomising, and that answer lives in ``catalog.lists``.
+        """
+
+        generation = self._pools.bump_generation(source_id)
+        self._pools.drop_source(source_id)
+        self.invalidate_definitions()
+        log.info("catalog_reshuffled", source=source_id, generation=generation)
 
     def on_watch_state_changed(self) -> None:
         """Drop pools whose contents are derived from what the user has watched.

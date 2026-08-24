@@ -135,6 +135,16 @@ def _try_int(value: Any) -> Optional[int]:
         return None
 
 
+def _positive(value: Optional[int]) -> Optional[int]:
+    """Keep an int only when it is a usable count.
+
+    A zero or negative bound would make the host's page picker choose from an
+    empty range, so it is dropped rather than trusted.
+    """
+
+    return value if (value is not None and value > 0) else None
+
+
 def _try_float(value: Any) -> Optional[float]:
     try:
         return float(value)
@@ -216,6 +226,28 @@ class CatalogListDef:
     #: keeps a supplied key only if the def already names it.  Omit that and the
     #: user's choice is silently dropped on the way to fetch.
     directory: bool = False
+    #: Start the day's pool at a *random page* rather than page 1.
+    #:
+    #: The daily shuffle only reorders what has been fetched, and the first
+    #: block is about a hundred items — so on a list of a hundred thousand, the
+    #: variety a user sees is drawn from its first fraction of a percent. This
+    #: moves the window instead of only shuffling it.
+    #:
+    #: Opt-in per list because it changes what a list *means*, not just its
+    #: order. For a genre or decade browse it is exactly right. For anything
+    #: ranked it is wrong: page 200 of "Top Scored" is the long tail, and a user
+    #: who asked for top-scored would be shown the opposite of it.
+    random_page: bool = False
+    #: Highest page this list can serve, when the source knows it up front.
+    #:
+    #: Only consulted for [random_page]. Without it the host must discover the
+    #: end by landing past it, which is free on a source that short-circuits
+    #: (Simkl caps genre browse at page 20 and answers instantly beyond it) and
+    #: costs a full round trip on one that does not (TheTVDB, ~3s).
+    #:
+    #: A source reporting an accurate ``total`` on fetch needs nothing here —
+    #: the host derives the bound from it.
+    max_page: Optional[int] = None
     #: Opaque to the host: stored in the widget config, handed back on fetch.
     params: Dict[str, Any] = field(default_factory=dict)
     sort_hint: Optional[str] = None
@@ -250,6 +282,15 @@ class CatalogListDef:
             page_size=page_size,
             preserve_order=bool(data.get("preserve_order", False)),
             directory=bool(data.get("directory", False)),
+            # Shuffling and moving the window are alternatives, not a pair: a
+            # list whose order is the information must not have its window
+            # moved either, so preserve_order vetoes random_page rather than
+            # relying on every plugin author to remember not to set both.
+            random_page=(
+                bool(data.get("random_page", False))
+                and not bool(data.get("preserve_order", False))
+            ),
+            max_page=_positive(_try_int(data.get("max_page"))),
             params=_clean_params(data.get("params")),
             sort_hint=(str(data["sort_hint"]) if data.get("sort_hint") else None),
         )
@@ -270,6 +311,10 @@ class CatalogListDef:
             payload["preserve_order"] = True
         if self.directory:
             payload["directory"] = True
+        if self.random_page:
+            payload["random_page"] = True
+        if self.max_page:
+            payload["max_page"] = int(self.max_page)
         if self.description:
             payload["description"] = self.description
         if self.params:

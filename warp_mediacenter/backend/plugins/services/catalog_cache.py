@@ -89,6 +89,32 @@ class CatalogPool:
         self.total_hint: Optional[int] = None
         self.blocks: int = 0
 
+        # ── Ring state, used only by a list that starts at a random page ──────
+        #
+        # Growth is normally 1, 2, 3, … and ends when upstream says so. Starting
+        # at page N instead means the pages *before* N are still unfetched when
+        # the end is reached, so growth wraps to 1 and continues until it comes
+        # back round to N. Without the wrap, a row starting near the end of a
+        # list could serve only a handful of items and then claim to be
+        # exhausted — Load More would stop far short of what is there.
+        #: Page block 0 began at.  1 for every list that did not opt in.
+        self.start_page: int = 1
+        #: True once growth has wrapped past the end back to page 1.
+        self.wrapped: bool = False
+        #: Highest page known to hold anything — declared, derived from a total,
+        #: or learned by landing past the end.
+        self.max_page: Optional[int] = None
+
+        #: Extra seed material, empty until the user asks for a reshuffle.
+        #: Set by the cache from its per-source generation counter.
+        self.seed_salt: str = ""
+
+    def note_end_of_list(self, last_page: int) -> None:
+        """Record that ``last_page`` was the final page with content."""
+
+        if last_page >= 1 and (self.max_page is None or last_page < self.max_page):
+            self.max_page = last_page
+
     # ------------------------------------------------------------------
 
     def is_stale(self, today: date) -> bool:
@@ -131,11 +157,15 @@ class CatalogPool:
             return 0
 
         if shuffle:
-            # Block 0's seed is byte-identical to the one the old fixed-pool
-            # code used, so today's home rows come back in exactly the order
-            # they did before this rewrite.  Later blocks salt it with the
-            # block index.
-            seed = f"{self.day.isoformat()}-{self.key}"
+            # Date and list identity, so the order is stable for the day and
+            # survives a restart.  Later blocks salt it with the block index.
+            #
+            # `seed_salt` is what makes "Refresh Widgets" do anything visible.
+            # Dropping a pool is not enough on its own: rebuilt from the same
+            # date and key it reproduces the identical order, so the user
+            # presses refresh and sees the same row. The salt changes, so the
+            # rebuild genuinely reshuffles.
+            seed = f"{self.day.isoformat()}-{self.key}{self.seed_salt}"
             if self.blocks > 0:
                 seed = f"{seed}:{self.blocks}"
             random.Random(seed).shuffle(fresh)
@@ -226,6 +256,62 @@ class CatalogPoolCache:
         self._lock = threading.Lock()
         self._pools: "OrderedDict[str, CatalogPool]" = OrderedDict()
 
+        # ── Page bounds, remembered across days ──────────────────────────────
+        #
+        # A pool is rebuilt every day, so anything it learned about the length
+        # of its list dies with it. That is fine for a list of thousands, whose
+        # bound is never reached. It is the whole game for a short one: "Now
+        # Playing" is a handful of pages, so a random start picked from the
+        # blind ceiling lands past the end, bisects down, and settles on page 1
+        # — every single day. The list would be opted in and never actually
+        # vary.
+        #
+        # Keeping the bound means day one pays to discover it and every day
+        # after picks from the range that really exists. Bounds outlive their
+        # pools and are not evicted with them: an int per list is nothing, and
+        # discarding it is what costs requests.
+        self._bounds: Dict[str, int] = {}
+
+        #: Reshuffle counter per source, bumped by "Refresh Widgets".  Feeds
+        #: every new pool's `seed_salt`, so a refresh produces a genuinely
+        #: different order instead of rebuilding the same one.
+        self._generations: Dict[str, int] = {}
+
+    def remember_bound(self, key: str, max_page: int) -> None:
+        """Record the highest page known to hold anything for this list."""
+
+        if max_page < 1:
+            return
+        with self._lock:
+            known = self._bounds.get(key)
+            # Keep the tightest bound seen: a later, smaller one is a better
+            # answer, not a contradiction.
+            if known is None or max_page < known:
+                self._bounds[key] = max_page
+
+    def bound_for(self, key: str) -> Optional[int]:
+        with self._lock:
+            return self._bounds.get(key)
+
+    @staticmethod
+    def source_of(key: str) -> str:
+        """The source id a pool key belongs to.  Keys are ``source:list:…``."""
+
+        return key.split(":", 1)[0]
+
+    def bump_generation(self, source_id: str) -> int:
+        """Give this source's pools new shuffle seeds from now on.
+
+        Counts rather than randomises so the effect is reproducible in a test
+        and legible in a log — generation 3 is generation 3, not an opaque
+        nonce.
+        """
+
+        with self._lock:
+            nxt = self._generations.get(source_id, 0) + 1
+            self._generations[source_id] = nxt
+            return nxt
+
     @staticmethod
     def key(
         source_id: str,
@@ -254,6 +340,10 @@ class CatalogPoolCache:
                 return pool
 
             pool = CatalogPool(key, today)
+            # Start the new day already knowing how long this list is.
+            pool.max_page = self._bounds.get(key)
+            generation = self._generations.get(self.source_of(key), 0)
+            pool.seed_salt = f":g{generation}" if generation else ""
             self._pools[key] = pool
             self._pools.move_to_end(key)
             while len(self._pools) > MAX_POOLS:

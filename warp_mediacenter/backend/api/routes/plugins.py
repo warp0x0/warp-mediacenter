@@ -47,6 +47,14 @@ router = APIRouter()
 #: retype credentials they have already entered.
 SECRET_PLACEHOLDER = "__set__"
 
+#: Conventional id for a plugin's "give me different rows now" action button.
+#:
+#: A plugin declares the button; the host recognises the id and adds the part a
+#: plugin cannot reach — reshuffling the pools it does not own. Any catalog
+#: plugin gets the behaviour by naming its button this, and one that names it
+#: something else still gets its caches dropped, just not a new shuffle.
+ACTION_REFRESH_WIDGETS = "refresh_widgets"
+
 #: Generous cap for a plugin package fetched from a URL (e.g. GitHub Pages) —
 #: plugins are Python + a manifest, not media, so anything near this is
 #: already suspicious rather than a legitimate package.
@@ -529,10 +537,25 @@ async def run_plugin_action(
 
     result = _manager().execute(plugin_id, LifecycleAction.action(action_id), payload)
     _raise_for_envelope(result)
+
     # An action clears the plugin's own caches; the host's pool in front of it
     # has to go too, or a button labelled "Refresh Widgets" refreshes the layer
     # the user cannot see and leaves the one they can.
     _notify_plugin_output_changed(record)
+
+    if action_id == ACTION_REFRESH_WIDGETS:
+        # Refresh means "give me different rows", which dropping pools does not
+        # deliver on its own — they rebuild from a seed made of the date and the
+        # list id, so the same order comes straight back. This changes the seed.
+        catalog = _catalog()
+        if catalog is not None:
+            try:
+                catalog.reshuffle(record.plugin_id)
+            except Exception:  # noqa: BLE001 - the action itself already ran
+                log.warning(
+                    "catalog_reshuffle_failed", plugin_id=record.plugin_id, exc_info=True
+                )
+
     return {"ok": True, "result": response_data(result)}
 
 

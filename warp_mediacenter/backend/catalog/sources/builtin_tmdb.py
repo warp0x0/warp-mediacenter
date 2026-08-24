@@ -47,6 +47,13 @@ _SHOW = ["show"]
 _BOTH = ["movie", "show"]
 
 
+#: TMDb rejects any page above this with a 400, regardless of the
+#: ``total_pages`` it reports — and it reports 58,576 for ``popular``. Picking a
+#: random page from the advertised range would therefore fail on almost every
+#: attempt, so the ceiling is imposed here rather than trusted from the payload.
+TMDB_MAX_PAGE = 500
+
+
 def _d(
     list_id: str,
     title: str,
@@ -54,6 +61,15 @@ def _d(
     group: str,
     media_types: List[str],
 ) -> CatalogListDef:
+    # Every list starts its day at a random page.
+    #
+    # This is only defensible because of the depth ceiling: `RANDOM_PAGE_CEILING`
+    # keeps the window inside TMDb's first few hundred entries, so a randomised
+    # "Top Rated" still shows genuinely top-rated films — just not the same
+    # twenty every day. Uncapped it would not be: the same list picked freely
+    # across TMDb's 500 permitted pages lands in the ten-thousandth-ranked
+    # weeds, which is the opposite of what the row promises.
+    randomised = True
     return CatalogListDef(
         id=list_id,
         title=title,
@@ -62,6 +78,8 @@ def _d(
         media_types=list(media_types),
         supports_pagination=True,
         page_size=PAGE_SIZE,
+        random_page=randomised,
+        max_page=TMDB_MAX_PAGE if randomised else None,
     )
 
 

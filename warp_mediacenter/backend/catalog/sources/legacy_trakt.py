@@ -74,6 +74,7 @@ def _build_list_defs() -> tuple[CatalogListDef, ...]:
             media_types=list(_BOTH),
             supports_pagination=True,
             page_size=PAGE_SIZE,
+            random_page=True,
         ),
         CatalogListDef(
             id="popular",
@@ -83,6 +84,7 @@ def _build_list_defs() -> tuple[CatalogListDef, ...]:
             media_types=list(_BOTH),
             supports_pagination=True,
             page_size=PAGE_SIZE,
+            random_page=True,
         ),
         CatalogListDef(
             id="anticipated",
@@ -92,6 +94,7 @@ def _build_list_defs() -> tuple[CatalogListDef, ...]:
             media_types=list(_BOTH),
             supports_pagination=True,
             page_size=PAGE_SIZE,
+            random_page=True,
         ),
     ]
 
@@ -113,6 +116,7 @@ def _build_list_defs() -> tuple[CatalogListDef, ...]:
                     media_types=list(_BOTH),
                     supports_pagination=True,
                     page_size=PAGE_SIZE,
+                    random_page=True,
                     params={"period": period},
                 )
             )

@@ -113,6 +113,53 @@ the user would notice being scrambled. (Continue Watching is the built-in
 example — shuffling it would put a show finished last month above the episode
 paused ten minutes ago.)
 
+### `random_page` and `max_page`
+
+The daily shuffle reorders what has been *fetched*, and the first block is about
+a hundred items — so on a list of a hundred thousand, a user's day-to-day
+variety is drawn from its first fraction of a percent. `random_page` moves the
+window instead of only shuffling it: the day's pool starts at a random page, and
+pagination continues from there, wrapping to page 1 at the end so Load More
+still reaches everything.
+
+```python
+{"id": "genre_horror", "title": "Horror", "group": "genre",
+ "supports_pagination": True, "page_size": 60,
+ "random_page": True,
+ "max_page": 20}       # optional — see below
+```
+
+**Opt in per list.** Which lists deserve it is a product decision, not a
+technical one — the shipped choice is the rows a user sees every session (TMDb's
+Trending, Popular, Top Rated and the theatrical rows; MDBList's list buckets)
+rather than the category lists someone opens deliberately expecting that
+category. `preserve_order` wins over this: setting both leaves the list alone.
+
+A ranked list can be randomised safely *because of the depth ceiling below*, not
+in spite of it. Confined to a source's first few hundred entries, a randomised
+"Top Rated" still shows genuinely top-rated titles — just not the same twenty
+every day. Let the window run the full length of the list and that stops being
+true, which is why the ceiling is not optional.
+
+`max_page` is the highest page that holds anything. Declare it when the number
+is a constant you already know — Simkl caps genre browse at page 20, so saying
+so costs the host nothing to learn. Omit it when your `catalog.fetch` reports an
+accurate `total`, as TheTVDB and MDBList do; the host derives the bound from
+that, and remembers it across days so only the first request of a list's life
+pays to discover its length. A short list is therefore worth opting in: it lands
+on page 1 the first day and spans its real range every day after.
+
+Neither field can produce an empty row. The host verifies a random page has
+content before committing to it, bisects downward when it does not, and falls
+back to page 1 — which by definition has something if the list has anything.
+That matters more than it sounds: a row with no items is not rendered short, it
+is hidden entirely.
+
+Note the host also caps how *deep* it will start regardless of what you declare.
+Allowing the full range is measurably worse: TMDb permits 500 pages, and picking
+uniformly from them landed Horror on page 358 — the ten-thousandth most popular
+horror film. `max_page` says which pages exist, not which are worth showing.
+
 `params` is **opaque to the host**. It is stored in the user's widget config and
 handed back verbatim on fetch, so a plugin can encode a genre slug or a sort
 order without the host parsing strings. It must be JSON scalars — anything the
