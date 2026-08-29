@@ -93,10 +93,15 @@ PlaybackBackend createPlaybackBackend() {
 }
 
 class MediaKitPlaybackBackend implements PlaybackBackend {
+  static const _audioAmpFilterLabel = '@warp_audio_amp';
+  static const _maxMpvSoftwareVolume = 1000.0;
+
   final mk.Player player = mk.Player();
   late final VideoController controller = VideoController(player);
   String _aspectRatioMode = 'fit';
   double _audioAmplificationDb = 0.0;
+  bool _audioPassthrough = false;
+  double _baseVolume = 100.0;
 
   @override
   bool get isNativeAndroid => false;
@@ -111,7 +116,7 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   Duration get duration => player.state.duration;
 
   @override
-  double get volume => player.state.volume;
+  double get volume => _baseVolume;
 
   @override
   bool get firstFrameRendered => true;
@@ -145,7 +150,9 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   Stream<Duration> get durationStream => player.stream.duration;
 
   @override
-  Stream<double> get volumeStream => player.stream.volume;
+  Stream<double> get volumeStream => player.stream.volume
+      .map(_uiVolumeFromEffectiveVolume)
+      .distinct((previous, current) => previous.round() == current.round());
 
   @override
   Stream<bool> get completedStream => player.stream.completed;
@@ -200,7 +207,7 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   }) async {
     await player.open(mk.Media(source), play: autoplay);
     if (startPosition > Duration.zero) await player.seek(startPosition);
-    if (_audioAmplificationDb > 0) await _applyAudioAmplificationFilter();
+    await _applyAudioAmplification();
   }
 
   @override
@@ -213,8 +220,10 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   Future<void> seek(Duration position) => player.seek(position);
 
   @override
-  Future<void> setVolume(double value) =>
-      player.setVolume(value.clamp(0.0, 100.0).toDouble());
+  Future<void> setVolume(double value) async {
+    _baseVolume = value.clamp(0.0, 100.0).toDouble();
+    await _applyEffectiveVolume();
+  }
 
   @override
   Future<void> stop() => player.stop();
@@ -234,14 +243,14 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   @override
   Future<void> setAudioAmplificationDb(double db) async {
     _audioAmplificationDb = db.clamp(0.0, 30.0).toDouble();
-    await _applyAudioAmplificationFilter();
+    await _applyAudioAmplification();
   }
 
   @override
-  Future<void> setAudioPassthrough(bool enabled) => _setMpvProperty(
-    'audio-spdif',
-    enabled ? 'ac3,dts,dts-hd,eac3,truehd' : '',
-  );
+  Future<void> setAudioPassthrough(bool enabled) async {
+    _audioPassthrough = enabled;
+    await _applyAudioPassthrough();
+  }
 
   @override
   Future<void> setDolbyMode(bool enabled) =>
@@ -318,14 +327,63 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
     } catch (_) {}
   }
 
+  Future<void> _commandMpv(List<String> command) async {
+    final platform = player.platform;
+    if (platform == null) return;
+    try {
+      await (platform as dynamic).command(command);
+    } catch (_) {}
+  }
+
+  double get _requestedAudioGain =>
+      math.pow(10, _audioAmplificationDb / 20).toDouble();
+
+  double get _mpvVolumeGain =>
+      math.min(_requestedAudioGain, _maxMpvSoftwareVolume / 100.0);
+
+  double get _filterGain => _requestedAudioGain / _mpvVolumeGain;
+
+  double _uiVolumeFromEffectiveVolume(double effectiveVolume) =>
+      (effectiveVolume / _mpvVolumeGain).clamp(0.0, 100.0).toDouble();
+
+  Future<void> _applyAudioAmplification() async {
+    await _applyAudioPassthrough();
+    await _setMpvProperty(
+      'volume-max',
+      _audioAmplificationDb <= 0.05
+          ? '100'
+          : _maxMpvSoftwareVolume.toStringAsFixed(0),
+    );
+    await _applyAudioAmplificationFilter();
+    await _applyEffectiveVolume();
+  }
+
+  Future<void> _applyEffectiveVolume() async {
+    await player.setVolume(
+      (_baseVolume * _mpvVolumeGain)
+          .clamp(0.0, _maxMpvSoftwareVolume)
+          .toDouble(),
+    );
+  }
+
+  Future<void> _applyAudioPassthrough() => _setMpvProperty(
+    'audio-spdif',
+    _audioPassthrough && _audioAmplificationDb <= 0.05
+        ? 'ac3,dts,dts-hd,eac3,truehd'
+        : '',
+  );
+
   Future<void> _applyAudioAmplificationFilter() async {
-    if (_audioAmplificationDb <= 0.05) {
-      await _setMpvProperty('af', '');
+    await _commandMpv(['af', 'remove', _audioAmpFilterLabel]);
+    if (_audioAmplificationDb <= 0.05 || _filterGain <= 1.0005) {
       return;
     }
 
-    final gain = math.pow(10, _audioAmplificationDb / 20).toDouble();
-    await _setMpvProperty('af', 'lavfi=[volume=${gain.toStringAsFixed(4)}]');
+    await _commandMpv([
+      'af',
+      'add',
+      '$_audioAmpFilterLabel:lavfi=[volume=${_filterGain.toStringAsFixed(4)}]',
+    ]);
   }
 
   List<PlaybackTrackInfo> _mapAudioTracks(List<mk.AudioTrack> tracks) =>
