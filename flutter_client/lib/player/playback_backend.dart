@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:media_kit/media_kit.dart' as mk;
@@ -95,6 +96,7 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   final mk.Player player = mk.Player();
   late final VideoController controller = VideoController(player);
   String _aspectRatioMode = 'fit';
+  double _audioAmplificationDb = 0.0;
 
   @override
   bool get isNativeAndroid => false;
@@ -198,6 +200,7 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   }) async {
     await player.open(mk.Media(source), play: autoplay);
     if (startPosition > Duration.zero) await player.seek(startPosition);
+    if (_audioAmplificationDb > 0) await _applyAudioAmplificationFilter();
   }
 
   @override
@@ -229,7 +232,10 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
   );
 
   @override
-  Future<void> setAudioAmplificationDb(double db) async {}
+  Future<void> setAudioAmplificationDb(double db) async {
+    _audioAmplificationDb = db.clamp(0.0, 30.0).toDouble();
+    await _applyAudioAmplificationFilter();
+  }
 
   @override
   Future<void> setAudioPassthrough(bool enabled) => _setMpvProperty(
@@ -310,6 +316,16 @@ class MediaKitPlaybackBackend implements PlaybackBackend {
     try {
       await (platform as dynamic).setProperty(property, value);
     } catch (_) {}
+  }
+
+  Future<void> _applyAudioAmplificationFilter() async {
+    if (_audioAmplificationDb <= 0.05) {
+      await _setMpvProperty('af', '');
+      return;
+    }
+
+    final gain = math.pow(10, _audioAmplificationDb / 20).toDouble();
+    await _setMpvProperty('af', 'lavfi=[volume=${gain.toStringAsFixed(4)}]');
   }
 
   List<PlaybackTrackInfo> _mapAudioTracks(List<mk.AudioTrack> tracks) =>
