@@ -2,10 +2,10 @@
 
 ## Repo Shape
 
-- `warp_mediacenter/` is the Python backend/runtime package; there is no `pyproject.toml` or `setup.py`, so run module commands from the repo root.
-- `flutter_client/` is the active Flutter client. There is currently no tracked `frontend/` directory; `scripts/prepare_tauri_mpv_sidecar.py` still targets that absent tree.
-- `Torrent-Api-py/` is a nested git repo with its own `AGENTS.md`; read that file before editing inside it. Root startup can launch its `main.py`.
-- `warp-mediacenter-client/` and `Resources/` are ignored by root `.gitignore`; do not treat them as tracked app code unless explicitly asked.
+- `warp_mediacenter/` is the Python backend/runtime package; there is no `pyproject.toml` or `setup.py`, so run Python module commands from the repo root.
+- `flutter_client/` is the active Flutter client. There is no tracked `frontend/`; `scripts/prepare_tauri_mpv_sidecar.py` still writes Tauri sidecars under that absent tree.
+- `Torrent-Api-py/` is a nested git repo with its own `AGENTS.md`; read it before editing there. Root `warp-startup` can launch its `main.py`.
+- Root `.gitignore` ignores `.claude/`, `*.code-workspace`, root `Resources/`, and `warp-mediacenter-client/`; do not treat those as tracked app code unless asked.
 
 ## Commands
 
@@ -14,10 +14,11 @@
 - CLI discovery: `python -m warp_mediacenter.cli.media --help` and `python -m warp_mediacenter.cli.admin --help`
 - Full API server with services wired: `python -m warp_mediacenter.cli.media serve --host 0.0.0.0 --port 8000`
 - API + Torrent-API-Py: `python -m warp_mediacenter.cli.media warp-startup --port 8000 --torrent-port 8009`
-- API contract smoke: `python scripts/phase6_contract_smoke.py` requires `httpx`, which is not in root `requirements.txt`.
-- Python focused verification: `python -m py_compile <changed .py files>` plus the relevant CLI/API smoke above; no pytest config or Python linter/type checker is present.
+- Player API contract smoke: `python scripts/phase6_contract_smoke.py`; it imports `httpx`, which is not in root `requirements.txt`.
+- Catalog HTTP smoke, with API already running: `python scripts/catalog_smoke.py --base http://localhost:8000 [--source ID]`; this exercises rows the way the Flutter client fetches them.
+- Python focused verification: `python -m py_compile <changed .py files>` plus the relevant CLI/API smoke; there is no pytest config, Python linter, mypy config, pre-commit, or CI workflow.
 - Flutter setup/checks from `flutter_client/`: `flutter pub get`, `dart run build_runner build --delete-conflicting-outputs`, `flutter analyze`, `flutter test`
-- Single Flutter test from `flutter_client/`: `flutter test test/widget_test.dart`
+- Single Flutter test from `flutter_client/`: `flutter test test/widget_test.dart` or any specific file under `test/`.
 
 ## Backend Notes
 
@@ -25,12 +26,12 @@
 - `warp-media ui` imports missing `warp_mediacenter.ui.app`; do not use it as a working desktop entrypoint unless adding that package.
 - FastAPI routes are registered in `warp_mediacenter/backend/api/app.py` under `/api/v1/*`; service wiring lives in `warp_mediacenter/cli/api_server.py` and `warp_mediacenter/backend/api/middleware/container.py`.
 - Settings load `warp_mediacenter/.env` (not repo-root `.env`). JSON config placeholders like `${TMDB_API_KEY}` expand from `os.environ` and become empty strings if unset.
-- Runtime DB/cache/tokens/plugins resolve under `warp_mediacenter/var/`; config paths are in `warp_mediacenter/config/config_paths.json`.
+- Runtime DB/cache/tokens/plugins default under `warp_mediacenter/var/`; path overrides/defaults are in `warp_mediacenter/config/settings/paths.py` plus `warp_mediacenter/config/config_paths.json`.
 - SQLite schema auto-migrates on `warp_mediacenter/backend/persistence/sqlite.py:connect()`. Add a new incremental migration and bump `_SCHEMA_VERSION`; do not rewrite already-applied migration steps.
 - Use `InformationProviders` (`warp_mediacenter/backend/information_handlers/providers.py`) as the TMDb/Trakt/public-archives facade; Trakt can be unavailable while other providers still work.
 - Normalized media types/models live in `warp_mediacenter/backend/information_handlers/models.py`; avoid returning raw provider payloads from new API surfaces unless an existing route already does.
 - Playback is client-owned. Backend player routes should stay limited to preload sessions, loopback stream proxying, subtitle search/download/file serving, and scrobble endpoints.
-- Torrent search depends on RealDebrid and/or Torrent-API-Py. Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate Torrent-API-Py; the `warp-startup` warning mentions `TORRENT_API_EXECUTABLE`, but code does not read it.
+- Torrent search depends on RealDebrid and/or Torrent-API-Py. Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate Torrent-API-Py; code does not read `TORRENT_API_EXECUTABLE`.
 - Plugins require a `plugin.json`; entrypoints must be `module:function` (`warp_mediacenter/backend/plugins/manifest.py`).
 
 ## Flutter Notes
@@ -40,9 +41,8 @@
 - Routing is generated from `flutter_client/lib/navigation/router.dart` with GoRouter/Riverpod; generated `*.g.dart` and `*.freezed.dart` files are tracked.
 - Rerun `dart run build_runner build --delete-conflicting-outputs` after changing Riverpod providers, GoRouter routes, or json/freezed models.
 - `flutter_client/build.yaml` sets `json_serializable` `field_rename: snake`; keep backend JSON field names aligned with that.
-- `flutter_client/analysis_options.yaml` excludes `third_party/**`; do not assume analyzer covers the vendored `better_player_enhanced` plugin.
+- `flutter_client/analysis_options.yaml` excludes `third_party/**`; `flutter analyze` will not cover the vendored `better_player_enhanced` plugin.
 
-## Verification Gaps
+## Low-Signal Docs
 
-- No root CI, pre-commit, Makefile/task runner, Python formatter, Python linter, mypy, or pytest config is present.
 - Root `README.md` and `warp_mediacenter/backend/information_handlers/README.md` are empty; trust executable config and source over those docs.
