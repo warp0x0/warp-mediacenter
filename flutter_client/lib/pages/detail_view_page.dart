@@ -1030,6 +1030,7 @@ class _DetailViewPageState extends ConsumerState<DetailViewPage>
         'title': widget.item?.title ?? widget.mediaId,
         'mediaType': widget.mediaType,
         'tmdbId': widget.mediaId,
+        'year': widget.item?.year,
         'season': season,
         'episode': episode,
         'resumeFromFrac': resumeFromFrac,

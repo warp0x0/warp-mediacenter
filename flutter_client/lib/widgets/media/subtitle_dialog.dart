@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../api/api_client.dart';
 import '../../models/subtitle.dart' as subtitle_models;
 import '../../player/playback_backend.dart';
+import '../../providers/subtitle_preferences_provider.dart';
 import '../../theme/warp_tokens.dart';
 import 'file_browser_modal.dart';
 import '../shared/modal_focus_restore.dart';
@@ -450,7 +451,7 @@ class _SearchTab extends ConsumerStatefulWidget {
 }
 
 class _SearchTabState extends ConsumerState<_SearchTab> {
-  String _language = 'eng';
+  late String _language;
   bool _searching = false;
   String? _loadingKey;
   List<subtitle_models.SubtitleSearchResult> _results = [];
@@ -459,6 +460,7 @@ class _SearchTabState extends ConsumerState<_SearchTab> {
   @override
   void initState() {
     super.initState();
+    _language = ref.read(subtitleLanguageProvider);
     WidgetsBinding.instance.addPostFrameCallback((_) => _search());
   }
 
@@ -578,33 +580,15 @@ class _SearchTabState extends ConsumerState<_SearchTab> {
                 ),
               ),
               const SizedBox(width: 12),
-              _LangChip(
-                code: 'eng',
-                label: 'English',
-                selected: _language == 'eng',
-                onTap: () => _selectLanguage('eng'),
-              ),
-              const SizedBox(width: 7),
-              _LangChip(
-                code: 'fra',
-                label: 'French',
-                selected: _language == 'fra',
-                onTap: () => _selectLanguage('fra'),
-              ),
-              const SizedBox(width: 7),
-              _LangChip(
-                code: 'deu',
-                label: 'German',
-                selected: _language == 'deu',
-                onTap: () => _selectLanguage('deu'),
-              ),
-              const SizedBox(width: 7),
-              _LangChip(
-                code: 'spa',
-                label: 'Spanish',
-                selected: _language == 'spa',
-                onTap: () => _selectLanguage('spa'),
-              ),
+              for (final option in subtitleLanguageOptions) ...[
+                _LangChip(
+                  code: option.code,
+                  label: option.label,
+                  selected: _language == option.code,
+                  onTap: () => _selectLanguage(option.code),
+                ),
+                const SizedBox(width: 7),
+              ],
               const Spacer(),
               _GlassIconButton(icon: Icons.refresh, onTap: _search),
             ],

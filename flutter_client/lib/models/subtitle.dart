@@ -50,6 +50,38 @@ abstract class SubtitleDownloadResponse with _$SubtitleDownloadResponse {
 }
 
 @freezed
+abstract class PreparedSubtitle with _$PreparedSubtitle {
+  const factory PreparedSubtitle({
+    required String id,
+    required String provider,
+    required String language,
+    required double score,
+    required String release,
+    required String fileName,
+    required String path,
+    required String url,
+  }) = _PreparedSubtitle;
+
+  factory PreparedSubtitle.fromJson(Map<String, dynamic> json) =>
+      _$PreparedSubtitleFromJson(json);
+}
+
+@freezed
+abstract class PreparedSubtitlesResponse with _$PreparedSubtitlesResponse {
+  const factory PreparedSubtitlesResponse({
+    required String query,
+    required String mediaKind,
+    required String language,
+    required List<PreparedSubtitle> results,
+    required int count,
+    @Default([]) List<Map<String, dynamic>> failures,
+  }) = _PreparedSubtitlesResponse;
+
+  factory PreparedSubtitlesResponse.fromJson(Map<String, dynamic> json) =>
+      _$PreparedSubtitlesResponseFromJson(json);
+}
+
+@freezed
 abstract class SubtitleLoadResponse with _$SubtitleLoadResponse {
   const factory SubtitleLoadResponse({
     required String status,

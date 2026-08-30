@@ -106,7 +106,8 @@ class MainActivity : FlutterActivity() {
                     }
                     val title = call.argument<String>("title")
                     val positionMs = call.argument<Number>("positionMs")?.toLong()
-                    result.success(launchMxPlayer(url, title, positionMs))
+                    val subtitles = readExternalSubtitles(call.argument<List<Any?>>("subtitles"))
+                    result.success(launchMxPlayer(url, title, positionMs, subtitles))
                 }
 
                 else -> result.notImplemented()
@@ -116,9 +117,14 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    private fun launchMxPlayer(url: String, title: String?, positionMs: Long?): Boolean {
+    private fun launchMxPlayer(
+        url: String,
+        title: String?,
+        positionMs: Long?,
+        subtitles: List<MxSubtitle>,
+    ): Boolean {
         if (!isPackageInstalled(MX_PLAYER_FREE_PACKAGE)) return false
-        Log.i(TAG, "launchMxPlayer positionMs=${positionMs ?: 0L} title=${!title.isNullOrBlank()} url=$url")
+        Log.i(TAG, "launchMxPlayer positionMs=${positionMs ?: 0L} title=${!title.isNullOrBlank()} subtitles=${subtitles.size} url=$url")
         val uri = Uri.parse(url)
         val intent = Intent(Intent.ACTION_VIEW).apply {
             // MX Player requires the concrete activity class for HTTP/HTTPS
@@ -136,9 +142,29 @@ class MainActivity : FlutterActivity() {
                 val position = it.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
                 putExtra("position", position)
             }
+            if (subtitles.isNotEmpty()) {
+                val subtitleUris = subtitles.map { Uri.parse(it.url) }.toTypedArray()
+                putExtra("subs", subtitleUris)
+                putExtra("subs.name", subtitles.map { it.name }.toTypedArray())
+                putExtra("subs.filename", subtitles.map { it.fileName }.toTypedArray())
+                putExtra("subs.enable", arrayOf(subtitleUris.first()))
+            }
         }
         startActivityForResult(intent, EXTERNAL_PLAYER_REQUEST_CODE)
         return true
+    }
+
+    private fun readExternalSubtitles(value: List<Any?>?): List<MxSubtitle> {
+        if (value.isNullOrEmpty()) return emptyList()
+        return value.mapNotNull { raw ->
+            val map = raw as? Map<*, *> ?: return@mapNotNull null
+            val url = map["url"]?.toString()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+            val fileName = map["fileName"]?.toString()?.takeIf { it.isNotBlank() }
+                ?: Uri.parse(url).lastPathSegment
+                ?: "subtitle.srt"
+            val name = map["name"]?.toString()?.takeIf { it.isNotBlank() } ?: fileName
+            MxSubtitle(url = url, name = name, fileName = fileName)
+        }
     }
 
     private fun inferVideoMime(url: String): String {
@@ -194,3 +220,9 @@ class MainActivity : FlutterActivity() {
         private const val TAG = "WarpExternalPlayer"
     }
 }
+
+private data class MxSubtitle(
+    val url: String,
+    val name: String,
+    val fileName: String,
+)

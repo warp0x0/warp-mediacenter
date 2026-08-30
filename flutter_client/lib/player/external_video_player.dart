@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
+import '../models/subtitle.dart';
+
 const _methods = MethodChannel('warp/external_player/methods');
 const _events = EventChannel('warp/external_player/events');
 
@@ -59,12 +61,25 @@ class ExternalVideoPlayer {
     required String url,
     String? title,
     int? positionMs,
+    List<PreparedSubtitle> subtitles = const [],
   }) async {
     if (!Platform.isAndroid) return false;
     return await _methods.invokeMethod<bool>('launchMxPlayer', {
           'url': url,
           if (title != null && title.isNotEmpty) 'title': title,
           if (positionMs != null && positionMs > 0) 'positionMs': positionMs,
+          if (subtitles.isNotEmpty)
+            'subtitles': [
+              for (final subtitle in subtitles)
+                {
+                  'url': subtitle.url,
+                  'name': subtitle.release.isNotEmpty
+                      ? subtitle.release
+                      : subtitle.fileName,
+                  'fileName': subtitle.fileName,
+                  'language': subtitle.language,
+                },
+            ],
         }) ??
         false;
   }

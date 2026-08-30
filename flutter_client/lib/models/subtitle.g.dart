@@ -76,6 +76,58 @@ Map<String, dynamic> _$SubtitleDownloadResponseToJson(
   'url': instance.url,
 };
 
+_PreparedSubtitle _$PreparedSubtitleFromJson(Map<String, dynamic> json) =>
+    _PreparedSubtitle(
+      id: json['id'] as String,
+      provider: json['provider'] as String,
+      language: json['language'] as String,
+      score: (json['score'] as num).toDouble(),
+      release: json['release'] as String,
+      fileName: json['file_name'] as String,
+      path: json['path'] as String,
+      url: json['url'] as String,
+    );
+
+Map<String, dynamic> _$PreparedSubtitleToJson(_PreparedSubtitle instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'provider': instance.provider,
+      'language': instance.language,
+      'score': instance.score,
+      'release': instance.release,
+      'file_name': instance.fileName,
+      'path': instance.path,
+      'url': instance.url,
+    };
+
+_PreparedSubtitlesResponse _$PreparedSubtitlesResponseFromJson(
+  Map<String, dynamic> json,
+) => _PreparedSubtitlesResponse(
+  query: json['query'] as String,
+  mediaKind: json['media_kind'] as String,
+  language: json['language'] as String,
+  results: (json['results'] as List<dynamic>)
+      .map((e) => PreparedSubtitle.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  count: (json['count'] as num).toInt(),
+  failures:
+      (json['failures'] as List<dynamic>?)
+          ?.map((e) => e as Map<String, dynamic>)
+          .toList() ??
+      const [],
+);
+
+Map<String, dynamic> _$PreparedSubtitlesResponseToJson(
+  _PreparedSubtitlesResponse instance,
+) => <String, dynamic>{
+  'query': instance.query,
+  'media_kind': instance.mediaKind,
+  'language': instance.language,
+  'results': instance.results.map((e) => e.toJson()).toList(),
+  'count': instance.count,
+  'failures': instance.failures,
+};
+
 _SubtitleLoadResponse _$SubtitleLoadResponseFromJson(
   Map<String, dynamic> json,
 ) => _SubtitleLoadResponse(
