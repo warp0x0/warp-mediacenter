@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:dpad/dpad.dart';
@@ -9,9 +10,11 @@ import 'package:window_manager/window_manager.dart';
 
 import 'api/api_client.dart';
 import 'navigation/router.dart';
+import 'player/external_video_player.dart';
 import 'providers/subtitle_preferences_provider.dart';
 import 'theme/warp_theme.dart';
 import 'theme/warp_tokens.dart';
+import 'widgets/media/mx_player_install_dialog.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -110,10 +113,54 @@ class WarpApp extends ConsumerWidget {
               : null,
         )(context, child);
         if (!isTv) return dpadWrapped;
-        return _TvViewportScale(child: dpadWrapped);
+        return _TvViewportScale(
+          child: _MxPlayerStartupGate(child: dpadWrapped),
+        );
       },
     );
   }
+}
+
+class _MxPlayerStartupGate extends ConsumerStatefulWidget {
+  final Widget child;
+
+  const _MxPlayerStartupGate({required this.child});
+
+  @override
+  ConsumerState<_MxPlayerStartupGate> createState() =>
+      _MxPlayerStartupGateState();
+}
+
+class _MxPlayerStartupGateState extends ConsumerState<_MxPlayerStartupGate> {
+  bool _checked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_checkMxPlayer());
+    });
+  }
+
+  Future<void> _checkMxPlayer() async {
+    if (_checked || !mounted || !Platform.isAndroid) return;
+    _checked = true;
+    if (ref.read(uiDensityProvider) != UiDensity.tv) return;
+    if (await ExternalVideoPlayer.isInstalled()) return;
+    if (!mounted) return;
+    final tokens = WarpTokens(
+      ref.read(uiDensityProvider),
+      MediaQuery.sizeOf(context),
+    );
+    await MxPlayerInstallDialog.show(
+      context,
+      promptContext: MxPlayerInstallPromptContext.startup,
+      tokens: tokens,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _TvViewportScale extends StatelessWidget {

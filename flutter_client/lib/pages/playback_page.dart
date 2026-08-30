@@ -15,6 +15,7 @@ import '../player/playback_backend.dart';
 import '../providers/detail_provider.dart';
 import '../providers/subtitle_preferences_provider.dart';
 import '../theme/warp_tokens.dart';
+import '../widgets/media/mx_player_install_dialog.dart';
 import '../widgets/media/subtitle_dialog.dart';
 import '../widgets/shared/tv_modal_chrome_scale.dart';
 import '../navigation/after_frame.dart';
@@ -284,11 +285,18 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
         if (mounted) {
           setState(
             () => _externalStatus =
-                '${ExternalVideoPlayer.label} is required for this source. Opening Play Store...',
+                '${ExternalVideoPlayer.label} is required for this source.',
           );
         }
-        await ExternalVideoPlayer.openInstallPage();
-        return;
+        final installed = await _promptForRequiredMxPlayerInstall();
+        if (!mounted) return;
+        if (!installed) {
+          setState(
+            () => _externalStatus =
+                '${ExternalVideoPlayer.label} is still required. Press Back to return.',
+          );
+          return;
+        }
       }
 
       _externalResultSub = ExternalVideoPlayer.results.listen(
@@ -308,9 +316,8 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
         _externalResultSub = null;
         setState(
           () => _externalStatus =
-              'Could not launch ${ExternalVideoPlayer.label}. Opening Play Store...',
+              'Could not launch ${ExternalVideoPlayer.label}. Press Back to return.',
         );
-        await ExternalVideoPlayer.openInstallPage();
         return;
       }
 
@@ -329,6 +336,15 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
         );
       }
     }
+  }
+
+  Future<bool> _promptForRequiredMxPlayerInstall() async {
+    final tokens = WarpTokens.watch(context, ref);
+    return MxPlayerInstallDialog.show(
+      context,
+      promptContext: MxPlayerInstallPromptContext.playbackRequired,
+      tokens: tokens,
+    );
   }
 
   Future<List<PreparedSubtitle>> _prepareExternalSubtitles(String src) async {

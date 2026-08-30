@@ -5,18 +5,31 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.WindowManager
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 class MainActivity : FlutterActivity() {
     private var externalPlayerEvents: EventChannel.EventSink? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile private var mxDownloadCancelled = false
+    private var mxInstallPending = false
+    private var mxInstallWaitingForPermission = false
+    private var mxInstallApkFile: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +66,7 @@ class MainActivity : FlutterActivity() {
         super.onResume()
         keepScreenOn()
         applyImmersiveMode()
+        resumeMxInstallIfReady()
     }
 
     override fun onDestroy() {
@@ -63,6 +77,10 @@ class MainActivity : FlutterActivity() {
     @Deprecated("Uses startActivityForResult for external player result compatibility.")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == MX_INSTALL_REQUEST_CODE) {
+            handleMxInstallResult(resultCode)
+            return
+        }
         if (requestCode != EXTERNAL_PLAYER_REQUEST_CODE) return
         externalPlayerEvents?.success(
             mapOf(
@@ -98,6 +116,18 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "isMxPlayerInstalled" -> result.success(isPackageInstalled(MX_PLAYER_FREE_PACKAGE))
                 "openMxPlayerInstallPage" -> result.success(openInstallPage(MX_PLAYER_FREE_PACKAGE))
+                "downloadAndInstallMxPlayer" -> {
+                    val url = call.argument<String>("url") ?: ""
+                    if (url.isBlank()) {
+                        result.error("MX_INSTALL_ARGUMENT_ERROR", "url is required", null)
+                        return
+                    }
+                    result.success(downloadAndInstallMxPlayer(url))
+                }
+                "cancelMxPlayerDownload" -> {
+                    mxDownloadCancelled = true
+                    result.success(true)
+                }
                 "launchMxPlayer" -> {
                     val url = call.argument<String>("url") ?: ""
                     if (url.isBlank()) {
@@ -115,6 +145,161 @@ class MainActivity : FlutterActivity() {
         } catch (error: Throwable) {
             result.error("EXTERNAL_PLAYER_ERROR", error.message, null)
         }
+    }
+
+    private fun downloadAndInstallMxPlayer(apkUrl: String): Boolean {
+        if (isPackageInstalled(MX_PLAYER_FREE_PACKAGE)) {
+            emitMxInstallEvent("installed")
+            return true
+        }
+        mxDownloadCancelled = false
+        emitMxInstallEvent("downloading", progress = 0.0, receivedBytes = 0L, totalBytes = null)
+        Thread {
+            try {
+                val apkFile = mxPlayerApkFile()
+                apkFile.parentFile?.mkdirs()
+                val connection = (URL(apkUrl).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 30000
+                    instanceFollowRedirects = true
+                    requestMethod = "GET"
+                }
+                try {
+                    connection.connect()
+                    val status = connection.responseCode
+                    if (status !in 200..299) {
+                        throw IllegalStateException("APK download failed with HTTP $status")
+                    }
+                    val total = connection.contentLengthLong.takeIf { it > 0L }
+                    var received = 0L
+                    connection.inputStream.use { input ->
+                        apkFile.outputStream().use { output ->
+                            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+                            while (true) {
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                if (mxDownloadCancelled) {
+                                    apkFile.delete()
+                                    emitMxInstallEvent("cancelled")
+                                    return@Thread
+                                }
+                                output.write(buffer, 0, read)
+                                received += read.toLong()
+                                val progress = total?.let { received.toDouble() / it.toDouble() }
+                                emitMxInstallEvent("downloading", progress, received, total)
+                            }
+                        }
+                    }
+                    mxInstallApkFile = apkFile
+                    emitMxInstallEvent("downloaded", progress = 1.0, receivedBytes = apkFile.length(), totalBytes = apkFile.length())
+                    mainHandler.post { installMxPlayerApk(apkFile) }
+                } finally {
+                    connection.disconnect()
+                }
+            } catch (error: Throwable) {
+                emitMxInstallEvent("failed", message = error.message ?: "MX Player download failed")
+            }
+        }.start()
+        return true
+    }
+
+    private fun installMxPlayerApk(apkFile: File) {
+        if (!apkFile.exists() || apkFile.length() <= 0L) {
+            emitMxInstallEvent("failed", message = "Downloaded APK is missing")
+            return
+        }
+        if (!canRequestPackageInstalls()) {
+            mxInstallPending = true
+            mxInstallWaitingForPermission = true
+            emitMxInstallEvent("permissionRequired")
+            val intent = Intent(
+                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                Uri.parse("package:$packageName"),
+            )
+            if (!tryStartActivity(intent)) {
+                mxInstallPending = false
+                mxInstallWaitingForPermission = false
+                emitMxInstallEvent("failed", message = "Unknown app install permission could not be opened")
+            }
+            return
+        }
+
+        mxInstallPending = true
+        mxInstallWaitingForPermission = false
+        emitMxInstallEvent("installing")
+        val apkUri = FileProvider.getUriForFile(
+            this,
+            "$packageName.apk-provider",
+            apkFile,
+        )
+        val intent = Intent(Intent.ACTION_INSTALL_PACKAGE).apply {
+            data = apkUri
+            flags = Intent.FLAG_GRANT_READ_URI_PERMISSION
+            putExtra(Intent.EXTRA_RETURN_RESULT, true)
+            putExtra(Intent.EXTRA_NOT_UNKNOWN_SOURCE, true)
+        }
+        try {
+            startActivityForResult(intent, MX_INSTALL_REQUEST_CODE)
+        } catch (error: Throwable) {
+            mxInstallPending = false
+            emitMxInstallEvent("failed", message = error.message ?: "Package installer could not be opened")
+        }
+    }
+
+    private fun resumeMxInstallIfReady() {
+        if (!mxInstallPending) return
+        if (isPackageInstalled(MX_PLAYER_FREE_PACKAGE)) {
+            mxInstallPending = false
+            mxInstallWaitingForPermission = false
+            emitMxInstallEvent("installed")
+            return
+        }
+        val apkFile = mxInstallApkFile
+        if (mxInstallWaitingForPermission && apkFile != null && canRequestPackageInstalls()) {
+            installMxPlayerApk(apkFile)
+        }
+    }
+
+    private fun handleMxInstallResult(resultCode: Int) {
+        if (isPackageInstalled(MX_PLAYER_FREE_PACKAGE)) {
+            mxInstallPending = false
+            mxInstallWaitingForPermission = false
+            emitMxInstallEvent("installed")
+            return
+        }
+        if (resultCode == Activity.RESULT_CANCELED) {
+            mxInstallPending = false
+            mxInstallWaitingForPermission = false
+            emitMxInstallEvent("cancelled")
+            return
+        }
+        mxInstallPending = false
+        mxInstallWaitingForPermission = false
+        emitMxInstallEvent("failed", message = "MX Player installation did not complete")
+    }
+
+    private fun mxPlayerApkFile(): File = File(cacheDir, "mx-player/reproductor-mx.apk")
+
+    private fun canRequestPackageInstalls(): Boolean {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()
+    }
+
+    private fun emitMxInstallEvent(
+        phase: String,
+        progress: Double? = null,
+        receivedBytes: Long? = null,
+        totalBytes: Long? = null,
+        message: String? = null,
+    ) {
+        val payload = mutableMapOf<String, Any?>(
+            "type" to "mxInstall",
+            "phase" to phase,
+        )
+        if (progress != null) payload["progress"] = progress.coerceIn(0.0, 1.0)
+        if (receivedBytes != null) payload["receivedBytes"] = receivedBytes
+        if (totalBytes != null) payload["totalBytes"] = totalBytes
+        if (!message.isNullOrBlank()) payload["message"] = message
+        mainHandler.post { externalPlayerEvents?.success(payload) }
     }
 
     private fun launchMxPlayer(
@@ -217,6 +402,7 @@ class MainActivity : FlutterActivity() {
         private const val MX_PLAYER_FREE_PACKAGE = "com.mxtech.videoplayer.ad"
         private const val MX_PLAYER_FREE_ACTIVITY = "com.mxtech.videoplayer.ad.ActivityScreen"
         private const val EXTERNAL_PLAYER_REQUEST_CODE = 8104
+        private const val MX_INSTALL_REQUEST_CODE = 8105
         private const val TAG = "WarpExternalPlayer"
     }
 }
