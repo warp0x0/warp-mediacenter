@@ -862,6 +862,580 @@ as String,
 
 
 /// @nodoc
+mixin _$PreparedSubtitle {
+
+ String get id; String get provider; String get language; double get score; String get release; String get fileName; String get path; String get url;
+/// Create a copy of PreparedSubtitle
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PreparedSubtitleCopyWith<PreparedSubtitle> get copyWith => _$PreparedSubtitleCopyWithImpl<PreparedSubtitle>(this as PreparedSubtitle, _$identity);
+
+  /// Serializes this PreparedSubtitle to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitle&&(identical(other.id, id) || other.id == id)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,provider,language,score,release,fileName,path,url);
+
+@override
+String toString() {
+  return 'PreparedSubtitle(id: $id, provider: $provider, language: $language, score: $score, release: $release, fileName: $fileName, path: $path, url: $url)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PreparedSubtitleCopyWith<$Res>  {
+  factory $PreparedSubtitleCopyWith(PreparedSubtitle value, $Res Function(PreparedSubtitle) _then) = _$PreparedSubtitleCopyWithImpl;
+@useResult
+$Res call({
+ String id, String provider, String language, double score, String release, String fileName, String path, String url
+});
+
+
+
+
+}
+/// @nodoc
+class _$PreparedSubtitleCopyWithImpl<$Res>
+    implements $PreparedSubtitleCopyWith<$Res> {
+  _$PreparedSubtitleCopyWithImpl(this._self, this._then);
+
+  final PreparedSubtitle _self;
+  final $Res Function(PreparedSubtitle) _then;
+
+/// Create a copy of PreparedSubtitle
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? provider = null,Object? language = null,Object? score = null,Object? release = null,Object? fileName = null,Object? path = null,Object? url = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
+as double,release: null == release ? _self.release : release // ignore: cast_nullable_to_non_nullable
+as String,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
+as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PreparedSubtitle].
+extension PreparedSubtitlePatterns on PreparedSubtitle {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PreparedSubtitle value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitle() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PreparedSubtitle value)  $default,){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitle():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PreparedSubtitle value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitle() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String provider,  String language,  double score,  String release,  String fileName,  String path,  String url)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PreparedSubtitle() when $default != null:
+return $default(_that.id,_that.provider,_that.language,_that.score,_that.release,_that.fileName,_that.path,_that.url);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String provider,  String language,  double score,  String release,  String fileName,  String path,  String url)  $default,) {final _that = this;
+switch (_that) {
+case _PreparedSubtitle():
+return $default(_that.id,_that.provider,_that.language,_that.score,_that.release,_that.fileName,_that.path,_that.url);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String provider,  String language,  double score,  String release,  String fileName,  String path,  String url)?  $default,) {final _that = this;
+switch (_that) {
+case _PreparedSubtitle() when $default != null:
+return $default(_that.id,_that.provider,_that.language,_that.score,_that.release,_that.fileName,_that.path,_that.url);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PreparedSubtitle implements PreparedSubtitle {
+  const _PreparedSubtitle({required this.id, required this.provider, required this.language, required this.score, required this.release, required this.fileName, required this.path, required this.url});
+  factory _PreparedSubtitle.fromJson(Map<String, dynamic> json) => _$PreparedSubtitleFromJson(json);
+
+@override final  String id;
+@override final  String provider;
+@override final  String language;
+@override final  double score;
+@override final  String release;
+@override final  String fileName;
+@override final  String path;
+@override final  String url;
+
+/// Create a copy of PreparedSubtitle
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PreparedSubtitleCopyWith<_PreparedSubtitle> get copyWith => __$PreparedSubtitleCopyWithImpl<_PreparedSubtitle>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PreparedSubtitleToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitle&&(identical(other.id, id) || other.id == id)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,provider,language,score,release,fileName,path,url);
+
+@override
+String toString() {
+  return 'PreparedSubtitle(id: $id, provider: $provider, language: $language, score: $score, release: $release, fileName: $fileName, path: $path, url: $url)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PreparedSubtitleCopyWith<$Res> implements $PreparedSubtitleCopyWith<$Res> {
+  factory _$PreparedSubtitleCopyWith(_PreparedSubtitle value, $Res Function(_PreparedSubtitle) _then) = __$PreparedSubtitleCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String provider, String language, double score, String release, String fileName, String path, String url
+});
+
+
+
+
+}
+/// @nodoc
+class __$PreparedSubtitleCopyWithImpl<$Res>
+    implements _$PreparedSubtitleCopyWith<$Res> {
+  __$PreparedSubtitleCopyWithImpl(this._self, this._then);
+
+  final _PreparedSubtitle _self;
+  final $Res Function(_PreparedSubtitle) _then;
+
+/// Create a copy of PreparedSubtitle
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? provider = null,Object? language = null,Object? score = null,Object? release = null,Object? fileName = null,Object? path = null,Object? url = null,}) {
+  return _then(_PreparedSubtitle(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
+as double,release: null == release ? _self.release : release // ignore: cast_nullable_to_non_nullable
+as String,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
+as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
+as String,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$PreparedSubtitlesResponse {
+
+ String get query; String get mediaKind; String get language; List<PreparedSubtitle> get results; int get count; List<Map<String, dynamic>> get failures;
+/// Create a copy of PreparedSubtitlesResponse
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PreparedSubtitlesResponseCopyWith<PreparedSubtitlesResponse> get copyWith => _$PreparedSubtitlesResponseCopyWithImpl<PreparedSubtitlesResponse>(this as PreparedSubtitlesResponse, _$identity);
+
+  /// Serializes this PreparedSubtitlesResponse to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitlesResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.results, results)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.failures, failures));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(results),count,const DeepCollectionEquality().hash(failures));
+
+@override
+String toString() {
+  return 'PreparedSubtitlesResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count, failures: $failures)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PreparedSubtitlesResponseCopyWith<$Res>  {
+  factory $PreparedSubtitlesResponseCopyWith(PreparedSubtitlesResponse value, $Res Function(PreparedSubtitlesResponse) _then) = _$PreparedSubtitlesResponseCopyWithImpl;
+@useResult
+$Res call({
+ String query, String mediaKind, String language, List<PreparedSubtitle> results, int count, List<Map<String, dynamic>> failures
+});
+
+
+
+
+}
+/// @nodoc
+class _$PreparedSubtitlesResponseCopyWithImpl<$Res>
+    implements $PreparedSubtitlesResponseCopyWith<$Res> {
+  _$PreparedSubtitlesResponseCopyWithImpl(this._self, this._then);
+
+  final PreparedSubtitlesResponse _self;
+  final $Res Function(PreparedSubtitlesResponse) _then;
+
+/// Create a copy of PreparedSubtitlesResponse
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? mediaKind = null,Object? language = null,Object? results = null,Object? count = null,Object? failures = null,}) {
+  return _then(_self.copyWith(
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,mediaKind: null == mediaKind ? _self.mediaKind : mediaKind // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,results: null == results ? _self.results : results // ignore: cast_nullable_to_non_nullable
+as List<PreparedSubtitle>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,failures: null == failures ? _self.failures : failures // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PreparedSubtitlesResponse].
+extension PreparedSubtitlesResponsePatterns on PreparedSubtitlesResponse {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PreparedSubtitlesResponse value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PreparedSubtitlesResponse value)  $default,){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PreparedSubtitlesResponse value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String query,  String mediaKind,  String language,  List<PreparedSubtitle> results,  int count,  List<Map<String, dynamic>> failures)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse() when $default != null:
+return $default(_that.query,_that.mediaKind,_that.language,_that.results,_that.count,_that.failures);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String query,  String mediaKind,  String language,  List<PreparedSubtitle> results,  int count,  List<Map<String, dynamic>> failures)  $default,) {final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse():
+return $default(_that.query,_that.mediaKind,_that.language,_that.results,_that.count,_that.failures);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String query,  String mediaKind,  String language,  List<PreparedSubtitle> results,  int count,  List<Map<String, dynamic>> failures)?  $default,) {final _that = this;
+switch (_that) {
+case _PreparedSubtitlesResponse() when $default != null:
+return $default(_that.query,_that.mediaKind,_that.language,_that.results,_that.count,_that.failures);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PreparedSubtitlesResponse implements PreparedSubtitlesResponse {
+  const _PreparedSubtitlesResponse({required this.query, required this.mediaKind, required this.language, required final  List<PreparedSubtitle> results, required this.count, final  List<Map<String, dynamic>> failures = const []}): _results = results,_failures = failures;
+  factory _PreparedSubtitlesResponse.fromJson(Map<String, dynamic> json) => _$PreparedSubtitlesResponseFromJson(json);
+
+@override final  String query;
+@override final  String mediaKind;
+@override final  String language;
+ final  List<PreparedSubtitle> _results;
+@override List<PreparedSubtitle> get results {
+  if (_results is EqualUnmodifiableListView) return _results;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_results);
+}
+
+@override final  int count;
+ final  List<Map<String, dynamic>> _failures;
+@override@JsonKey() List<Map<String, dynamic>> get failures {
+  if (_failures is EqualUnmodifiableListView) return _failures;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_failures);
+}
+
+
+/// Create a copy of PreparedSubtitlesResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PreparedSubtitlesResponseCopyWith<_PreparedSubtitlesResponse> get copyWith => __$PreparedSubtitlesResponseCopyWithImpl<_PreparedSubtitlesResponse>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PreparedSubtitlesResponseToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitlesResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other._results, _results)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other._failures, _failures));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(_results),count,const DeepCollectionEquality().hash(_failures));
+
+@override
+String toString() {
+  return 'PreparedSubtitlesResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count, failures: $failures)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PreparedSubtitlesResponseCopyWith<$Res> implements $PreparedSubtitlesResponseCopyWith<$Res> {
+  factory _$PreparedSubtitlesResponseCopyWith(_PreparedSubtitlesResponse value, $Res Function(_PreparedSubtitlesResponse) _then) = __$PreparedSubtitlesResponseCopyWithImpl;
+@override @useResult
+$Res call({
+ String query, String mediaKind, String language, List<PreparedSubtitle> results, int count, List<Map<String, dynamic>> failures
+});
+
+
+
+
+}
+/// @nodoc
+class __$PreparedSubtitlesResponseCopyWithImpl<$Res>
+    implements _$PreparedSubtitlesResponseCopyWith<$Res> {
+  __$PreparedSubtitlesResponseCopyWithImpl(this._self, this._then);
+
+  final _PreparedSubtitlesResponse _self;
+  final $Res Function(_PreparedSubtitlesResponse) _then;
+
+/// Create a copy of PreparedSubtitlesResponse
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? query = null,Object? mediaKind = null,Object? language = null,Object? results = null,Object? count = null,Object? failures = null,}) {
+  return _then(_PreparedSubtitlesResponse(
+query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,mediaKind: null == mediaKind ? _self.mediaKind : mediaKind // ignore: cast_nullable_to_non_nullable
+as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
+as String,results: null == results ? _self._results : results // ignore: cast_nullable_to_non_nullable
+as List<PreparedSubtitle>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
+as int,failures: null == failures ? _self._failures : failures // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
 mixin _$SubtitleLoadResponse {
 
  String get status; String get path; String? get url;

@@ -15,6 +15,7 @@ import '../models/plugin.dart';
 import '../providers/catalog_provider.dart';
 import '../providers/plugin_provider.dart';
 import '../providers/settings_provider.dart';
+import '../providers/subtitle_preferences_provider.dart';
 import '../theme/warp_tokens.dart';
 import '../widgets/settings/plugin_settings_panel.dart';
 import '../widgets/settings/plugins_panel.dart';
@@ -46,9 +47,8 @@ bool _isTvScaled(BuildContext context) {
 /// between a press landing immediately and a press that visibly catches up.
 /// Jumping is not a downgrade here: the item is already adjacent, so there is
 /// no spatial context for the animation to convey.
-Duration _settingsFocusDuration(BuildContext context) => _isTvScaled(context)
-    ? Duration.zero
-    : const Duration(milliseconds: 160);
+Duration _settingsFocusDuration(BuildContext context) =>
+    _isTvScaled(context) ? Duration.zero : const Duration(milliseconds: 160);
 
 Duration _settingsScrollDuration(BuildContext context) => _isTvScaled(context)
     ? const Duration(milliseconds: 150)
@@ -84,6 +84,7 @@ enum _SettingsSection {
   providers,
   apiKeys,
   connection,
+  subtitles,
   catalog,
   general,
   plugins,
@@ -159,6 +160,13 @@ const _builtinSections = [
     'Connection',
     'Backend server settings',
     builtin: _SettingsSection.connection,
+  ),
+  _SectionMeta(
+    'subtitles',
+    Icons.subtitles_outlined,
+    'Subtitles',
+    'Language preference',
+    builtin: _SettingsSection.subtitles,
   ),
   _SectionMeta(
     'catalog',
@@ -497,6 +505,10 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
             'connection:test',
             'connection:save',
           ],
+          _SettingsSection.subtitles => [
+            for (final option in subtitleLanguageOptions)
+              'subtitles:language:${option.code}',
+          ],
           // Derived from the same rows model the panel renders from, so adding
           // or removing a row keeps the key set exact.
           _SettingsSection.catalog => [
@@ -735,6 +747,23 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
     );
   }
 
+  List<List<String>> _subtitleRows() => [
+    for (final option in subtitleLanguageOptions)
+      ['subtitles:language:${option.code}'],
+  ];
+
+  DpadDirectionCallback? _subtitleDirection(String key) {
+    return (TraversalDirection direction) => resolveGridDirection(
+      rows: _subtitleRows(),
+      key: key,
+      direction: direction,
+      focusFor: _pool.of,
+      focusMounted: _focusMounted,
+      onFocusLeft: _focusSidebar,
+      onFocusRight: _focusScrollRail,
+    );
+  }
+
   // ── Catalog panel focus model ─────────────────────────────────────────────
   //
   // The drafts live here, on the page, rather than inside `_CatalogPanel`.
@@ -920,6 +949,11 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
             saveFocusNode: _connectionSaveFocusNode,
             onFocusSidebar: _focusSidebar,
             onFocusRail: _focusScrollRail,
+          ),
+          _SettingsSection.subtitles => _SubtitlesPanel(
+            t: t,
+            focusFor: _pool.of,
+            directionFor: _subtitleDirection,
           ),
           _SettingsSection.catalog => _CatalogPanel(
             t: t,
@@ -2600,6 +2634,7 @@ class _CatalogPanel extends ConsumerStatefulWidget {
   final void Function(int index, WidgetConfig config) onRowChanged;
   final VoidCallback onAddRow;
   final ValueChanged<int> onRemoveRow;
+
   /// Ask the page to re-adopt the server's rows (Refresh Widgets).
   final VoidCallback onReload;
   final List<WidgetConfig> Function() moviesDraft;
@@ -2822,7 +2857,9 @@ class _CatalogPanelState extends ConsumerState<_CatalogPanel> {
                           : null,
                       t: t,
                       focusNode: widget.focusFor('catalog:configure:$idx'),
-                      onDirection: widget.directionFor('catalog:configure:$idx'),
+                      onDirection: widget.directionFor(
+                        'catalog:configure:$idx',
+                      ),
                       removeFocusNode: canRemove
                           ? widget.focusFor('catalog:remove:$idx')
                           : null,
@@ -2951,9 +2988,7 @@ class _MediaToggle extends StatelessWidget {
             // from the sidebar onto the already-selected tab looked like focus
             // had gone nowhere, and the ring only "appeared" once you arrowed
             // onto the unselected tab, which has a transparent fill.
-            focusBorderColor: isActive
-                ? Colors.white
-                : const Color(0xFF7FE0FA),
+            focusBorderColor: isActive ? Colors.white : const Color(0xFF7FE0FA),
             borderRadius: 8,
             child: Text(
               tab[0].toUpperCase() + tab.substring(1),
@@ -2975,12 +3010,14 @@ class _MediaToggle extends StatelessWidget {
 class _WidgetRow extends StatelessWidget {
   final int index;
   final WidgetConfig config;
+
   /// Null on the pinned row, which has no Configure control.
   final VoidCallback? onConfigure;
   final WarpTokens t;
   final bool pinned;
   final FocusNode? focusNode;
   final DpadDirectionCallback? onDirection;
+
   /// Null when nothing below the pinned row would be left to remove.
   final VoidCallback? onRemove;
   final FocusNode? removeFocusNode;
@@ -3060,11 +3097,10 @@ class _WidgetRow extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  pinned ? 'Always first · not configurable' : '$sourceLabel · $categoryLabel',
-                  style: TextStyle(
-                    color: subColor,
-                    fontSize: t.fontSubtitle,
-                  ),
+                  pinned
+                      ? 'Always first · not configurable'
+                      : '$sourceLabel · $categoryLabel',
+                  style: TextStyle(color: subColor, fontSize: t.fontSubtitle),
                 ),
               ],
             ),
@@ -3100,28 +3136,32 @@ class _WidgetRow extends StatelessWidget {
             )
           else
             WarpDpadButton(
-            tokens: t,
-            focusNode: focusNode,
-            onDirection: onDirection,
-            onSelect: configure,
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-            backgroundColor: Colors.white.withAlpha(8),
-            borderColor: Colors.white.withAlpha(20),
-            borderRadius: 8,
-            child: Row(
-              children: [
-                Icon(Icons.tune, color: Colors.white.withAlpha(160), size: 14),
-                const SizedBox(width: 6),
-                Text(
-                  'Configure',
-                  style: TextStyle(
+              tokens: t,
+              focusNode: focusNode,
+              onDirection: onDirection,
+              onSelect: configure,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+              backgroundColor: Colors.white.withAlpha(8),
+              borderColor: Colors.white.withAlpha(20),
+              borderRadius: 8,
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.tune,
                     color: Colors.white.withAlpha(160),
-                    fontSize: t.fontSubtitle,
+                    size: 14,
                   ),
-                ),
-              ],
+                  const SizedBox(width: 6),
+                  Text(
+                    'Configure',
+                    style: TextStyle(
+                      color: Colors.white.withAlpha(160),
+                      fontSize: t.fontSubtitle,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
 
           if (remove != null) ...[
             const SizedBox(width: 8),
@@ -3215,8 +3255,7 @@ class _ConfigureWidgetDialog extends ConsumerStatefulWidget {
       _ConfigureWidgetDialogState();
 }
 
-class _ConfigureWidgetDialogState
-    extends ConsumerState<_ConfigureWidgetDialog>
+class _ConfigureWidgetDialogState extends ConsumerState<_ConfigureWidgetDialog>
     with WidgetsBindingObserver, ModalFocusRestore<_ConfigureWidgetDialog> {
   /// Currently selected source id, or null until the definitions arrive and we
   /// can tell whether the row's own source still exists.
@@ -3727,7 +3766,11 @@ class _ConfigureWidgetDialogState
     final groups = _grouped(lists);
     final positions = _positionsFor(groups, lists);
 
-    _syncNodes(_sourceFocusNodes, sources.length, 'SettingsCatalogDialogSource');
+    _syncNodes(
+      _sourceFocusNodes,
+      sources.length,
+      'SettingsCatalogDialogSource',
+    );
     _syncNodes(_cardFocusNodes, lists.length, 'SettingsCatalogDialogCard');
 
     return Dialog(
@@ -3760,7 +3803,9 @@ class _ConfigureWidgetDialogState
                 decoration: BoxDecoration(
                   color: const Color(0xFF15151E),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.white.withAlpha(isTv ? 46 : 20)),
+                  border: Border.all(
+                    color: Colors.white.withAlpha(isTv ? 46 : 20),
+                  ),
                   // A 40px-blur drop shadow is a full extra raster pass behind
                   // a full-screen modal, repeated every frame the grid scrolls.
                   // Dropped on TV; the modal already reads as a layer thanks to
@@ -4201,6 +4246,151 @@ class _CatalogCard extends StatelessWidget {
       ),
     );
   }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Subtitles Panel
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _SubtitlesPanel extends ConsumerWidget {
+  final WarpTokens t;
+  final FocusNode Function(String key) focusFor;
+  final DpadDirectionCallback? Function(String key) directionFor;
+
+  const _SubtitlesPanel({
+    required this.t,
+    required this.focusFor,
+    required this.directionFor,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final selected = ref.watch(subtitleLanguageProvider);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionTitle('Subtitles', t),
+        const SizedBox(height: 8),
+        Text(
+          'Choose the language Warp uses for subtitle search and MX Player auto-loading.',
+          style: TextStyle(color: Colors.white54, fontSize: t.fontSubtitle),
+        ),
+        const SizedBox(height: 24),
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white.withAlpha(8),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white.withAlpha(15)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'Preferred subtitle language',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: t.fontBody,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                'MX Player launches with up to five downloaded subtitle matches. The best match is enabled first.',
+                style: TextStyle(
+                  color: Colors.white54,
+                  fontSize: t.fontSubtitle,
+                ),
+              ),
+              const SizedBox(height: 14),
+              for (final option in subtitleLanguageOptions) ...[
+                _SubtitleLanguageButton(
+                  option: option,
+                  selected: selected == option.code,
+                  t: t,
+                  focusNode: focusFor('subtitles:language:${option.code}'),
+                  onDirection: directionFor(
+                    'subtitles:language:${option.code}',
+                  ),
+                  onTap: () {
+                    ref
+                        .read(subtitleLanguageProvider.notifier)
+                        .update(option.code);
+                    unawaited(saveSubtitleLanguage(option.code));
+                  },
+                ),
+                if (option != subtitleLanguageOptions.last)
+                  const SizedBox(height: 8),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SubtitleLanguageButton extends StatelessWidget {
+  final SubtitleLanguageOption option;
+  final bool selected;
+  final WarpTokens t;
+  final FocusNode focusNode;
+  final DpadDirectionCallback? onDirection;
+  final VoidCallback onTap;
+
+  const _SubtitleLanguageButton({
+    required this.option,
+    required this.selected,
+    required this.t,
+    required this.focusNode,
+    required this.onDirection,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => WarpDpadButton(
+    tokens: t,
+    focusNode: focusNode,
+    onDirection: onDirection,
+    onSelect: onTap,
+    backgroundColor: selected
+        ? const Color(0xFF0DB2E2).withAlpha(26)
+        : Colors.white.withAlpha(10),
+    borderColor: selected
+        ? const Color(0xFF0DB2E2).withAlpha(88)
+        : Colors.white.withAlpha(22),
+    focusBackgroundColor: const Color(0xFF0DB2E2).withAlpha(38),
+    focusBorderColor: const Color(0xFF78F4FF),
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+    child: Row(
+      children: [
+        Icon(
+          selected ? Icons.radio_button_checked : Icons.radio_button_off,
+          color: selected ? const Color(0xFF78F4FF) : Colors.white54,
+          size: 20,
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            option.label,
+            style: TextStyle(
+              color: selected ? Colors.white : Colors.white70,
+              fontSize: t.fontBody,
+              fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            ),
+          ),
+        ),
+        Text(
+          option.code.toUpperCase(),
+          style: TextStyle(
+            color: Colors.white38,
+            fontSize: t.fontSubtitle,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -4699,7 +4889,9 @@ class _ListDirectoryDialogState extends ConsumerState<_ListDirectoryDialog>
     }
     while (_entryFocusNodes.length < length) {
       _entryFocusNodes.add(
-        FocusNode(debugLabel: 'CatalogDirectoryEntry-${_entryFocusNodes.length}'),
+        FocusNode(
+          debugLabel: 'CatalogDirectoryEntry-${_entryFocusNodes.length}',
+        ),
       );
     }
   }
@@ -4749,9 +4941,7 @@ class _ListDirectoryDialogState extends ConsumerState<_ListDirectoryDialog>
   int get _initialEntryIndex {
     if (_entries.isEmpty) return -1;
     final currentParams = widget.current.params ?? const {};
-    final index = _entries.indexWhere(
-      (e) => _isCurrent(e, currentParams),
-    );
+    final index = _entries.indexWhere((e) => _isCurrent(e, currentParams));
     return index < 0 ? 0 : index;
   }
 
@@ -4893,9 +5083,7 @@ class _ListDirectoryDialogState extends ConsumerState<_ListDirectoryDialog>
     return Container(
       padding: const EdgeInsets.fromLTRB(22, 20, 16, 18),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.white.withAlpha(18)),
-        ),
+        border: Border(bottom: BorderSide(color: Colors.white.withAlpha(18))),
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,

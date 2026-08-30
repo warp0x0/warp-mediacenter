@@ -6,6 +6,7 @@ import asyncio
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from uuid import uuid4
 
 from dotenv import set_key
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -23,6 +24,7 @@ router = APIRouter()
 _subtitle_service: Optional[SubtitleService] = None
 _temp_subtitles: Dict[str, Path] = {}
 _ENV_PATH = Path(__file__).resolve().parents[3] / ".env"
+_FAST_PREPARE_PROVIDERS = ("opensubtitles", "subdl", "subsource")
 
 
 def set_subtitle_service(service: SubtitleService) -> None:
@@ -64,6 +66,12 @@ def _resolve_imdb_id(tmdb_id: str, media_kind: str) -> Optional[str]:
 
 def _subtitle_file_url(request: Request, sub_id: str, path: Path) -> str:
     return str(request.url_for("get_subtitle_file", subtitle_id=sub_id, file_name=path.name))
+
+
+def _register_temp_subtitle(path: Path) -> str:
+    sub_id = f"sub_{uuid4().hex[:12]}"
+    _temp_subtitles[sub_id] = path
+    return sub_id
 
 
 def _persist_env_value(key: str, value: str) -> None:
@@ -136,6 +144,84 @@ async def search_subtitles(
     }
 
 
+@router.post("/prepare")
+async def prepare_subtitles(payload: Dict[str, Any], request: Request) -> Dict[str, Any]:
+    """Search and download the best subtitles for an external player launch."""
+    service = _get_subtitle_service()
+    query = str(payload.get("query") or "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="query is required")
+
+    media_kind = str(payload.get("media_kind") or "movie").strip().lower()
+    if media_kind not in {"movie", "show"}:
+        raise HTTPException(status_code=400, detail="media_kind must be movie or show")
+
+    language = str(payload.get("language") or "eng").strip() or "eng"
+    tmdb_id = str(payload.get("tmdb_id") or "").strip() or None
+    imdb_id = str(payload.get("imdb_id") or "").strip() or None
+    if not imdb_id and tmdb_id:
+        imdb_id = await asyncio.to_thread(_resolve_imdb_id, tmdb_id, media_kind)
+
+    def int_or_none(value: Any) -> Optional[int]:
+        try:
+            return int(value)
+        except (TypeError, ValueError):
+            return None
+
+    q = SubtitleQuery(
+        title=query,
+        media_kind=media_kind,
+        language=language,
+        season=int_or_none(payload.get("season")),
+        episode=int_or_none(payload.get("episode")),
+        year=int_or_none(payload.get("year")),
+        imdb_id=imdb_id,
+        tmdb_id=tmdb_id,
+        media_path=str(payload.get("media_src") or "").strip() or None,
+    )
+    limit = int_or_none(payload.get("limit")) or 5
+    limit = max(1, min(limit, 5))
+    include_subliminal = bool(payload.get("include_subliminal") is True)
+    providers = None if include_subliminal else _FAST_PREPARE_PROVIDERS
+
+    try:
+        results = await asyncio.to_thread(service.search, q, include_providers=providers)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Subtitle prepare search failed: {exc}")
+
+    prepared: List[Dict[str, Any]] = []
+    failures: List[Dict[str, str]] = []
+    for result in results:
+        if len(prepared) >= limit:
+            break
+        try:
+            download = await asyncio.to_thread(service.download, result)
+        except Exception as exc:  # noqa: BLE001
+            failures.append({"provider": result.provider, "file_name": result.file_name, "error": str(exc)})
+            continue
+
+        sub_id = _register_temp_subtitle(download.path)
+        prepared.append({
+            "id": sub_id,
+            "provider": result.provider,
+            "language": result.language,
+            "score": result.score,
+            "release": result.release,
+            "file_name": download.path.name or result.file_name,
+            "path": str(download.path),
+            "url": _subtitle_file_url(request, sub_id, download.path),
+        })
+
+    return {
+        "query": query,
+        "media_kind": media_kind,
+        "language": language,
+        "count": len(prepared),
+        "results": prepared,
+        "failures": failures,
+    }
+
+
 @router.post("/download")
 async def download_subtitle(payload: Dict[str, Any], request: Request) -> Dict[str, Any]:
     """Download a subtitle file by result data.
@@ -158,8 +244,7 @@ async def download_subtitle(payload: Dict[str, Any], request: Request) -> Dict[s
 
     try:
         download = await asyncio.to_thread(service.download, result)
-        sub_id = f"sub_{len(_temp_subtitles)}"
-        _temp_subtitles[sub_id] = download.path
+        sub_id = _register_temp_subtitle(download.path)
         return {
             "id": sub_id,
             "file_name": result.file_name,

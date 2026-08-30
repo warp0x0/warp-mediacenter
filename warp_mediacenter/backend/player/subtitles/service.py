@@ -71,9 +71,21 @@ class SubtitleService:
             OpenSubtitlesComProvider(),
         ]
 
-    def search(self, query: SubtitleQuery) -> List[SubtitleResult]:
+    def search(
+        self,
+        query: SubtitleQuery,
+        *,
+        include_providers: Optional[Iterable[str]] = None,
+        exclude_providers: Optional[Iterable[str]] = None,
+    ) -> List[SubtitleResult]:
+        include = set(include_providers or [])
+        exclude = set(exclude_providers or [])
         futures: List[Future] = []
         for provider in self._providers:
+            if include and provider.name not in include:
+                continue
+            if provider.name in exclude:
+                continue
             if not provider.is_available_for(query.media_kind):
                 continue
             futures.append(

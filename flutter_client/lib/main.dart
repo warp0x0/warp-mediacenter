@@ -9,6 +9,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'api/api_client.dart';
 import 'navigation/router.dart';
+import 'providers/subtitle_preferences_provider.dart';
 import 'theme/warp_theme.dart';
 import 'theme/warp_tokens.dart';
 
@@ -29,6 +30,7 @@ Future<void> main() async {
 
   // Load persisted settings before first frame
   final savedBaseUrl = await loadSavedBaseUrl();
+  final savedSubtitleLanguage = await loadSavedSubtitleLanguage();
   final density = await _detectUiDensity();
 
   // Lock to landscape — media center is landscape-first on all platforms
@@ -46,6 +48,9 @@ Future<void> main() async {
     ProviderScope(
       overrides: [
         apiBaseUrlProvider.overrideWith(() => ApiBaseUrlNotifier(savedBaseUrl)),
+        subtitleLanguageProvider.overrideWith(
+          () => SubtitleLanguageNotifier(savedSubtitleLanguage),
+        ),
         uiDensityProvider.overrideWith(() => UiDensityNotifier(density)),
       ],
       child: const WarpApp(),

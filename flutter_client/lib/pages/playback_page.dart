@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:dio/dio.dart';
 import 'package:dpad/dpad.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -8,9 +9,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:window_manager/window_manager.dart';
 import '../api/api_client.dart';
+import '../models/subtitle.dart';
 import '../player/external_video_player.dart';
 import '../player/playback_backend.dart';
 import '../providers/detail_provider.dart';
+import '../providers/subtitle_preferences_provider.dart';
 import '../theme/warp_tokens.dart';
 import '../widgets/media/subtitle_dialog.dart';
 import '../widgets/shared/tv_modal_chrome_scale.dart';
@@ -291,10 +294,13 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
       _externalResultSub = ExternalVideoPlayer.results.listen(
         (result) => unawaited(_handleExternalResult(result, startPos)),
       );
+      final subtitles = await _prepareExternalSubtitles(src);
+      if (!mounted) return;
       final launched = await ExternalVideoPlayer.launch(
         url: src,
         title: title,
         positionMs: startPos.inMilliseconds,
+        subtitles: subtitles,
       );
       if (!mounted) return;
       if (!launched) {
@@ -322,6 +328,51 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
               'External player launch failed. Press Back to return.',
         );
       }
+    }
+  }
+
+  Future<List<PreparedSubtitle>> _prepareExternalSubtitles(String src) async {
+    final query = (widget.payload['title'] as String? ?? '').trim();
+    if (query.isEmpty) return const [];
+
+    final language = ref.read(subtitleLanguageProvider);
+    final label = subtitleLanguageLabel(language);
+    if (mounted) {
+      setState(
+        () => _externalStatus =
+            'Preparing $label subtitles for ${ExternalVideoPlayer.label}...',
+      );
+    }
+
+    try {
+      final client = ref.read(apiClientProvider);
+      final resp = await client.dio.post<Map<String, dynamic>>(
+        '/api/v1/subtitles/prepare',
+        data: {
+          'query': query,
+          'media_kind': widget.payload['mediaType'] == 'show'
+              ? 'show'
+              : 'movie',
+          'language': language,
+          'limit': 5,
+          'media_src': src,
+          if ((widget.payload['tmdbId'] as String? ?? '').isNotEmpty)
+            'tmdb_id': widget.payload['tmdbId'],
+          if (widget.payload['season'] != null)
+            'season': widget.payload['season'],
+          if (widget.payload['episode'] != null)
+            'episode': widget.payload['episode'],
+          if (widget.payload['year'] != null) 'year': widget.payload['year'],
+        },
+        options: Options(receiveTimeout: const Duration(seconds: 90)),
+      );
+      final prepared = PreparedSubtitlesResponse.fromJson(resp.data ?? {});
+      return [
+        for (final subtitle in prepared.results)
+          if (subtitle.url.isNotEmpty) subtitle,
+      ];
+    } catch (_) {
+      return const [];
     }
   }
 

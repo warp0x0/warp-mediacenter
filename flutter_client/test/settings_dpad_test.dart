@@ -382,6 +382,22 @@ void main() {
     );
   });
 
+  testWidgets('sidebar reaches Subtitles language options', (tester) async {
+    await pumpSettings(tester);
+    await openSection(tester, 'subtitles');
+
+    await press(tester, LogicalKeyboardKey.arrowRight);
+    expect(
+      _focusLabel(),
+      'Settings/subtitles:language:eng',
+      reason:
+          'Right from the sidebar enters the first subtitle language option',
+    );
+
+    await press(tester, LogicalKeyboardKey.arrowDown);
+    expect(_focusLabel(), 'Settings/subtitles:language:fra');
+  });
+
   testWidgets('Down walks every configured catalog row', (tester) async {
     await pumpSettings(tester, widgetCount: 6);
     await openSection(tester, 'catalog');
@@ -799,8 +815,7 @@ void main() {
     expect(
       _focusLabel(),
       'WarpConfirm/cancel',
-      reason:
-          'the confirmation must take focus, defaulting to the safe answer',
+      reason: 'the confirmation must take focus, defaulting to the safe answer',
     );
 
     // Right to Remove, then Select.
