@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:dpad/dpad.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -112,6 +113,8 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
   TraversalDirection? _lastSeekRampDirection;
   DateTime? _lastSeekRampAt;
   int _seekRampIndex = 0;
+  DateTime? _lastDesktopClickAt;
+  Offset? _lastDesktopClickPosition;
 
   @override
   void initState() {
@@ -595,7 +598,7 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
         body: CallbackShortcuts(
           bindings: {
             const SingleActivator(LogicalKeyboardKey.escape):
-                _handlePlaybackBack,
+                _handlePlaybackEscape,
             const SingleActivator(LogicalKeyboardKey.backspace):
                 _handlePlaybackBack,
             const SingleActivator(LogicalKeyboardKey.goBack):
@@ -612,37 +615,41 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
             const SingleActivator(LogicalKeyboardKey.mediaFastForward): () =>
                 _seek(10),
           },
-          child: MouseRegion(
-            onEnter: (_) => _resetHideTimer(),
-            onHover: (_) => _resetHideTimer(),
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: _resetHideTimer,
-              onDoubleTap: _resetHideTimer,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // ── Video surface ─────────────────────────────────────────────
-                  if (_externalMode)
-                    _ExternalPlayerStatus(
-                      title: title,
-                      status: _externalStatus,
-                      onBack: _exitPlayback,
-                    )
-                  else
-                    _playback.buildView(
-                      controlsOverlay: _ControlsShortcuts(
-                        onBack: _handlePlaybackBack,
-                        onStop: _exitPlayback,
-                        onPlayPause: _togglePlay,
-                        onPlay: _play,
-                        onPause: _pause,
-                        onRewind: () => _seek(-10),
-                        onFastForward: () => _seek(10),
-                        child: _buildPlaybackOverlay(t, title),
+          child: Listener(
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: _handleDesktopPointerDown,
+            child: MouseRegion(
+              onEnter: (_) => _resetHideTimer(),
+              onHover: (_) => _resetHideTimer(),
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: _resetHideTimer,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    // ── Video surface ─────────────────────────────────────────────
+                    if (_externalMode)
+                      _ExternalPlayerStatus(
+                        title: title,
+                        status: _externalStatus,
+                        onBack: _exitPlayback,
+                      )
+                    else
+                      _playback.buildView(
+                        controlsOverlay: _ControlsShortcuts(
+                          onEscape: _handlePlaybackEscape,
+                          onBack: _handlePlaybackBack,
+                          onStop: _exitPlayback,
+                          onPlayPause: _togglePlay,
+                          onPlay: _play,
+                          onPause: _pause,
+                          onRewind: () => _seek(-10),
+                          onFastForward: () => _seek(10),
+                          child: _buildPlaybackOverlay(t, title),
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -676,6 +683,44 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
       return;
     }
     _exitPlayback();
+  }
+
+  void _handlePlaybackEscape() {
+    if (_isDesktop) {
+      if (_isFullscreen) {
+        _resetHideTimer();
+        unawaited(_setWindowFullscreen(false));
+        return;
+      }
+      _exitPlayback();
+      return;
+    }
+    _handlePlaybackBack();
+  }
+
+  void _handleDesktopPointerDown(PointerDownEvent event) {
+    if (!_isDesktop || event.kind != PointerDeviceKind.mouse) return;
+    if ((event.buttons & kPrimaryMouseButton) == 0) return;
+
+    final now = DateTime.now();
+    final position = event.position;
+    final previousAt = _lastDesktopClickAt;
+    final previousPosition = _lastDesktopClickPosition;
+
+    if (previousAt != null && previousPosition != null) {
+      final withinTime =
+          now.difference(previousAt) <= const Duration(milliseconds: 350);
+      final withinDistance = (position - previousPosition).distance <= 24;
+      if (withinTime && withinDistance) {
+        _lastDesktopClickAt = null;
+        _lastDesktopClickPosition = null;
+        _toggleFullscreen();
+        return;
+      }
+    }
+
+    _lastDesktopClickAt = now;
+    _lastDesktopClickPosition = position;
   }
 
   void _hideControlsOverlay() {
@@ -883,10 +928,11 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
 
   Future<void> _setWindowFullscreen(bool enabled) async {
     try {
+      if (mounted) setState(() => _isFullscreen = enabled);
       await windowManager.setFullScreen(enabled);
       final actual = await _waitForWindowFullscreen(enabled);
       if (!mounted) return;
-      setState(() => _isFullscreen = actual);
+      if (_isFullscreen != actual) setState(() => _isFullscreen = actual);
       await _recoverFocusAfterFullscreenTransition();
     } catch (_) {}
   }
@@ -1424,6 +1470,7 @@ class _SubtitleSizeOption {
 }
 
 class _ControlsShortcuts extends StatelessWidget {
+  final VoidCallback onEscape;
   final VoidCallback onBack;
   final VoidCallback onStop;
   final VoidCallback onPlayPause;
@@ -1434,6 +1481,7 @@ class _ControlsShortcuts extends StatelessWidget {
   final Widget child;
 
   const _ControlsShortcuts({
+    required this.onEscape,
     required this.onBack,
     required this.onStop,
     required this.onPlayPause,
@@ -1447,7 +1495,7 @@ class _ControlsShortcuts extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CallbackShortcuts(
     bindings: {
-      const SingleActivator(LogicalKeyboardKey.escape): onBack,
+      const SingleActivator(LogicalKeyboardKey.escape): onEscape,
       const SingleActivator(LogicalKeyboardKey.backspace): onBack,
       const SingleActivator(LogicalKeyboardKey.goBack): onBack,
       const SingleActivator(LogicalKeyboardKey.browserBack): onBack,
