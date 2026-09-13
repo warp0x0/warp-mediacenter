@@ -148,6 +148,20 @@ def _extract_quality(name: str) -> str:
     return tag.lower()  # "1080p", "720p", "480p"
 
 
+#: Added to a result's fuzzy score when the expected year appears in its name.
+#:
+#: Deliberately a nudge, not a gate. Enough to sort the right year above the
+#: wrong one; nowhere near enough to lift an unrelated title over the threshold
+#: or to sink a correct one that happens to be named for a different release.
+_YEAR_MATCH_BONUS = 0.15
+
+#: Below this many raw results, a year-qualified movie search is retried without
+#: the year. Sized from what a working search looks like: the trackers returned
+#: 73 for a bare title and 8 for the year-qualified one, so anything in single
+#: figures is a signal the year is excluding rather than narrowing.
+_YEAR_RETRY_THRESHOLD = 10
+
+
 def _fuzzy_score(torrent_name: str, query: str) -> float:
     """Compute fuzzy match score between torrent name and search query."""
     name_lower = torrent_name.lower()
@@ -201,6 +215,35 @@ class TorrentSearchService:
             return self._rebuild_response(cached_json, media_type)
 
         raw_results = self._fetch_torrents(search_query)
+
+        # A year-qualified query is precise when the year is right and close to
+        # useless when it is not — trackers index the release name, so "Belzebuth
+        # 2019" matches 8 torrents where "Belzebuth" matches 73, none of which
+        # are named for the year the metadata says.
+        #
+        # So the year stays (it is what separates It 2017 from It 1990) and a
+        # thin result set is retried without it. The retry costs one request on
+        # exactly the searches that were failing, and nothing on the ones that
+        # were already working.
+        if (
+            media_type == "movie"
+            and year is not None
+            and len(raw_results) < _YEAR_RETRY_THRESHOLD
+        ):
+            bare_query = self._build_query(query, media_type, season, episode, None)
+            if bare_query != search_query:
+                retry = self._fetch_torrents(bare_query)
+                if len(retry) > len(raw_results):
+                    log.info(
+                        "torrent_search_year_retry",
+                        query=search_query,
+                        retried=bare_query,
+                        before=len(raw_results),
+                        after=len(retry),
+                    )
+                    raw_results = retry
+                    search_query = bare_query
+
         if not raw_results:
             log.info("torrent_search_no_results", query=search_query)
             return TorrentSearchResponse(query=search_query, media_type=media_type)
@@ -402,16 +445,29 @@ class TorrentSearchService:
         because torrent names include extra tags — we just want obvious
         off-topic results gone.
         """
-        reference = f"{title} {year}" if year else title
+        # Match on the title alone, never "title year".
+        #
+        # A release is named for the year it was *released as a release*, which
+        # routinely differs from the year the metadata provider records: festival
+        # run versus wide release, regional dates, re-cuts. Belzebuth is 2019 on
+        # TMDb and 2017 or 2018 in every torrent name there is, so folding the
+        # year into the reference dragged every genuine match below the bar and
+        # the row showed one result out of seventy-three.
+        #
+        # The year still counts — as a bonus below, which sorts a right-year
+        # release above a wrong-year one without excluding either.
         kept: List[TorrentResult] = []
         for r in results:
-            score = _fuzzy_score(r.name, reference)
+            score = _fuzzy_score(r.name, title)
+            if year and str(year) in r.name:
+                score = min(1.0, score + _YEAR_MATCH_BONUS)
             r.match_score = score
             if score >= threshold:
                 kept.append(r)
         log.debug(
             "fuzzy_filter",
-            reference=reference,
+            title=title,
+            year=year,
             before=len(results),
             after=len(kept),
             threshold=threshold,

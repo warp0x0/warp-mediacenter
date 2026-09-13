@@ -17,6 +17,8 @@ import '../theme/warp_tokens.dart';
 import '../widgets/cards/poster_card.dart';
 import '../widgets/layout/backdrop_layer.dart';
 import '../widgets/media/scan_dialog.dart';
+import '../player/external_video_player.dart';
+import '../widgets/media/file_browser_modal.dart';
 import '../widgets/shared/dpad_controls.dart';
 import '../widgets/shared/modal_focus_restore.dart';
 import '../widgets/shared/tv_modal_chrome_scale.dart';
@@ -1790,9 +1792,108 @@ class _LocalTab extends ConsumerStatefulWidget {
   ConsumerState<_LocalTab> createState() => _LocalTabState();
 }
 
+/// Rows in the Local tab's vertical traversal: Recently Added, Names A–Z, and
+/// the Browse & Play button beneath them.
+const _kLocalRowCount = 3;
+
+/// Row index of the Browse & Play button in [_LocalTabState._rowRegistry].
+const _kBrowsePlayRow = 2;
+
+/// Extensions the file picker shows for Browse & Play — the scanner's own
+/// video set, so anything it could import is also directly playable here.
+const _kPlayableExtensions = 'mp4,mkv,avi,mov,m4v,ts,m2ts,webm,mpg,mpeg';
+
 class _LocalTabState extends ConsumerState<_LocalTab> {
   final _rowRegistry = RowFirstCardRegistry();
   FocusNode? _scanReturnNode;
+
+  // Registered as the third traversal row, so Down from the A–Z ribbon lands
+  // on it and Up from it returns to the ribbon — the same row registry the two
+  // ribbons already use, rather than a separate path.
+  final _browsePlayFocus = FocusNode(debugLabel: 'LibraryBrowsePlay');
+
+  @override
+  void initState() {
+    super.initState();
+    _rowRegistry.register(_kBrowsePlayRow, _browsePlayFocus);
+  }
+
+  @override
+  void dispose() {
+    // By identity, and without touching `ref` — see RowFirstCardRegistry.
+    _rowRegistry.unregister(_kBrowsePlayRow, _browsePlayFocus);
+    _browsePlayFocus.dispose();
+    super.dispose();
+  }
+
+  bool _browsePlayDirection(TraversalDirection direction) {
+    if (direction == TraversalDirection.up) {
+      if (!_focusRegisteredFrom(_kBrowsePlayRow, -1)) _focusSelectedType();
+      return true;
+    }
+    if (direction == TraversalDirection.left) {
+      _scanReturnNode = _browsePlayFocus;
+      _focusLibraryNode(context, widget.scanFocusNode);
+      return true;
+    }
+    // Nothing below it and nothing beside it: stop rather than let spatial
+    // navigation guess its way out of the panel.
+    return direction == TraversalDirection.down ||
+        direction == TraversalDirection.right;
+  }
+
+  /// Pick a video anywhere the backend can see and play it straight away.
+  ///
+  /// Deliberately independent of the library: the file never has to have been
+  /// scanned. The stream endpoint already resolves an absolute path directly,
+  /// so this only needs the path the picker returns — no title lookup, no
+  /// TMDb id, no scrobbling (there is nothing yet to scrobble it against).
+  Future<void> _browseAndPlay() async {
+    final picked = await FileBrowserModal.show(
+      context,
+      title: 'Browse & Play',
+      ext: _kPlayableExtensions,
+    );
+    if (picked == null || picked.isEmpty || !mounted) return;
+
+    final String source;
+    if (picked.startsWith('http://') || picked.startsWith('https://')) {
+      // The picker's remote row returns a URL, which is already playable.
+      source = picked;
+    } else {
+      final base = ref
+          .read(apiClientProvider)
+          .dio
+          .options
+          .baseUrl
+          .replaceAll(RegExp(r'/$'), '');
+      final relPath = picked.startsWith('/') ? picked.substring(1) : picked;
+      // Encoded per segment rather than with `Uri.encodeFull`, which leaves
+      // `#` and `?` alone — and a filename containing either would otherwise
+      // be cut short as a fragment or query before it reached the backend.
+      final encoded = relPath.split('/').map(Uri.encodeComponent).join('/');
+      source = '$base/api/v1/stream/$encoded';
+    }
+
+    final fileName = picked.split('/').last;
+    final dot = fileName.lastIndexOf('.');
+    final title = dot > 0 ? fileName.substring(0, dot) : fileName;
+    // Same codec heuristic the torrent flow uses: a file the native player is
+    // known to struggle with (HEVC/x265 and friends) goes to MX Player.
+    final external = shouldUseExternalMxPlayer(fileName);
+
+    context.push(
+      '/playback',
+      extra: <String, dynamic>{
+        'source': source,
+        'title': title,
+        'mediaType': widget.mediaType == _MediaTypeF.movie ? 'movie' : 'show',
+        'selectedSourceTitle': fileName,
+        'externalPlayerRequired': external,
+        if (external) 'externalPlayerReason': 'risky_codec',
+      },
+    );
+  }
 
   bool _focusSelectedType() {
     final node = widget.mediaType == _MediaTypeF.movie
@@ -1803,7 +1904,7 @@ class _LocalTabState extends ConsumerState<_LocalTab> {
   }
 
   bool _focusRegisteredFrom(int rowIndex, int delta) {
-    for (var i = rowIndex + delta; i >= 0 && i < 2; i += delta) {
+    for (var i = rowIndex + delta; i >= 0 && i < _kLocalRowCount; i += delta) {
       final node = _rowRegistry.entryFor(i);
       if (node != null) {
         _focusLibraryNode(context, node);
@@ -2049,6 +2150,50 @@ class _LocalTabState extends ConsumerState<_LocalTab> {
                             '/catalog/local/az?type=${widget.mediaType.name}&title=${Uri.encodeComponent('Names A-Z')}',
                             extra: CatalogBrowseRouteExtra(
                               returnFocusNode: returnFocusNode,
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            hPad,
+                            (size.height * 0.012).clamp(12.0, 20.0),
+                            hPad,
+                            0,
+                          ),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: WarpDpadButton(
+                              tokens: t,
+                              focusNode: _browsePlayFocus,
+                              onDirection: _browsePlayDirection,
+                              onSelect: _browseAndPlay,
+                              backgroundColor: const Color(0xCC333232),
+                              focusBackgroundColor: const Color(0xFF0DB2E2),
+                              borderColor: const Color(0xFF0DB2E2),
+                              focusBorderColor: Colors.white,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: scaler.scale(18),
+                                vertical: scaler.scale(12),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.play_circle_outline,
+                                    size: scaler.scale(18),
+                                    color: Colors.white,
+                                  ),
+                                  SizedBox(width: scaler.scale(8)),
+                                  Text(
+                                    'Browse & Play',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: t.bodySize,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),

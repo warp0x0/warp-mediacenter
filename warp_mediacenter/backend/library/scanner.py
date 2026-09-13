@@ -347,9 +347,16 @@ def _file_changed(file_path: Path, stored_meta: Optional[object]) -> bool:
     if stored_meta is None:
         return True
     try:
-        current_size = stored_meta.get("file_size")
-        current_mtime = stored_meta.get("file_mtime")
-    except (AttributeError, TypeError):
+        # Subscript, not `.get()`. `get_source_metadata` returns a
+        # `sqlite3.Row`, which supports `row["key"]` but has no `.get` method —
+        # so the old `.get()` calls raised AttributeError, the handler below
+        # reported "changed", and every rescan reprocessed the entire library:
+        # 400 of 400 files on disk, each re-hashed and re-queried on TMDb,
+        # despite a matching size and mtime. Incremental scanning was switched
+        # on and silently doing nothing.
+        current_size = stored_meta["file_size"]
+        current_mtime = stored_meta["file_mtime"]
+    except (KeyError, IndexError, TypeError):
         return True
 
     if current_size is None or current_mtime is None:
