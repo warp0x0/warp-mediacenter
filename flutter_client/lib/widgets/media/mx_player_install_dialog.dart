@@ -130,7 +130,7 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
   }
 
   Future<void> _cancel() async {
-    if (_phase == 'downloading') {
+    if (_phase == 'downloading' || _phase == 'installPage') {
       await ExternalVideoPlayer.cancelMxPlayerDownload();
     }
     _close(false);
@@ -323,6 +323,8 @@ class _InstallProgress extends StatelessWidget {
         'Allow Warp MediaCenter to install unknown apps, then return here.',
       'installing' =>
         'Package installer is open. Complete installation to continue.',
+      'installPage' =>
+        'MX Player download page is open. Install it there, then return here.',
       'cancelled' => 'MX Player installation was cancelled.',
       'failed' => error ?? 'MX Player installation failed.',
       _ => 'Preparing MX Player installation...',

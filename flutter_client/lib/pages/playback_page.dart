@@ -282,21 +282,23 @@ class _PlaybackPageState extends ConsumerState<PlaybackPage>
 
     try {
       if (!await ExternalVideoPlayer.isInstalled()) {
+        await _cleanupSession();
+        if (!mounted) return;
         if (mounted) {
           setState(
             () => _externalStatus =
-                '${ExternalVideoPlayer.label} is required for this source.',
+                '${ExternalVideoPlayer.label} is required for this source. The preload session was closed before installation.',
           );
         }
         final installed = await _promptForRequiredMxPlayerInstall();
         if (!mounted) return;
-        if (!installed) {
-          setState(
-            () => _externalStatus =
-                '${ExternalVideoPlayer.label} is still required. Press Back to return.',
-          );
-          return;
-        }
+        setState(
+          () => _externalStatus = installed
+              ? '${ExternalVideoPlayer.label} installed. Start playback again to use it.'
+              : '${ExternalVideoPlayer.label} is still required. Returning to the previous screen.',
+        );
+        await _finishExternalPlayback();
+        return;
       }
 
       _externalResultSub = ExternalVideoPlayer.results.listen(

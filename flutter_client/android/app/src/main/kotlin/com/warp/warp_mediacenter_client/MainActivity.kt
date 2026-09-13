@@ -126,6 +126,8 @@ class MainActivity : FlutterActivity() {
                 }
                 "cancelMxPlayerDownload" -> {
                     mxDownloadCancelled = true
+                    mxInstallPending = false
+                    mxInstallWaitingForPermission = false
                     result.success(true)
                 }
                 "launchMxPlayer" -> {
@@ -168,6 +170,10 @@ class MainActivity : FlutterActivity() {
                     connection.connect()
                     val status = connection.responseCode
                     if (status !in 200..299) {
+                        if (status == HttpURLConnection.HTTP_NOT_FOUND || status == HttpURLConnection.HTTP_GONE) {
+                            openMxPlayerDownloadPageFallback()
+                            return@Thread
+                        }
                         throw IllegalStateException("APK download failed with HTTP $status")
                     }
                     val total = connection.contentLengthLong.takeIf { it > 0L }
@@ -201,6 +207,21 @@ class MainActivity : FlutterActivity() {
             }
         }.start()
         return true
+    }
+
+    private fun openMxPlayerDownloadPageFallback() {
+        mxInstallPending = true
+        mxInstallWaitingForPermission = false
+        emitMxInstallEvent(
+            "installPage",
+            message = "MX Player APK link expired. Opened download page instead.",
+        )
+        mainHandler.post {
+            if (!tryStartActivity(Intent(Intent.ACTION_VIEW, Uri.parse(MX_PLAYER_DOWNLOAD_PAGE_URL)))) {
+                mxInstallPending = false
+                emitMxInstallEvent("failed", message = "MX Player download page could not be opened")
+            }
+        }
     }
 
     private fun installMxPlayerApk(apkFile: File) {
@@ -401,6 +422,7 @@ class MainActivity : FlutterActivity() {
         private const val EXTERNAL_PLAYER_EVENTS = "warp/external_player/events"
         private const val MX_PLAYER_FREE_PACKAGE = "com.mxtech.videoplayer.ad"
         private const val MX_PLAYER_FREE_ACTIVITY = "com.mxtech.videoplayer.ad.ActivityScreen"
+        private const val MX_PLAYER_DOWNLOAD_PAGE_URL = "https://mx-player.en.uptodown.com/android/download"
         private const val EXTERNAL_PLAYER_REQUEST_CODE = 8104
         private const val MX_INSTALL_REQUEST_CODE = 8105
         private const val TAG = "WarpExternalPlayer"
