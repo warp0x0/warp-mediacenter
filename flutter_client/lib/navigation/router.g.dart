@@ -48,4 +48,4 @@ final class WarpRouterProvider
   }
 }
 
-String _$warpRouterHash() => r'8ce65b18e48a788e5d32ce2d72e2147326e2a4c7';
+String _$warpRouterHash() => r'495c6fa9ec0f758a4008b5b90b2a42171ccfa6e1';

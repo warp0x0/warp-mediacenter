@@ -63,9 +63,9 @@ int _targetCacheDimension(
 }
 
 bool _disableImageFade(BuildContext context) {
-  final media = MediaQuery.of(context);
+  final media = MediaQuery.maybeOf(context);
   final view = View.maybeOf(context);
-  if (view == null || media.size.width <= 0) return false;
+  if (media == null || view == null || media.size.width <= 0) return false;
   final logicalViewportWidth = view.physicalSize.width / view.devicePixelRatio;
   return media.size.width > logicalViewportWidth * 1.2;
 }

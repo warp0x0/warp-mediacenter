@@ -148,12 +148,14 @@ class _MxPlayerStartupGateState extends ConsumerState<_MxPlayerStartupGate> {
     if (ref.read(uiDensityProvider) != UiDensity.tv) return;
     if (await ExternalVideoPlayer.isInstalled()) return;
     if (!mounted) return;
+    final dialogContext = rootNavigatorKey.currentContext;
+    if (dialogContext == null || !dialogContext.mounted) return;
     final tokens = WarpTokens(
       ref.read(uiDensityProvider),
-      MediaQuery.sizeOf(context),
+      MediaQuery.sizeOf(dialogContext),
     );
     await MxPlayerInstallDialog.show(
-      context,
+      dialogContext,
       promptContext: MxPlayerInstallPromptContext.startup,
       tokens: tokens,
     );

@@ -44,20 +44,26 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
     with WidgetsBindingObserver, ModalFocusRestore<MxPlayerInstallDialog> {
   final _cancelFocusNode = FocusNode(debugLabel: 'MxInstall/cancel');
   final _downloadFocusNode = FocusNode(debugLabel: 'MxInstall/download');
+  final _dialogKey = GlobalKey(debugLabel: 'MxInstall/dialog');
   StreamSubscription<MxPlayerInstallEvent>? _installSub;
   Timer? _installedPollTimer;
   String _phase = 'prompt';
   double? _progress;
   String? _error;
+  bool _closing = false;
+  bool _restoringFocus = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    FocusManager.instance.addListener(_trapFocusInDialog);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _focusDialogButton());
   }
 
   @override
   void dispose() {
+    FocusManager.instance.removeListener(_trapFocusInDialog);
     WidgetsBinding.instance.removeObserver(this);
     _installSub?.cancel();
     _installedPollTimer?.cancel();
@@ -92,7 +98,7 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
   }
 
   void _handleInstallEvent(MxPlayerInstallEvent event) {
-    if (!mounted) return;
+    if (!mounted || _closing) return;
     if (event.phase == 'installed') {
       _close(true);
       return;
@@ -112,6 +118,49 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
     });
   }
 
+  void _trapFocusInDialog() {
+    if (!mounted || _closing || _restoringFocus) return;
+    final node = FocusManager.instance.primaryFocus;
+    final nodeContext = node?.context;
+    if (node == null || node is FocusScopeNode || nodeContext == null) {
+      _scheduleDialogFocusRestore();
+      return;
+    }
+    if (_focusIsInsideDialog(nodeContext)) return;
+    _scheduleDialogFocusRestore();
+  }
+
+  bool _focusIsInsideDialog(BuildContext nodeContext) {
+    final dialogBox = _dialogKey.currentContext?.findRenderObject();
+    final focusBox = nodeContext.findRenderObject();
+    if (dialogBox == null || focusBox == null) return false;
+
+    var current = focusBox;
+    while (current.parent != null) {
+      if (identical(current, dialogBox)) return true;
+      current = current.parent!;
+    }
+    return identical(current, dialogBox);
+  }
+
+  void _scheduleDialogFocusRestore() {
+    if (_restoringFocus) return;
+    _restoringFocus = true;
+    scheduleMicrotask(() {
+      _restoringFocus = false;
+      _focusDialogButton();
+    });
+  }
+
+  void _focusDialogButton() {
+    if (!mounted || _closing) return;
+    final node = _downloadEnabled ? _downloadFocusNode : _cancelFocusNode;
+    if (node.context == null) return;
+    if (!Dpad.of(context).requestFocus(node)) {
+      node.requestFocus();
+    }
+  }
+
   void _startInstalledPolling() {
     _installedPollTimer?.cancel();
     _installedPollTimer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -120,13 +169,21 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
   }
 
   Future<void> _closeIfInstalled() async {
-    if (!mounted) return;
+    if (!mounted || _closing) return;
     if (await ExternalVideoPlayer.isInstalled()) _close(true);
   }
 
   void _close(bool result) {
-    if (!mounted) return;
-    Navigator.of(context).pop(result);
+    if (!mounted || _closing) return;
+    _closing = true;
+    _installedPollTimer?.cancel();
+    _installedPollTimer = null;
+    _installSub?.cancel();
+    _installSub = null;
+    final navigator = Navigator.maybeOf(context);
+    if (navigator?.canPop() == true) {
+      navigator!.pop(result);
+    }
   }
 
   Future<void> _cancel() async {
@@ -169,6 +226,7 @@ class _MxPlayerInstallDialogState extends State<MxPlayerInstallDialog>
 
     return Dialog(
       backgroundColor: Colors.transparent,
+      key: _dialogKey,
       insetPadding: EdgeInsets.symmetric(
         horizontal: ((size.width - 640) / 2).clamp(24.0, double.infinity),
         vertical: 40,

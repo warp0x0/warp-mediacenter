@@ -39,9 +39,12 @@ part 'router.g.dart';
 //   /playback   → PlaybackPage
 // ─────────────────────────────────────────────────────────────────────────────
 
+final rootNavigatorKey = GlobalKey<NavigatorState>();
+
 @riverpod
 GoRouter warpRouter(Ref ref) {
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/',
     observers: [routeObserver],
     routes: [
