@@ -84,16 +84,6 @@ Future<LibraryListResponse> libraryShowsAz(Ref ref) async {
   return LibraryListResponse.fromJson(raw);
 }
 
-@riverpod
-Future<LibrarySearchResponse> librarySearch(Ref ref, String query) async {
-  final client = ref.watch(apiClientProvider);
-  final raw = await client.get<Map<String, dynamic>>(
-    '/api/v1/library/search',
-    params: {'query': query, 'limit': 40},
-  );
-  return LibrarySearchResponse.fromJson(raw);
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // Collection providers — liked, wishlist
 // ─────────────────────────────────────────────────────────────────────────────
@@ -187,19 +177,6 @@ Map<String, dynamic> _collectionPayload(MediaItem item, String tmdbId) => {
   'rating': item.rating ?? item.media.rating,
   'overview': item.overview ?? item.media.overview,
 };
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Scan status
-// ─────────────────────────────────────────────────────────────────────────────
-
-@riverpod
-Future<ScanStatusResponse> scanStatus(Ref ref) async {
-  final client = ref.watch(apiClientProvider);
-  final raw = await client.get<Map<String, dynamic>>(
-    '/api/v1/settings/library/scan/status',
-  );
-  return ScanStatusResponse.fromJson(raw);
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Adapter helpers — convert library/collection types to MediaItem

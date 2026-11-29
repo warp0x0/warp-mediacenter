@@ -3,7 +3,7 @@
 ## Repo Shape
 
 - `warp_mediacenter/` is the Python backend/runtime package; there is no `pyproject.toml` or `setup.py`, so run Python module commands from the repo root.
-- `flutter_client/` is the active Flutter client. There is no tracked `frontend/`; `scripts/prepare_tauri_mpv_sidecar.py` still writes Tauri sidecars under that absent tree.
+- `flutter_client/` is the only client. Shipped targets are macOS and Android TV; the iOS/Windows/Linux runners are kept but not built.
 - `Torrent-Api-py/` is a nested git repo with its own `AGENTS.md`; read it before editing there. Root `warp-startup` can launch its `main.py`.
 - Root `.gitignore` ignores `.claude/`, `*.code-workspace`, root `Resources/`, and `warp-mediacenter-client/`; do not treat those as tracked app code unless asked.
 
@@ -23,7 +23,6 @@
 ## Backend Notes
 
 - Prefer `python -m warp_mediacenter.cli.media serve` over direct `uvicorn warp_mediacenter.backend.api.app:create_app --factory`; the CLI initializes `ServiceContainer` and legacy route globals before creating the app.
-- `warp-media ui` imports missing `warp_mediacenter.ui.app`; do not use it as a working desktop entrypoint unless adding that package.
 - FastAPI routes are registered in `warp_mediacenter/backend/api/app.py` under `/api/v1/*`; service wiring lives in `warp_mediacenter/cli/api_server.py` and `warp_mediacenter/backend/api/middleware/container.py`.
 - Settings load `warp_mediacenter/.env` (not repo-root `.env`). JSON config placeholders like `${TMDB_API_KEY}` expand from `os.environ` and become empty strings if unset.
 - Runtime DB/cache/tokens/plugins default under `warp_mediacenter/var/`; path overrides/defaults are in `warp_mediacenter/config/settings/paths.py` plus `warp_mediacenter/config/config_paths.json`.
@@ -41,7 +40,7 @@
 - Routing is generated from `flutter_client/lib/navigation/router.dart` with GoRouter/Riverpod; generated `*.g.dart` and `*.freezed.dart` files are tracked.
 - Rerun `dart run build_runner build --delete-conflicting-outputs` after changing Riverpod providers, GoRouter routes, or json/freezed models.
 - `flutter_client/build.yaml` sets `json_serializable` `field_rename: snake`; keep backend JSON field names aligned with that.
-- `flutter_client/analysis_options.yaml` excludes `third_party/**`; `flutter analyze` will not cover the vendored `better_player_enhanced` plugin.
+- Android plays through native Media3 (`android/app/.../NativeMedia3Player*.kt`) or hands off to MX Player; media_kit/libmpv is only initialized off Android, and libmpv is deliberately not bundled in the APK (per-platform `media_kit_libs_*` packages, no Android one).
 
 ## Low-Signal Docs
 

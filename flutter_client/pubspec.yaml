@@ -18,22 +18,22 @@ dependencies:
   # ── HTTP & networking ────────────────────────────────────────────────────────
   dio: ^5.9.2
 
-  # ── Media playback — libmpv on ALL platforms ─────────────────────────────────
+  # ── Media playback — media_kit/libmpv off Android; Android uses native Media3 ──
+  # Per-platform libmpv packages instead of media_kit_libs_video, so the APK
+  # doesn't carry ~40 MB of libmpv it never loads.
   media_kit: ^1.2.6
   media_kit_video: ^2.0.1
-  media_kit_libs_video: ^1.0.7             # libmpv for all platforms (Android, macOS, Windows, Linux, iOS)
-  better_player_enhanced:                  # AndroidX Media3/ExoPlayer trial path for trailers
-    path: third_party/better_player_enhanced
+  media_kit_libs_macos_video: ^1.1.4
+  media_kit_libs_ios_video: ^1.1.4
+  media_kit_libs_windows_video: ^1.0.11
+  media_kit_libs_linux: ^1.2.1
 
   # ── YouTube trailers ─────────────────────────────────────────────────────────
-  youtube_explode_dart: ^3.1.0             # Primary: direct stream extraction (no WebView)
-  youtube_player_iframe: ^6.0.2            # Fallback WebView player
-  webview_flutter: ^4.14.0                 # Required by youtube_player_iframe
+  youtube_explode_dart: ^3.1.0             # Direct stream extraction (no WebView)
 
   # ── UI ───────────────────────────────────────────────────────────────────────
   cached_network_image: ^3.4.1
   flutter_cache_manager: ^3.4.1               # Cache clearing (transitive dep of cached_network_image, used directly)
-  flutter_animate: ^4.5.2
 
   # ── Models (code gen) ────────────────────────────────────────────────────────
   freezed_annotation: ^3.1.0
@@ -41,11 +41,9 @@ dependencies:
 
   # ── Storage & platform ───────────────────────────────────────────────────────
   shared_preferences: ^2.5.5
-  flutter_secure_storage: ^10.3.1          # OAuth tokens (Trakt, RealDebrid)
   url_launcher: ^6.3.2                     # Open OAuth verification URLs in browser
   device_info_plus: ^13.2.0               # Android TV detection
   window_manager: ^0.5.1                   # Desktop window chrome + fullscreen
-  audio_service: ^0.18.18                  # Android TV media session (notification, BT remotes)
   dpad: ^3.0.0
 
 dev_dependencies:

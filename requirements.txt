@@ -13,9 +13,6 @@ guessit==3.7.1
 subliminal>=2.2.0
 chardet>=5.0,<6.0
 
-# File system watching
-watchdog>=3.0.0
-
 # Fuzzy string matching (torrent name ranking)
 thefuzz==0.22.1
 
@@ -28,6 +25,3 @@ uvicorn==0.34.0
 
 # Local torrent download (for RD-blocked sources)
 libtorrent>=2.0.0
-
-# Desktop UI
-PySide6>=6.6.0

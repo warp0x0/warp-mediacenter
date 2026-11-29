@@ -5,9 +5,8 @@ from __future__ import annotations
 import os
 import stat
 from pathlib import Path
-from typing import AsyncIterable, Iterator, Optional
+from typing import Iterator, Optional
 
-import aiohttp
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
 
@@ -49,46 +48,6 @@ def stream_media(source_id: str, request: Request) -> StreamingResponse:
         return _handle_range_request(file_path, file_size, range_header)
 
     return _full_file_response(file_path, file_size)
-
-
-@router.get("/remote")
-async def stream_remote(url: str, request: Request) -> StreamingResponse:
-    """Proxy a remote media URL (e.g., RealDebrid stream) with range support."""
-    range_header = request.headers.get("range")
-    headers = {}
-    if range_header:
-        headers["Range"] = range_header
-
-    async with aiohttp.ClientSession() as session:
-        async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=3600)) as resp:
-            if resp.status >= 400:
-                raise HTTPException(status_code=resp.status, detail="Upstream error")
-
-            content_length = resp.headers.get("Content-Length")
-            content_range = resp.headers.get("Content-Range")
-            content_type = resp.headers.get("Content-Type", "application/octet-stream")
-
-            response_headers = {
-                "Accept-Ranges": "bytes",
-                "Content-Type": content_type,
-            }
-            if content_range:
-                response_headers["Content-Range"] = content_range
-                response_headers["Content-Length"] = resp.headers.get("Content-Length", "0")
-            elif content_length:
-                response_headers["Content-Length"] = content_length
-
-            status_code = resp.status
-
-            async def chunk_iterator() -> AsyncIterable[bytes]:
-                async for chunk in resp.content.iter_chunked(_CHUNK_SIZE):
-                    yield chunk
-
-            return StreamingResponse(
-                chunk_iterator(),
-                status_code=status_code,
-                headers=response_headers,
-            )
 
 
 def _resolve_source_path(source_id: str) -> Optional[Path]:

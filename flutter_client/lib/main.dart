@@ -28,8 +28,9 @@ Future<void> main() async {
     });
   }
 
-  // Initialize media_kit (libmpv) before any Player is created
-  MediaKit.ensureInitialized();
+  // media_kit (libmpv) is the desktop player; Android plays through Media3,
+  // and libmpv isn't bundled in the APK.
+  if (!Platform.isAndroid) MediaKit.ensureInitialized();
 
   // Load persisted settings before first frame
   final savedBaseUrl = await loadSavedBaseUrl();

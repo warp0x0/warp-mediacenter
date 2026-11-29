@@ -11,11 +11,9 @@ from warp_mediacenter.backend.library.scanner import (
     scan_once,
     update_section,
 )
-from warp_mediacenter.backend.library.watcher import LibraryWatcher
 
 __all__ = [
     "ScanResult",
-    "LibraryWatcher",
     "add_scan_path",
     "clean_missing_sources",
     "create_section",
