@@ -226,6 +226,7 @@ class PluginHttpClient:
         params: Optional[Mapping[str, Any]] = None,
         json: Optional[Any] = None,
         data: Optional[Any] = None,
+        files: Optional[Any] = None,
         headers: Optional[Mapping[str, str]] = None,
         timeout: Optional[float] = None,
         allowed_statuses: Collection[int] = (),
@@ -259,6 +260,9 @@ class PluginHttpClient:
                     params=params,
                     json=json,
                     data=data,
+                    # multipart/form-data, same shape as ``requests``' ``files``;
+                    # ``{"field": (None, "value")}`` sends a plain form field.
+                    files=files,
                     headers=request_headers,
                     timeout=timeout,
                 )
