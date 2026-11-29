@@ -13,7 +13,6 @@ active one, and the state of the OAuth session the host runs on its behalf.
 
 from __future__ import annotations
 
-import asyncio
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -64,8 +63,8 @@ _MAX_REMOTE_PLUGIN_BYTES = 200 * 1024 * 1024
 def _download_plugin_source(url: str) -> Path:
     """Fetch a remote plugin package to a temp file for ``PluginManager.install``.
 
-    Runs on a worker thread (see the ``asyncio.to_thread`` call site) since
-    ``requests`` is blocking. Streams with a hard size cap rather than trusting
+    Blocking (``requests``) — fine, because ``install_plugin`` is a plain ``def``
+    route and FastAPI runs it on a worker thread. Streams with a hard size cap rather than trusting
     Content-Length, which a server can simply lie about or omit.
     """
 
@@ -213,7 +212,7 @@ def _summary(record: PluginRecord) -> Dict[str, Any]:
 
 
 @router.get("/categories")
-async def list_categories() -> Dict[str, Any]:
+def list_categories() -> Dict[str, Any]:
     """Every plugin category and what is installed in it.
 
     One call drives the whole Plugins panel, including empty categories — those
@@ -236,7 +235,7 @@ async def list_categories() -> Dict[str, Any]:
 
 
 @router.get("/categories/{category}/active")
-async def get_active_plugin(category: str) -> Dict[str, Any]:
+def get_active_plugin(category: str) -> Dict[str, Any]:
     if get_category(category) is None:
         raise HTTPException(status_code=404, detail=f"Unknown category '{category}'")
     active = _registry().active_for_category(category)
@@ -244,7 +243,7 @@ async def get_active_plugin(category: str) -> Dict[str, Any]:
 
 
 @router.put("/categories/{category}/active")
-async def set_active_plugin(
+def set_active_plugin(
     category: str, payload: Dict[str, Any] = Body(default_factory=dict)
 ) -> Dict[str, Any]:
     """Select the active plugin for a category, or ``null`` for none.
@@ -298,7 +297,7 @@ async def set_active_plugin(
 
 @router.get("")
 @router.get("/")
-async def list_plugins(category: Optional[str] = Query(default=None)) -> Dict[str, Any]:
+def list_plugins(category: Optional[str] = Query(default=None)) -> Dict[str, Any]:
     records = _registry().all()
     if category:
         records = [r for r in records if r.category == category]
@@ -306,7 +305,7 @@ async def list_plugins(category: Optional[str] = Query(default=None)) -> Dict[st
 
 
 @router.post("/install")
-async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
+def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
     """Install from a path on the server's filesystem, or an http(s) URL.
 
     The source comes from the file-browser modal, which is why this takes a
@@ -333,7 +332,7 @@ async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
     scheme = urlsplit(source).scheme
     if scheme in ("http", "https"):
         try:
-            path = await asyncio.to_thread(_download_plugin_source, source)
+            path = _download_plugin_source(source)
         except PluginError as exc:
             raise HTTPException(status_code=400, detail=str(exc))
         except requests.RequestException as exc:
@@ -366,7 +365,7 @@ async def install_plugin(payload: Dict[str, Any] = Body(...)) -> Dict[str, Any]:
 
 
 @router.get("/{plugin_id}")
-async def get_plugin(plugin_id: str) -> Dict[str, Any]:
+def get_plugin(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     payload = record.as_dict(include_manifest=True)
     payload["auth"] = _auth_state(record)
@@ -374,7 +373,7 @@ async def get_plugin(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.delete("/{plugin_id}")
-async def uninstall_plugin(
+def uninstall_plugin(
     plugin_id: str, force: bool = Query(default=False)
 ) -> Dict[str, Any]:
     record = _require(plugin_id)
@@ -397,7 +396,7 @@ async def uninstall_plugin(
 
 
 @router.post("/{plugin_id}/enable")
-async def enable_plugin(plugin_id: str) -> Dict[str, Any]:
+def enable_plugin(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     previous = _registry().active_for_category(record.category)
     try:
@@ -416,7 +415,7 @@ async def enable_plugin(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.post("/{plugin_id}/disable")
-async def disable_plugin(plugin_id: str) -> Dict[str, Any]:
+def disable_plugin(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     try:
         updated = _manager().set_enabled(plugin_id, False)
@@ -439,7 +438,7 @@ async def disable_plugin(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.get("/{plugin_id}/settings-schema")
-async def get_settings_schema(plugin_id: str) -> Dict[str, Any]:
+def get_settings_schema(plugin_id: str) -> Dict[str, Any]:
     """The plugin's settings page, ready to render.
 
     The plugin supplies sections and current values from its own tables; the host
@@ -486,7 +485,7 @@ async def get_settings_schema(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.put("/{plugin_id}/settings")
-async def save_settings(
+def save_settings(
     plugin_id: str, payload: Dict[str, Any] = Body(default_factory=dict)
 ) -> Dict[str, Any]:
     """Hand submitted values to the plugin to persist.
@@ -511,7 +510,7 @@ async def save_settings(
 
 
 @router.post("/{plugin_id}/actions/{action_id}")
-async def run_plugin_action(
+def run_plugin_action(
     plugin_id: str, action_id: str, payload: Dict[str, Any] = Body(default_factory=dict)
 ) -> Dict[str, Any]:
     """Run an ``action_button`` declared on the plugin's settings page.
@@ -522,7 +521,7 @@ async def run_plugin_action(
 
     record = _require(plugin_id)
 
-    schema = await get_settings_schema(plugin_id)
+    schema = get_settings_schema(plugin_id)
     declared = {
         field.get("id")
         for section in schema["sections"]
@@ -577,7 +576,7 @@ def _authenticator(record: PluginRecord):
 
 
 @router.post("/{plugin_id}/auth/start")
-async def auth_start(plugin_id: str) -> Dict[str, Any]:
+def auth_start(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     authenticator = _authenticator(record)
     if authenticator is None:
@@ -595,12 +594,12 @@ async def auth_start(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.get("/{plugin_id}/auth/status")
-async def auth_status(plugin_id: str) -> Dict[str, Any]:
+def auth_status(plugin_id: str) -> Dict[str, Any]:
     return _auth_state(_require(plugin_id))
 
 
 @router.post("/{plugin_id}/auth/poll")
-async def auth_poll(plugin_id: str) -> Dict[str, Any]:
+def auth_poll(plugin_id: str) -> Dict[str, Any]:
     """Current state of an in-flight device authorisation.
 
     The host polls the provider on a background thread, so this is a cheap local
@@ -618,7 +617,7 @@ async def auth_poll(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.post("/{plugin_id}/auth/clear")
-async def auth_clear(plugin_id: str) -> Dict[str, Any]:
+def auth_clear(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     authenticator = _authenticator(record)
     if authenticator is None:
@@ -631,7 +630,7 @@ async def auth_clear(plugin_id: str) -> Dict[str, Any]:
 
 
 @router.get("/{plugin_id}/account")
-async def plugin_account(plugin_id: str) -> Dict[str, Any]:
+def plugin_account(plugin_id: str) -> Dict[str, Any]:
     _require(plugin_id)
     result = _manager().execute(plugin_id, "tracker.account")
     _raise_for_envelope(result)

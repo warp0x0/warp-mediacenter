@@ -41,7 +41,7 @@ def _row_to_dict(row: Any) -> Dict[str, Any]:
 
 
 @router.get("/{collection_type}")
-async def list_collection(
+def list_collection(
     collection_type: str,
     type: Optional[str] = Query(default=None),
     sort: str = Query(default="added_at"),
@@ -95,7 +95,7 @@ async def list_collection(
 
 
 @router.post("/{collection_type}")
-async def add_to_collection(
+def add_to_collection(
     collection_type: str,
     payload: Dict[str, Any],
 ) -> Dict[str, Any]:
@@ -139,7 +139,7 @@ async def add_to_collection(
 
 
 @router.delete("/{collection_type}/{tmdb_id}")
-async def remove_from_collection(
+def remove_from_collection(
     collection_type: str,
     tmdb_id: str,
 ) -> Dict[str, Any]:
@@ -157,7 +157,7 @@ async def remove_from_collection(
 
 
 @router.get("/{collection_type}/{tmdb_id}/status")
-async def collection_item_status(
+def collection_item_status(
     collection_type: str,
     tmdb_id: str,
 ) -> Dict[str, Any]:

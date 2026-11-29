@@ -181,7 +181,7 @@ def _trakt_search_to_dict(result) -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @search_router.get("/tmdb")
-async def search_tmdb(
+def search_tmdb(
     q: str = Query(min_length=1),
     type: str = Query(default="all", regex="^(movie|show|all)$"),
     page: int = Query(default=1, ge=1),
@@ -209,7 +209,7 @@ async def search_tmdb(
 
 
 @search_router.get("/trakt")
-async def search_trakt(
+def search_trakt(
     q: str = Query(min_length=1),
     type: str = Query(default="all", regex="^(movie|show|all)$"),
     limit: int = Query(default=10, ge=1, le=50),
@@ -237,7 +237,7 @@ async def search_trakt(
 
 
 @search_router.get("/unified")
-async def search_unified(
+def search_unified(
     q: str = Query(min_length=1),
     limit: int = Query(default=10, ge=1, le=50),
 ) -> Dict[str, Any]:
@@ -452,7 +452,7 @@ def _release_sort_key(item: Dict[str, Any]) -> Tuple[int, str]:
 
 
 @catalog_router.get("/collection/{collection_id}")
-async def movie_collection(
+def movie_collection(
     collection_id: str,
     name: Optional[str] = Query(default=None),
     language: Optional[str] = Query(default=None),
@@ -812,7 +812,7 @@ def build_trakt_continue_watching(
 
 
 @catalog_router.get("/trakt/continue_watching")
-async def trakt_continue_watching_catalog(
+def trakt_continue_watching_catalog(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
     limit: int = Query(default=20, ge=1, le=50),
 ) -> Dict[str, Any]:
@@ -834,7 +834,7 @@ async def trakt_continue_watching_catalog(
 # ------------------------------------------------------------------
 
 @catalog_router.get("/tracker/continue_watching")
-async def tracker_continue_watching(
+def tracker_continue_watching(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
     limit: int = Query(default=20, ge=1, le=50),
 ) -> Dict[str, Any]:
@@ -843,13 +843,13 @@ async def tracker_continue_watching(
 
 
 @catalog_router.get("/tracker/movie_progress/{tmdb_id}")
-async def tracker_movie_progress(tmdb_id: str) -> Dict[str, Any]:
+def tracker_movie_progress(tmdb_id: str) -> Dict[str, Any]:
     """Movie resume progress from the active tracker."""
     return _tracker_service().movie_progress(tmdb_id)
 
 
 @catalog_router.get("/tracker/show_progress/{tmdb_id}")
-async def tracker_show_progress(tmdb_id: str) -> Dict[str, Any]:
+def tracker_show_progress(tmdb_id: str) -> Dict[str, Any]:
     """Episode-level watched progress from the active tracker."""
     return _tracker_service().show_progress(tmdb_id)
 
@@ -938,7 +938,7 @@ def build_trakt_based_on_watched(
 
 
 @catalog_router.get("/trakt/based_on_watched")
-async def trakt_based_on_watched_catalog(
+def trakt_based_on_watched_catalog(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
     limit: int = Query(default=20, ge=1, le=50),
 ) -> Dict[str, Any]:
@@ -976,7 +976,7 @@ def build_trakt_movie_progress(tmdb_id: str) -> Dict[str, Any]:
 
 
 @catalog_router.get("/trakt/movie_progress/{tmdb_id}")
-async def trakt_movie_progress(tmdb_id: str) -> Dict[str, Any]:
+def trakt_movie_progress(tmdb_id: str) -> Dict[str, Any]:
     """Movie resume progress, routed through the tracker facade."""
     return _tracker_service().movie_progress(tmdb_id)
 
@@ -1088,7 +1088,7 @@ def build_trakt_show_progress(tmdb_id: str) -> Dict[str, Any]:
 
 
 @catalog_router.get("/trakt/show_progress/{tmdb_id}")
-async def trakt_show_progress(tmdb_id: str) -> Dict[str, Any]:
+def trakt_show_progress(tmdb_id: str) -> Dict[str, Any]:
     """Episode-level watched progress, routed through the tracker facade."""
     return _tracker_service().show_progress(tmdb_id)
 
@@ -1133,7 +1133,7 @@ def trakt_catalog(
 
 
 @catalog_router.get("/continue-watching")
-async def continue_watching(
+def continue_watching(
     movie_limit: int = Query(default=25, ge=1, le=50),
     show_limit: int = Query(default=25, ge=1, le=50),
     history_window: int = Query(default=20, ge=1, le=100),
@@ -1171,7 +1171,7 @@ def _trailer_to_dict(trailer: StreamSource) -> Dict[str, Any]:
 
 
 @catalog_router.get("/detail/movie/{movie_id}")
-async def movie_detail(
+def movie_detail(
     movie_id: str,
     language: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
@@ -1198,7 +1198,7 @@ async def movie_detail(
 
 
 @catalog_router.get("/detail/show/{show_id}")
-async def show_detail(
+def show_detail(
     show_id: str,
     language: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
@@ -1225,7 +1225,7 @@ async def show_detail(
 
 
 @catalog_router.get("/show/{show_id}/seasons")
-async def show_seasons(
+def show_seasons(
     show_id: str,
     language: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
@@ -1281,7 +1281,7 @@ async def get_imdb_rating(imdb_id: str) -> Dict[str, Any]:
 
 
 @catalog_router.get("/public-domain")
-async def public_domain_catalog(
+def public_domain_catalog(
     key: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
     """Get public domain sources or catalog.
@@ -1326,7 +1326,7 @@ async def public_domain_catalog(
 # ------------------------------------------------------------------
 
 @catalog_router.get("/detail/movie/{movie_id}/providers")
-async def movie_watch_providers(movie_id: str) -> Dict[str, Any]:
+def movie_watch_providers(movie_id: str) -> Dict[str, Any]:
     """Get watch/providers for a movie (flatrate, rent, buy)."""
     providers = _get_providers()
     try:
@@ -1356,7 +1356,7 @@ async def movie_watch_providers(movie_id: str) -> Dict[str, Any]:
 
 
 @catalog_router.get("/detail/show/{show_id}/providers")
-async def show_watch_providers(show_id: str) -> Dict[str, Any]:
+def show_watch_providers(show_id: str) -> Dict[str, Any]:
     """Get watch/providers for a TV show (flatrate, rent, buy)."""
     providers = _get_providers()
     try:

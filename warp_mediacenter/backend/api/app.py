@@ -5,6 +5,7 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from typing import Any, AsyncIterator, Dict, Optional
 
+import anyio.to_thread
 from fastapi import FastAPI
 
 from warp_mediacenter.backend.common.logging import get_logger
@@ -22,6 +23,13 @@ from warp_mediacenter.backend.persistence import connection as db_connection
 log = get_logger(__name__)
 
 _api_app: Optional[FastAPI] = None
+
+#: Threads available to sync routes and sync streaming iterators (anyio's
+#: default is 40). Route handlers are plain ``def`` unless they genuinely
+#: ``await`` — an ``async def`` that calls blocking code (requests, sqlite, a
+#: plugin) runs it on the event loop and stalls every other request until it
+#: returns.
+_THREADPOOL_TOKENS = 100
 
 
 def create_app(
@@ -42,7 +50,13 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        log.info("api_server_started")
+        # Sync routes and sync streaming iterators all draw on anyio's default
+        # thread limiter. Its stock 40 tokens is too tight once torrent searches
+        # (tens of seconds), catalog pool builds and open file streams hold
+        # tokens while the TV fires a burst of row and detail requests — the
+        # burst would queue for a free token instead of running.
+        anyio.to_thread.current_default_thread_limiter().total_tokens = _THREADPOOL_TOKENS
+        log.info("api_server_started", threadpool_tokens=_THREADPOOL_TOKENS)
         yield
         log.info("api_server_stopped")
 
@@ -77,7 +91,7 @@ def create_app(
 
     # Health check
     @app.get("/api/v1/health")
-    async def health_check() -> Dict[str, Any]:
+    def health_check() -> Dict[str, Any]:
         return _build_health_response()
 
     _api_app = app

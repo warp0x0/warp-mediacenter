@@ -21,7 +21,7 @@ router = APIRouter()
 
 
 @router.get("/browse")
-async def browse_directory(
+def browse_directory(
     path: str = Query(default=""),
     ext: str = Query(default=""),
 ) -> Dict[str, Any]:

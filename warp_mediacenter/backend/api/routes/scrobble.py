@@ -34,7 +34,7 @@ def _get_trakt() -> TraktManager:
 
 
 @router.get("/status")
-async def scrobble_status() -> Dict[str, Any]:
+def scrobble_status() -> Dict[str, Any]:
     """Get Trakt scrobble authentication status."""
     manager = _get_trakt()
     status = manager.facade_status()
@@ -47,7 +47,7 @@ async def scrobble_status() -> Dict[str, Any]:
 
 
 @router.get("/user")
-async def scrobble_user() -> Dict[str, Any]:
+def scrobble_user() -> Dict[str, Any]:
     """Get authenticated Trakt user profile."""
     manager = _get_trakt()
     try:
@@ -63,7 +63,7 @@ async def scrobble_user() -> Dict[str, Any]:
 
 
 @router.get("/resume")
-async def get_resume_entries(
+def get_resume_entries(
     media_type: str = "movie",
     limit: int = 25,
 ) -> Dict[str, Any]:

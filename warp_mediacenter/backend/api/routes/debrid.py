@@ -41,7 +41,7 @@ def _get_debrid() -> RealDebridClient:
 # ------------------------------------------------------------------
 
 @router.post("/auth/start")
-async def debrid_auth_start() -> Dict[str, Any]:
+def debrid_auth_start() -> Dict[str, Any]:
     """Start RealDebrid OAuth device flow.
 
     Returns user_code and verification_url for the user to authorize.
@@ -59,7 +59,7 @@ async def debrid_auth_start() -> Dict[str, Any]:
 
 
 @router.post("/auth/complete")
-async def debrid_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
+def debrid_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Complete RealDebrid OAuth device flow with device code."""
     client = _get_debrid()
     device_code = payload.get("device_code")
@@ -80,7 +80,7 @@ async def debrid_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.post("/auth/refresh")
-async def debrid_auth_refresh() -> Dict[str, Any]:
+def debrid_auth_refresh() -> Dict[str, Any]:
     """Try to silently refresh an expired RealDebrid token.
 
     Does NOT start the device flow. Returns refreshed/failed/should-reauth.
@@ -190,7 +190,7 @@ async def debrid_auth_refresh() -> Dict[str, Any]:
 
 
 @router.post("/auth/clear")
-async def debrid_auth_clear() -> Dict[str, Any]:
+def debrid_auth_clear() -> Dict[str, Any]:
     """Clear Real Debrid authentication tokens (Disconnect button).
 
     Deletes ``var/tokens/realdebrid_tokens.json`` and strips any residual token
@@ -219,7 +219,7 @@ async def debrid_auth_clear() -> Dict[str, Any]:
 
 
 @router.get("/auth/status")
-async def debrid_auth_status() -> Dict[str, Any]:
+def debrid_auth_status() -> Dict[str, Any]:
     """Get RealDebrid authentication status.
 
     Response fields:
@@ -302,7 +302,7 @@ async def debrid_auth_status() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.get("/account")
-async def debrid_account() -> Dict[str, Any]:
+def debrid_account() -> Dict[str, Any]:
     """Get RealDebrid account info."""
     client = _get_debrid()
     try:
@@ -319,7 +319,7 @@ async def debrid_account() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.post("/magnet/add")
-async def debrid_add_magnet(payload: Dict[str, Any]) -> Dict[str, Any]:
+def debrid_add_magnet(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Add a magnet link to RealDebrid.
 
     Request body:
@@ -344,7 +344,7 @@ async def debrid_add_magnet(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.get("/torrent/{torrent_id}")
-async def debrid_torrent_info(torrent_id: str) -> Dict[str, Any]:
+def debrid_torrent_info(torrent_id: str) -> Dict[str, Any]:
     """Get torrent info from RealDebrid."""
     client = _get_debrid()
     try:
@@ -360,7 +360,7 @@ async def debrid_torrent_info(torrent_id: str) -> Dict[str, Any]:
 
 
 @router.get("/torrent/{torrent_id}/files")
-async def debrid_torrent_files(torrent_id: str) -> Dict[str, Any]:
+def debrid_torrent_files(torrent_id: str) -> Dict[str, Any]:
     """Get file list for a torrent."""
     client = _get_debrid()
     try:
@@ -385,7 +385,7 @@ async def debrid_torrent_files(torrent_id: str) -> Dict[str, Any]:
 
 
 @router.post("/torrent/{torrent_id}/select")
-async def debrid_select_files(torrent_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+def debrid_select_files(torrent_id: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     """Select files for download from a torrent.
 
     Request body:
@@ -412,7 +412,7 @@ async def debrid_select_files(torrent_id: str, payload: Dict[str, Any]) -> Dict[
 
 
 @router.delete("/torrent/{torrent_id}")
-async def debrid_delete_torrent(torrent_id: str) -> Dict[str, Any]:
+def debrid_delete_torrent(torrent_id: str) -> Dict[str, Any]:
     """Delete a torrent from RealDebrid."""
     client = _get_debrid()
     try:
@@ -428,7 +428,7 @@ async def debrid_delete_torrent(torrent_id: str) -> Dict[str, Any]:
 
 
 @router.get("/torrents")
-async def debrid_list_torrents(
+def debrid_list_torrents(
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=1000),
     filter_active: bool = Query(default=False),
@@ -477,7 +477,7 @@ def _file_ext(path: str) -> str:
 
 
 @router.get("/stream/{torrent_id}/{file_id}")
-async def debrid_stream_url(
+def debrid_stream_url(
     torrent_id: str,
     file_id: int,
 ) -> Dict[str, Any]:
@@ -558,7 +558,7 @@ async def debrid_stream_url(
 
 
 @router.get("/cache/check")
-async def debrid_cache_check(
+def debrid_cache_check(
     hashes: str = Query(description="Comma-separated torrent info hashes"),
 ) -> Dict[str, Any]:
     """Check instant availability for torrent hashes."""

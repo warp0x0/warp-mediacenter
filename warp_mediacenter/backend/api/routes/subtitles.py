@@ -83,7 +83,7 @@ def _persist_env_value(key: str, value: str) -> None:
 
 
 @router.post("/opensubtitles/refresh-token")
-async def refresh_opensubtitles_token() -> Dict[str, Any]:
+def refresh_opensubtitles_token() -> Dict[str, Any]:
     """Refresh OpenSubtitles JWT using backend-side credentials."""
     try:
         payload = _get_subtitle_service().refresh_opensubtitles_token()
@@ -256,7 +256,7 @@ async def download_subtitle(payload: Dict[str, Any], request: Request) -> Dict[s
 
 
 @router.get("/{subtitle_id}/file/{file_name}", name="get_subtitle_file")
-async def get_subtitle_file(subtitle_id: str, file_name: str) -> FileResponse:
+def get_subtitle_file(subtitle_id: str, file_name: str) -> FileResponse:
     """Serve a downloaded temporary subtitle file to remote players."""
     path = _temp_subtitles.get(subtitle_id)
     if not path or not path.exists() or not path.is_file():
@@ -265,7 +265,7 @@ async def get_subtitle_file(subtitle_id: str, file_name: str) -> FileResponse:
 
 
 @router.delete("/{subtitle_id}")
-async def delete_subtitle(subtitle_id: str) -> Dict[str, Any]:
+def delete_subtitle(subtitle_id: str) -> Dict[str, Any]:
     """Delete a downloaded subtitle file."""
     if subtitle_id not in _temp_subtitles:
         raise HTTPException(status_code=404, detail="Subtitle not found")
@@ -280,7 +280,7 @@ async def delete_subtitle(subtitle_id: str) -> Dict[str, Any]:
 
 
 @router.post("/cleanup")
-async def cleanup_subtitles() -> Dict[str, Any]:
+def cleanup_subtitles() -> Dict[str, Any]:
     """Clean up all temporary subtitle files."""
     deleted = 0
     for sub_id, path in list(_temp_subtitles.items()):

@@ -288,7 +288,7 @@ async def create_preload_session(payload: Dict[str, Any], request: Request) -> D
 
 
 @router.get("/preload/session/{session_id}/status", name="player_preload_session_status")
-async def preload_session_status(session_id: str, request: Request) -> Dict[str, Any]:
+def preload_session_status(session_id: str, request: Request) -> Dict[str, Any]:
     """Return preload progress and state for a session."""
     manager = _get_preload_manager()
     try:
@@ -313,7 +313,7 @@ async def preload_session_status(session_id: str, request: Request) -> Dict[str,
 
 
 @router.delete("/preload/session/{session_id}", name="player_preload_session_delete")
-async def delete_preload_session(session_id: str) -> Dict[str, Any]:
+def delete_preload_session(session_id: str) -> Dict[str, Any]:
     """Stop and remove a preload session."""
     manager = _get_preload_manager()
     removed = manager.stop_session(session_id)
@@ -419,12 +419,12 @@ async def preload_session_stream(
 
 
 @router.post("/scrobble/start")
-async def scrobble_start(payload: Dict[str, Any]) -> Dict[str, Any]:
+def scrobble_start(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Send Trakt scrobble start for a playback session."""
     return _run_scrobble("start", payload)
 
 
 @router.post("/scrobble/stop")
-async def scrobble_stop(payload: Dict[str, Any]) -> Dict[str, Any]:
+def scrobble_stop(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Send Trakt scrobble stop for a playback session."""
     return _run_scrobble("stop", payload)

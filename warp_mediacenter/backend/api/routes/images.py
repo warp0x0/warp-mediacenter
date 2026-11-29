@@ -23,7 +23,7 @@ _IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff"}
 
 
 @router.get("/tmdb/{tmdb_id}/{image_type}")
-async def get_tmdb_artwork(
+def get_tmdb_artwork(
     tmdb_id: str,
     image_type: str,
 ) -> FileResponse:
@@ -46,7 +46,7 @@ async def get_tmdb_artwork(
 
 
 @router.get("/path/{path:path}")
-async def serve_image_by_path(path: str) -> FileResponse:
+def serve_image_by_path(path: str) -> FileResponse:
     """Serve an image by absolute or relative path.
 
     Useful for serving downloaded artwork or thumbnails.

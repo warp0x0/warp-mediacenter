@@ -47,7 +47,7 @@ _catalog_item_to_dict = catalog_item_to_dict
 # ------------------------------------------------------------------
 
 @router.post("/auth/start")
-async def trakt_auth_start() -> Dict[str, Any]:
+def trakt_auth_start() -> Dict[str, Any]:
     """Start Trakt OAuth device flow.
 
     Returns user_code and verification_url for the user to authorize.
@@ -67,7 +67,7 @@ async def trakt_auth_start() -> Dict[str, Any]:
 
 
 @router.post("/auth/complete")
-async def trakt_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
+def trakt_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Complete Trakt OAuth device flow with device code."""
     manager = _get_trakt()
     device_code = payload.get("device_code")
@@ -97,7 +97,7 @@ async def trakt_auth_complete(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.get("/auth/status")
-async def trakt_auth_status() -> Dict[str, Any]:
+def trakt_auth_status() -> Dict[str, Any]:
     """Get Trakt authentication status (background poll handles Trakt API calls)."""
     manager = _get_trakt()
     state = manager.poll_device_auth_status()
@@ -138,7 +138,7 @@ async def trakt_auth_status() -> Dict[str, Any]:
 
 
 @router.post("/auth/clear")
-async def trakt_auth_clear() -> Dict[str, Any]:
+def trakt_auth_clear() -> Dict[str, Any]:
     """Clear Trakt authentication tokens."""
     manager = _get_trakt()
     manager.clear_token()
@@ -150,7 +150,7 @@ async def trakt_auth_clear() -> Dict[str, Any]:
 
 
 @router.get("/account")
-async def trakt_account() -> Dict[str, Any]:
+def trakt_account() -> Dict[str, Any]:
     """Get Trakt user profile info."""
     manager = _get_trakt()
     try:
@@ -171,7 +171,7 @@ async def trakt_account() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.get("/history")
-async def trakt_history(
+def trakt_history(
     media_type: str = Query(default="movie", regex="^(movie|episode)$"),
     limit: int = Query(default=100, ge=1, le=500),
 ) -> Dict[str, Any]:
@@ -199,7 +199,7 @@ async def trakt_history(
 
 
 @router.get("/lists")
-async def trakt_lists(
+def trakt_lists(
     username: str = Query(default="me"),
 ) -> Dict[str, Any]:
     """Get user lists from Trakt."""
@@ -225,7 +225,7 @@ async def trakt_lists(
 
 
 @router.get("/lists/{list_id}/items")
-async def trakt_list_items(
+def trakt_list_items(
     list_id: str,
     username: str = Query(default="me"),
     media_type: Optional[str] = Query(default=None, regex="^(movie|show)$"),
@@ -250,7 +250,7 @@ async def trakt_list_items(
 
 
 @router.get("/recommendations")
-async def trakt_recommendations(
+def trakt_recommendations(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
     limit: int = Query(default=40, ge=1, le=100),
 ) -> Dict[str, Any]:
@@ -271,7 +271,7 @@ async def trakt_recommendations(
 
 
 @router.get("/collection")
-async def trakt_collection(
+def trakt_collection(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
 ) -> Dict[str, Any]:
     """Get collection from Trakt."""
@@ -291,7 +291,7 @@ async def trakt_collection(
 
 
 @router.get("/watchlist")
-async def trakt_watchlist(
+def trakt_watchlist(
     media_type: str = Query(default="movie", regex="^(movie|show)$"),
     limit: int = Query(default=50, ge=1, le=200),
 ) -> Dict[str, Any]:

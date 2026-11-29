@@ -87,7 +87,7 @@ def _get_providers() -> InformationProviders:
 # ------------------------------------------------------------------
 
 @router.get("")
-async def get_all_settings() -> Dict[str, Any]:
+def get_all_settings() -> Dict[str, Any]:
     """Get all stored settings."""
     keys = [
         "tmdb_api_key",
@@ -165,7 +165,7 @@ def _normalize_widget_list(
 
 
 @router.get("/widgets")
-async def get_widget_config() -> Dict[str, Any]:
+def get_widget_config() -> Dict[str, Any]:
     """Get the widget configuration for the Movies and Shows pages.
 
     Returns saved configuration from ``user_settings.json``.  Falls back to
@@ -226,7 +226,7 @@ def _validate_widget_payload(name: str, raw: Any) -> List[Dict[str, Any]]:
 
 
 @router.put("/widgets")
-async def save_widget_config(payload: Dict[str, Any]) -> Dict[str, Any]:
+def save_widget_config(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Persist the widget configuration for the Movies and Shows pages."""
     from warp_mediacenter.config.settings.library import load_user_settings, write_user_settings
     from datetime import datetime, timezone
@@ -260,7 +260,7 @@ async def save_widget_config(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.get("/search-history")
-async def get_search_history() -> Dict[str, Any]:
+def get_search_history() -> Dict[str, Any]:
     """Get the last 10 search queries."""
     with db_connection() as conn:
         value = get_setting(conn, "search_history")
@@ -269,7 +269,7 @@ async def get_search_history() -> Dict[str, Any]:
 
 
 @router.post("/search-history")
-async def add_search_query(payload: Dict[str, Any]) -> Dict[str, Any]:
+def add_search_query(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Add a query to search history (max 10 entries, most-recent first, deduped)."""
     query = str(payload.get("query", "")).strip()
     if not query:
@@ -285,7 +285,7 @@ async def add_search_query(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.delete("/search-history")
-async def delete_search_query(query: str) -> Dict[str, Any]:
+def delete_search_query(query: str) -> Dict[str, Any]:
     """Remove a specific query from search history by query param."""
     q = query.strip()
     if not q:
@@ -299,7 +299,7 @@ async def delete_search_query(query: str) -> Dict[str, Any]:
 
 
 @router.put("/{key}")
-async def update_setting(key: str, payload: Dict[str, Any]) -> Dict[str, Any]:
+def update_setting(key: str, payload: Dict[str, Any]) -> Dict[str, Any]:
     """Update a setting by key.
 
     Request body:
@@ -316,7 +316,7 @@ async def update_setting(key: str, payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.get("/providers")
-async def provider_status() -> Dict[str, Any]:
+def provider_status() -> Dict[str, Any]:
     """Get status of all information providers."""
     providers = _get_providers()
 
@@ -399,7 +399,7 @@ async def provider_status() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.post("/library/scan")
-async def trigger_library_scan(payload: Dict[str, Any]) -> Dict[str, Any]:
+def trigger_library_scan(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Trigger a library scan.
 
     Request body:
@@ -502,14 +502,14 @@ async def trigger_library_scan(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.get("/library/scan/status")
-async def library_scan_status() -> Dict[str, Any]:
+def library_scan_status() -> Dict[str, Any]:
     """Get current library scan status."""
     with _scan_lock:
         return dict(_scan_status)
 
 
 @router.post("/library/scan/cancel")
-async def cancel_library_scan() -> Dict[str, Any]:
+def cancel_library_scan() -> Dict[str, Any]:
     """Request graceful cancellation of the running scan.
 
     Returns immediately — the scan threads exit at their next checkpoint
@@ -529,7 +529,7 @@ async def cancel_library_scan() -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.get("/trailers/movie/{movie_id}")
-async def movie_trailers(
+def movie_trailers(
     movie_id: str,
     language: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
@@ -556,7 +556,7 @@ async def movie_trailers(
 
 
 @router.get("/trailers/show/{show_id}")
-async def show_trailers(
+def show_trailers(
     show_id: str,
     language: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:

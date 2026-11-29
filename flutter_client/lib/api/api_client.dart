@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,6 +37,7 @@ class ApiClient {
     );
 
     _dio.interceptors.addAll([
+      _TimingInterceptor(),
       _ErrorInterceptor(),
       LogInterceptor(requestBody: false, responseBody: false, error: true),
     ]);
@@ -46,22 +48,39 @@ class ApiClient {
   // ── REST helpers — mirror api.ts ───────────────────────────────────────────
 
   Future<T> get<T>(String path, {Map<String, dynamic>? params}) async {
-    final resp = await _dio.get<T>(path, queryParameters: params);
+    final resp = await _unwrap(_dio.get<T>(path, queryParameters: params));
     return resp.data as T;
   }
 
   Future<T> post<T>(String path, {Object? body, Options? options}) async {
-    final resp = await _dio.post<T>(path, data: body, options: options);
+    final resp = await _unwrap(
+      _dio.post<T>(path, data: body, options: options),
+    );
     return resp.data as T;
   }
 
   Future<T> put<T>(String path, {Object? body}) async {
-    final resp = await _dio.put<T>(path, data: body);
+    final resp = await _unwrap(_dio.put<T>(path, data: body));
     return resp.data as T;
   }
 
   Future<void> delete(String path, {Map<String, dynamic>? params}) async {
-    await _dio.delete(path, queryParameters: params);
+    await _unwrap(_dio.delete(path, queryParameters: params));
+  }
+
+  /// HTTP error responses surface as the [ApiError] the interceptor built,
+  /// not the [DioException] wrapping it — otherwise every `on ApiError catch`
+  /// at a call site silently never matches, and a plain 404 ("not in the
+  /// library") becomes a provider error that Riverpod retries for ~38 s.
+  /// Transport failures (timeouts, refused connections) stay [DioException].
+  static Future<Response<T>> _unwrap<T>(Future<Response<T>> request) async {
+    try {
+      return await request;
+    } on DioException catch (e) {
+      final inner = e.error;
+      if (inner is ApiError) Error.throwWithStackTrace(inner, e.stackTrace);
+      rethrow;
+    }
   }
 
   // ── SSE streaming ─────────────────────────────────────────────────────────
@@ -133,6 +152,50 @@ class ApiError implements Exception {
   bool get isUnauthorized => statusCode == 401;
   bool get isRateLimited => statusCode == 429;
   bool get isServerError => statusCode >= 500;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// _TimingInterceptor — one logcat line per request start and end, release too
+//
+// Dio's LogInterceptor only prints in debug builds, so a release build on the
+// TV kept no record of when a request actually left the app. `adb logcat -s
+// flutter` shows these. Each line carries the epoch-ms of the event itself,
+// because debugPrint throttles and logcat's own timestamp can lag behind it.
+// The start line is what separates "sent late" from "served late".
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _TimingInterceptor extends Interceptor {
+  static const _startKey = 'warp_t0';
+
+  @override
+  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    options.extra[_startKey] = now;
+    debugPrint('[http] $now -> ${options.method} ${options.uri.path}');
+    handler.next(options);
+  }
+
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    debugPrint(
+      '[http] ${_end(response.requestOptions)} <- ${response.statusCode}',
+    );
+    handler.next(response);
+  }
+
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    final outcome = err.response?.statusCode?.toString() ?? err.type.name;
+    debugPrint('[http] ${_end(err.requestOptions)} xx $outcome');
+    handler.next(err);
+  }
+
+  String _end(RequestOptions o) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final t0 = o.extra[_startKey] as int?;
+    final took = t0 == null ? '?' : '${now - t0}';
+    return '$now ${o.method} ${o.uri.path} ${took}ms';
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

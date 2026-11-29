@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import time
 from typing import Any, AsyncGenerator, Dict, List, Optional
 from urllib.parse import parse_qsl, urlencode, urlparse
 
@@ -140,7 +141,7 @@ def _is_rd_legal_block(exc: RealDebridAPIError) -> bool:
 # ------------------------------------------------------------------
 
 @router.post("/search")
-async def search_torrents(payload: Dict[str, Any]) -> Dict[str, Any]:
+def search_torrents(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Search torrents for a title.
 
     Request body:
@@ -187,7 +188,7 @@ async def search_torrents(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 @router.post("/resolve")
-async def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
+def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Resolve a torrent to a streamable URL.
 
     Request body:
@@ -216,7 +217,7 @@ async def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
     if not torrent_hash:
         torrent_hash = _extract_btih_from_magnet(source_magnet)
     if not torrent_hash and source_magnet:
-        torrent_hash = await asyncio.to_thread(_recover_info_hash_from_magnet, source_magnet)
+        torrent_hash = _recover_info_hash_from_magnet(source_magnet)
         if torrent_hash:
             log.info("torrent_resolve_hash_recovered", hash=torrent_hash[:12])
     if not torrent_hash:
@@ -233,7 +234,7 @@ async def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
         except RealDebridAPIError as exc:
             if not source_magnet or not _is_missing_hash_error(exc):
                 raise
-            recovered_hash = await asyncio.to_thread(_recover_info_hash_from_magnet, source_magnet)
+            recovered_hash = _recover_info_hash_from_magnet(source_magnet)
             if not recovered_hash or recovered_hash == torrent_hash:
                 raise
             torrent_hash = recovered_hash
@@ -251,7 +252,8 @@ async def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
             "episode": episode,
             "year": year,
             "status": "waiting",
-            "started_at": asyncio.get_event_loop().time() if hasattr(asyncio, "get_event_loop") else 0,
+            # Wall clock: get_download_status reports elapsed against time.time().
+            "started_at": time.time(),
         }
 
         torrent_info = debrid.get_torrent_info(torrent_id)
@@ -302,7 +304,7 @@ async def resolve_torrent(payload: Dict[str, Any]) -> Dict[str, Any]:
 # ------------------------------------------------------------------
 
 @router.get("/status/{torrent_id}")
-async def get_torrent_status(torrent_id: str) -> Dict[str, Any]:
+def get_torrent_status(torrent_id: str) -> Dict[str, Any]:
     """Get current download status for a torrent."""
     orchestrator = _get_orchestrator()
     status = orchestrator.get_download_status(torrent_id)
@@ -322,7 +324,9 @@ async def torrent_status_events(torrent_id: str) -> StreamingResponse:
 
     async def event_generator() -> AsyncGenerator[str, None]:
         while True:
-            status = orchestrator.get_download_status(torrent_id)
+            # A RealDebrid round trip — off the loop, or every open stream would
+            # stall all other requests once per tick.
+            status = await asyncio.to_thread(orchestrator.get_download_status, torrent_id)
             event_data = json.dumps(status)
             yield f"data: {event_data}\n\n"
 
@@ -346,14 +350,14 @@ async def torrent_status_events(torrent_id: str) -> StreamingResponse:
 
 
 @router.get("/active")
-async def list_active_torrents() -> Dict[str, Any]:
+def list_active_torrents() -> Dict[str, Any]:
     """List all currently tracked torrents with their status."""
     orchestrator = _get_orchestrator()
     return orchestrator.list_active_torrents()
 
 
 @router.post("/active/clear")
-async def clear_completed_torrents() -> Dict[str, int]:
+def clear_completed_torrents() -> Dict[str, int]:
     """Remove completed and errored torrents from tracking."""
     orchestrator = _get_orchestrator()
     removed = orchestrator.clear_completed()

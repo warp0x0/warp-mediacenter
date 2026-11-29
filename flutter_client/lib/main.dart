@@ -49,6 +49,7 @@ Future<void> main() async {
 
   runApp(
     ProviderScope(
+      retry: _retryPolicy,
       overrides: [
         apiBaseUrlProvider.overrideWith(() => ApiBaseUrlNotifier(savedBaseUrl)),
         subtitleLanguageProvider.overrideWith(
@@ -59,6 +60,24 @@ Future<void> main() async {
       child: const WarpApp(),
     ),
   );
+}
+
+/// Riverpod 3 retries every failed provider by default: 10 times over ~38 s of
+/// backoff, silently, with the widget still showing "loading". An answer the
+/// server already gave (a 4xx) will not change by asking again, so that is
+/// never retried; anything else gets three quick tries before the error shows.
+/// Each retry is logged, so a screen that is slow to fill is traceable.
+Duration? _retryPolicy(int retryCount, Object error) {
+  if (error is ApiError && error.statusCode < 500) return null;
+  final delay = ProviderContainer.defaultRetry(
+    retryCount,
+    error,
+    maxRetries: 3,
+  );
+  if (delay != null) {
+    debugPrint('[retry] #${retryCount + 1} in ${delay.inMilliseconds}ms: $error');
+  }
+  return delay;
 }
 
 // Auto-detect Android TV via the leanback system feature flag

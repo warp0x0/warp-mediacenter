@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import stat
 from pathlib import Path
-from typing import AsyncIterable, Optional
+from typing import AsyncIterable, Iterator, Optional
 
 import aiohttp
 from fastapi import APIRouter, HTTPException, Request
@@ -26,7 +26,7 @@ _CHUNK_SIZE = 1024 * 1024  # 1MB chunks for streaming
 
 
 @router.get("/{source_id:path}")
-async def stream_media(source_id: str, request: Request) -> StreamingResponse:
+def stream_media(source_id: str, request: Request) -> StreamingResponse:
     """Stream a media file by source ID.
 
     Supports HTTP range requests for seeking.
@@ -46,7 +46,7 @@ async def stream_media(source_id: str, request: Request) -> StreamingResponse:
     range_header = request.headers.get("range")
 
     if range_header:
-        return await _handle_range_request(file_path, file_size, range_header)
+        return _handle_range_request(file_path, file_size, range_header)
 
     return _full_file_response(file_path, file_size)
 
@@ -128,7 +128,9 @@ def _full_file_response(file_path: Path, file_size: int) -> StreamingResponse:
     """Return full file streaming response."""
     content_type = _guess_content_type(file_path)
 
-    async def chunk_iterator() -> AsyncIterable[bytes]:
+    # Sync generators here and below: Starlette iterates them on the threadpool,
+    # so a slow disk read (a USB drive spinning up) never blocks the event loop.
+    def chunk_iterator() -> Iterator[bytes]:
         with open(file_path, "rb") as f:
             while True:
                 chunk = f.read(_CHUNK_SIZE)
@@ -146,7 +148,7 @@ def _full_file_response(file_path: Path, file_size: int) -> StreamingResponse:
     )
 
 
-async def _handle_range_request(
+def _handle_range_request(
     file_path: Path,
     file_size: int,
     range_header: str,
@@ -167,7 +169,7 @@ async def _handle_range_request(
     content_length = end - start + 1
     content_type = _guess_content_type(file_path)
 
-    async def range_iterator() -> AsyncIterable[bytes]:
+    def range_iterator() -> Iterator[bytes]:
         with open(file_path, "rb") as f:
             f.seek(start)
             remaining = content_length

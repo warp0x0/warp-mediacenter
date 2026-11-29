@@ -105,7 +105,7 @@ _LOCAL_FILTER = (
 
 
 @router.get("/movies")
-async def list_movies(
+def list_movies(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     sort: str = Query(default="added_at"),
@@ -134,7 +134,7 @@ async def list_movies(
 
 
 @router.get("/shows")
-async def list_shows(
+def list_shows(
     limit: int = Query(default=50, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
     sort: str = Query(default="added_at"),
@@ -163,7 +163,7 @@ async def list_shows(
 
 
 @router.get("/recent")
-async def list_recent(
+def list_recent(
     limit: int = Query(default=20, ge=1, le=100),
 ) -> Dict[str, Any]:
     """List recently added titles."""
@@ -175,7 +175,7 @@ async def list_recent(
 
 
 @router.get("/title/{title_id}")
-async def get_title(title_id: str) -> Dict[str, Any]:
+def get_title(title_id: str) -> Dict[str, Any]:
     """Get title details by ID (numeric) or TMDb ID."""
     with db_connection() as conn:
         row = _resolve_title(conn, title_id)
@@ -194,7 +194,7 @@ async def get_title(title_id: str) -> Dict[str, Any]:
 
 
 @router.get("/title/{title_id}/episodes")
-async def get_title_episodes(
+def get_title_episodes(
     title_id: str,
     season: Optional[int] = Query(default=None, ge=1),
 ) -> Dict[str, Any]:
@@ -222,7 +222,7 @@ async def get_title_episodes(
 
 
 @router.get("/sources/{source_id}/stream/{filename:path}")
-async def stream_local_source(source_id: int, filename: str, request: Request) -> Response:
+def stream_local_source(source_id: int, filename: str, request: Request) -> Response:
     """Stream a local file with full HTTP Range support for mpv seeking and resume.
 
     The {filename} path suffix is ignored by the backend — it exists solely so
@@ -258,7 +258,9 @@ async def stream_local_source(source_id: int, filename: str, request: Request) -
             end = min(end, file_size - 1)
             length = end - start + 1
 
-            async def _range_iter():
+            # Sync generators: Starlette iterates them on the threadpool, so a
+            # slow disk read (a USB drive spinning up) never blocks the loop.
+            def _range_iter():
                 with open(file_path, "rb") as f:
                     f.seek(start)
                     remaining = length
@@ -283,7 +285,7 @@ async def stream_local_source(source_id: int, filename: str, request: Request) -
 
     # Full-file response — still streams in chunks but reports full Content-Length
     # so mpv can calculate seek positions for --start=X%.
-    async def _full_iter():
+    def _full_iter():
         with open(file_path, "rb") as f:
             while True:
                 chunk = f.read(65536)
@@ -303,7 +305,7 @@ async def stream_local_source(source_id: int, filename: str, request: Request) -
 
 
 @router.get("/title/{title_id}/sources")
-async def get_title_sources(
+def get_title_sources(
     title_id: str,
     source_type: Optional[str] = Query(default=None),
 ) -> Dict[str, Any]:
@@ -328,7 +330,7 @@ async def get_title_sources(
 
 
 @router.get("/sections")
-async def list_sections(
+def list_sections(
     kind: Optional[str] = Query(default=None),
     enabled_only: bool = Query(default=True),
 ) -> Dict[str, Any]:
@@ -346,7 +348,7 @@ async def list_sections(
 
 
 @router.get("/sections/{section_id}")
-async def get_section(section_id: int) -> Dict[str, Any]:
+def get_section(section_id: int) -> Dict[str, Any]:
     """Get a library section by ID."""
     with db_connection() as conn:
         row = get_library_section(conn, section_id)
@@ -360,7 +362,7 @@ async def get_section(section_id: int) -> Dict[str, Any]:
 
 
 @router.get("/search")
-async def search_library(
+def search_library(
     q: str = Query(min_length=1),
     limit: int = Query(default=20, ge=1, le=100),
 ) -> Dict[str, Any]:
@@ -377,7 +379,7 @@ async def search_library(
 
 
 @router.post("/mark-watched")
-async def mark_watched(payload: Dict[str, Any]) -> Dict[str, Any]:
+def mark_watched(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Mark a title (movie) or episode as watched.
 
     Updates local play_history and syncs to Trakt if authenticated.
