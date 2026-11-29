@@ -11,8 +11,10 @@ tokens, error codes, which releases the service refuses — lives in the plugin.
 
 Contract types: `warp_mediacenter/backend/plugins/contracts/resolver.py`.
 Host facade: `warp_mediacenter/backend/plugins/services/resolver_service.py`.
-Reference implementation: `Resolvers/RealDebrid/realdebrid-resolver` in the
-plugin-store sources repo.
+Reference implementations in the plugin-store sources repo:
+`Resolvers/RealDebrid/realdebrid-resolver` (OAuth device flow with refresh,
+release screening) and `Resolvers/TorBox/torbox-resolver` (non-expiring API
+key via code sign-in or a settings field, multipart requests).
 
 ## Manifest
 
