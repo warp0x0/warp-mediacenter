@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'subtitle.dart';
@@ -9,6 +9,7 @@ part of 'subtitle.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $SubtitleSearchResultCopyWith<SubtitleSearchResult> get copyWith => _$SubtitleSe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleSearchResult&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.downloadLink, downloadLink) || other.downloadLink == downloadLink)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.hearingImpaired, hearingImpaired) || other.hearingImpaired == hearingImpaired)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.uploadedAt, uploadedAt) || other.uploadedAt == uploadedAt)&&const DeepCollectionEquality().equals(other.metadata, metadata));
+  final _this = this as SubtitleSearchResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleSearchResult&&(identical(other.provider, _this.provider) || other.provider == _this.provider)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.release, _this.release) || other.release == _this.release)&&(identical(other.downloadLink, _this.downloadLink) || other.downloadLink == _this.downloadLink)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.hearingImpaired, _this.hearingImpaired) || other.hearingImpaired == _this.hearingImpaired)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.uploadedAt, _this.uploadedAt) || other.uploadedAt == _this.uploadedAt)&&const DeepCollectionEquality().equals(other.metadata, _this.metadata));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,provider,language,score,release,downloadLink,fileName,hearingImpaired,rating,uploadedAt,const DeepCollectionEquality().hash(metadata));
+int get hashCode {
+  final _this = this as SubtitleSearchResult;
+  return Object.hash(runtimeType,_this.provider,_this.language,_this.score,_this.release,_this.downloadLink,_this.fileName,_this.hearingImpaired,_this.rating,_this.uploadedAt,const DeepCollectionEquality().hash(_this.metadata));
+}
 
 @override
 String toString() {
-  return 'SubtitleSearchResult(provider: $provider, language: $language, score: $score, release: $release, downloadLink: $downloadLink, fileName: $fileName, hearingImpaired: $hearingImpaired, rating: $rating, uploadedAt: $uploadedAt, metadata: $metadata)';
+  final _this = this as SubtitleSearchResult;
+  return 'SubtitleSearchResult(provider: ${_this.provider}, language: ${_this.language}, score: ${_this.score}, release: ${_this.release}, downloadLink: ${_this.downloadLink}, fileName: ${_this.fileName}, hearingImpaired: ${_this.hearingImpaired}, rating: ${_this.rating}, uploadedAt: ${_this.uploadedAt}, metadata: ${_this.metadata})';
 }
 
 
@@ -66,7 +72,7 @@ class _$SubtitleSearchResultCopyWithImpl<$Res>
 /// Create a copy of SubtitleSearchResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? provider = null,Object? language = null,Object? score = null,Object? release = null,Object? downloadLink = null,Object? fileName = null,Object? hearingImpaired = null,Object? rating = freezed,Object? uploadedAt = freezed,Object? metadata = null,}) {
-  return _then(_self.copyWith(
+  return _then(SubtitleSearchResult(
 provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,score: null == score ? _self.score : score // ignore: cast_nullable_to_non_nullable
@@ -218,7 +224,7 @@ return $default(_that.provider,_that.language,_that.score,_that.release,_that.do
 @JsonSerializable()
 
 class _SubtitleSearchResult implements SubtitleSearchResult {
-  const _SubtitleSearchResult({required this.provider, required this.language, required this.score, required this.release, required this.downloadLink, required this.fileName, required this.hearingImpaired, this.rating, this.uploadedAt, final  Map<String, dynamic> metadata = const {}}): _metadata = metadata;
+  const _SubtitleSearchResult({required this.provider, required this.language, required this.score, required this.release, required this.downloadLink, required this.fileName, required this.hearingImpaired, this.rating, this.uploadedAt,  Map<String, dynamic> metadata = const {}}): _metadata = metadata;
   factory _SubtitleSearchResult.fromJson(Map<String, dynamic> json) => _$SubtitleSearchResultFromJson(json);
 
 @override final  String provider;
@@ -251,16 +257,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleSearchResult&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.downloadLink, downloadLink) || other.downloadLink == downloadLink)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.hearingImpaired, hearingImpaired) || other.hearingImpaired == hearingImpaired)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.uploadedAt, uploadedAt) || other.uploadedAt == uploadedAt)&&const DeepCollectionEquality().equals(other._metadata, _metadata));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleSearchResult&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.downloadLink, downloadLink) || other.downloadLink == downloadLink)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.hearingImpaired, hearingImpaired) || other.hearingImpaired == hearingImpaired)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.uploadedAt, uploadedAt) || other.uploadedAt == uploadedAt)&&const DeepCollectionEquality().equals(other.metadata, _metadata));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,provider,language,score,release,downloadLink,fileName,hearingImpaired,rating,uploadedAt,const DeepCollectionEquality().hash(_metadata));
+int get hashCode {
+    return Object.hash(runtimeType,provider,language,score,release,downloadLink,fileName,hearingImpaired,rating,uploadedAt,const DeepCollectionEquality().hash(_metadata));
+}
 
 @override
 String toString() {
-  return 'SubtitleSearchResult(provider: $provider, language: $language, score: $score, release: $release, downloadLink: $downloadLink, fileName: $fileName, hearingImpaired: $hearingImpaired, rating: $rating, uploadedAt: $uploadedAt, metadata: $metadata)';
+    return 'SubtitleSearchResult(provider: $provider, language: $language, score: $score, release: $release, downloadLink: $downloadLink, fileName: $fileName, hearingImpaired: $hearingImpaired, rating: $rating, uploadedAt: $uploadedAt, metadata: $metadata)';
 }
 
 
@@ -324,16 +332,21 @@ $SubtitleSearchResponseCopyWith<SubtitleSearchResponse> get copyWith => _$Subtit
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleSearchResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.results, results)&&(identical(other.count, count) || other.count == count));
+  final _this = this as SubtitleSearchResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleSearchResponse&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.language, _this.language) || other.language == _this.language)&&const DeepCollectionEquality().equals(other.results, _this.results)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(results),count);
+int get hashCode {
+  final _this = this as SubtitleSearchResponse;
+  return Object.hash(runtimeType,_this.query,_this.mediaKind,_this.language,const DeepCollectionEquality().hash(_this.results),_this.count);
+}
 
 @override
 String toString() {
-  return 'SubtitleSearchResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count)';
+  final _this = this as SubtitleSearchResponse;
+  return 'SubtitleSearchResponse(query: ${_this.query}, mediaKind: ${_this.mediaKind}, language: ${_this.language}, results: ${_this.results}, count: ${_this.count})';
 }
 
 
@@ -362,7 +375,7 @@ class _$SubtitleSearchResponseCopyWithImpl<$Res>
 /// Create a copy of SubtitleSearchResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? mediaKind = null,Object? language = null,Object? results = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(SubtitleSearchResponse(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,mediaKind: null == mediaKind ? _self.mediaKind : mediaKind // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -509,7 +522,7 @@ return $default(_that.query,_that.mediaKind,_that.language,_that.results,_that.c
 @JsonSerializable()
 
 class _SubtitleSearchResponse implements SubtitleSearchResponse {
-  const _SubtitleSearchResponse({required this.query, required this.mediaKind, required this.language, required final  List<SubtitleSearchResult> results, required this.count}): _results = results;
+  const _SubtitleSearchResponse({required this.query, required this.mediaKind, required this.language, required  List<SubtitleSearchResult> results, required this.count}): _results = results;
   factory _SubtitleSearchResponse.fromJson(Map<String, dynamic> json) => _$SubtitleSearchResponseFromJson(json);
 
 @override final  String query;
@@ -537,16 +550,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleSearchResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other._results, _results)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleSearchResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.results, _results)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(_results),count);
+int get hashCode {
+    return Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(_results),count);
+}
 
 @override
 String toString() {
-  return 'SubtitleSearchResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count)';
+    return 'SubtitleSearchResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count)';
 }
 
 
@@ -605,16 +620,21 @@ $SubtitleDownloadResponseCopyWith<SubtitleDownloadResponse> get copyWith => _$Su
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleDownloadResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+  final _this = this as SubtitleDownloadResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleDownloadResponse&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,fileName,path,url);
+int get hashCode {
+  final _this = this as SubtitleDownloadResponse;
+  return Object.hash(runtimeType,_this.id,_this.fileName,_this.path,_this.url);
+}
 
 @override
 String toString() {
-  return 'SubtitleDownloadResponse(id: $id, fileName: $fileName, path: $path, url: $url)';
+  final _this = this as SubtitleDownloadResponse;
+  return 'SubtitleDownloadResponse(id: ${_this.id}, fileName: ${_this.fileName}, path: ${_this.path}, url: ${_this.url})';
 }
 
 
@@ -643,7 +663,7 @@ class _$SubtitleDownloadResponseCopyWithImpl<$Res>
 /// Create a copy of SubtitleDownloadResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? fileName = null,Object? path = null,Object? url = null,}) {
-  return _then(_self.copyWith(
+  return _then(SubtitleDownloadResponse(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
 as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
@@ -810,16 +830,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleDownloadResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleDownloadResponse&&(identical(other.id, id) || other.id == id)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,fileName,path,url);
+int get hashCode {
+    return Object.hash(runtimeType,id,fileName,path,url);
+}
 
 @override
 String toString() {
-  return 'SubtitleDownloadResponse(id: $id, fileName: $fileName, path: $path, url: $url)';
+    return 'SubtitleDownloadResponse(id: $id, fileName: $fileName, path: $path, url: $url)';
 }
 
 
@@ -877,16 +899,21 @@ $PreparedSubtitleCopyWith<PreparedSubtitle> get copyWith => _$PreparedSubtitleCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitle&&(identical(other.id, id) || other.id == id)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+  final _this = this as PreparedSubtitle;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitle&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.provider, _this.provider) || other.provider == _this.provider)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.score, _this.score) || other.score == _this.score)&&(identical(other.release, _this.release) || other.release == _this.release)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,provider,language,score,release,fileName,path,url);
+int get hashCode {
+  final _this = this as PreparedSubtitle;
+  return Object.hash(runtimeType,_this.id,_this.provider,_this.language,_this.score,_this.release,_this.fileName,_this.path,_this.url);
+}
 
 @override
 String toString() {
-  return 'PreparedSubtitle(id: $id, provider: $provider, language: $language, score: $score, release: $release, fileName: $fileName, path: $path, url: $url)';
+  final _this = this as PreparedSubtitle;
+  return 'PreparedSubtitle(id: ${_this.id}, provider: ${_this.provider}, language: ${_this.language}, score: ${_this.score}, release: ${_this.release}, fileName: ${_this.fileName}, path: ${_this.path}, url: ${_this.url})';
 }
 
 
@@ -915,7 +942,7 @@ class _$PreparedSubtitleCopyWithImpl<$Res>
 /// Create a copy of PreparedSubtitle
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? provider = null,Object? language = null,Object? score = null,Object? release = null,Object? fileName = null,Object? path = null,Object? url = null,}) {
-  return _then(_self.copyWith(
+  return _then(PreparedSubtitle(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,provider: null == provider ? _self.provider : provider // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -1090,16 +1117,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitle&&(identical(other.id, id) || other.id == id)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitle&&(identical(other.id, id) || other.id == id)&&(identical(other.provider, provider) || other.provider == provider)&&(identical(other.language, language) || other.language == language)&&(identical(other.score, score) || other.score == score)&&(identical(other.release, release) || other.release == release)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,provider,language,score,release,fileName,path,url);
+int get hashCode {
+    return Object.hash(runtimeType,id,provider,language,score,release,fileName,path,url);
+}
 
 @override
 String toString() {
-  return 'PreparedSubtitle(id: $id, provider: $provider, language: $language, score: $score, release: $release, fileName: $fileName, path: $path, url: $url)';
+    return 'PreparedSubtitle(id: $id, provider: $provider, language: $language, score: $score, release: $release, fileName: $fileName, path: $path, url: $url)';
 }
 
 
@@ -1161,16 +1190,21 @@ $PreparedSubtitlesResponseCopyWith<PreparedSubtitlesResponse> get copyWith => _$
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitlesResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.results, results)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.failures, failures));
+  final _this = this as PreparedSubtitlesResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PreparedSubtitlesResponse&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.language, _this.language) || other.language == _this.language)&&const DeepCollectionEquality().equals(other.results, _this.results)&&(identical(other.count, _this.count) || other.count == _this.count)&&const DeepCollectionEquality().equals(other.failures, _this.failures));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(results),count,const DeepCollectionEquality().hash(failures));
+int get hashCode {
+  final _this = this as PreparedSubtitlesResponse;
+  return Object.hash(runtimeType,_this.query,_this.mediaKind,_this.language,const DeepCollectionEquality().hash(_this.results),_this.count,const DeepCollectionEquality().hash(_this.failures));
+}
 
 @override
 String toString() {
-  return 'PreparedSubtitlesResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count, failures: $failures)';
+  final _this = this as PreparedSubtitlesResponse;
+  return 'PreparedSubtitlesResponse(query: ${_this.query}, mediaKind: ${_this.mediaKind}, language: ${_this.language}, results: ${_this.results}, count: ${_this.count}, failures: ${_this.failures})';
 }
 
 
@@ -1199,7 +1233,7 @@ class _$PreparedSubtitlesResponseCopyWithImpl<$Res>
 /// Create a copy of PreparedSubtitlesResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? mediaKind = null,Object? language = null,Object? results = null,Object? count = null,Object? failures = null,}) {
-  return _then(_self.copyWith(
+  return _then(PreparedSubtitlesResponse(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,mediaKind: null == mediaKind ? _self.mediaKind : mediaKind // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
@@ -1347,7 +1381,7 @@ return $default(_that.query,_that.mediaKind,_that.language,_that.results,_that.c
 @JsonSerializable()
 
 class _PreparedSubtitlesResponse implements PreparedSubtitlesResponse {
-  const _PreparedSubtitlesResponse({required this.query, required this.mediaKind, required this.language, required final  List<PreparedSubtitle> results, required this.count, final  List<Map<String, dynamic>> failures = const []}): _results = results,_failures = failures;
+  const _PreparedSubtitlesResponse({required this.query, required this.mediaKind, required this.language, required  List<PreparedSubtitle> results, required this.count,  List<Map<String, dynamic>> failures = const []}): _results = results,_failures = failures;
   factory _PreparedSubtitlesResponse.fromJson(Map<String, dynamic> json) => _$PreparedSubtitlesResponseFromJson(json);
 
 @override final  String query;
@@ -1382,16 +1416,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitlesResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other._results, _results)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other._failures, _failures));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PreparedSubtitlesResponse&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.language, language) || other.language == language)&&const DeepCollectionEquality().equals(other.results, _results)&&(identical(other.count, count) || other.count == count)&&const DeepCollectionEquality().equals(other.failures, _failures));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(_results),count,const DeepCollectionEquality().hash(_failures));
+int get hashCode {
+    return Object.hash(runtimeType,query,mediaKind,language,const DeepCollectionEquality().hash(_results),count,const DeepCollectionEquality().hash(_failures));
+}
 
 @override
 String toString() {
-  return 'PreparedSubtitlesResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count, failures: $failures)';
+    return 'PreparedSubtitlesResponse(query: $query, mediaKind: $mediaKind, language: $language, results: $results, count: $count, failures: $failures)';
 }
 
 
@@ -1451,16 +1487,21 @@ $SubtitleLoadResponseCopyWith<SubtitleLoadResponse> get copyWith => _$SubtitleLo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleLoadResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+  final _this = this as SubtitleLoadResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleLoadResponse&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,path,url);
+int get hashCode {
+  final _this = this as SubtitleLoadResponse;
+  return Object.hash(runtimeType,_this.status,_this.path,_this.url);
+}
 
 @override
 String toString() {
-  return 'SubtitleLoadResponse(status: $status, path: $path, url: $url)';
+  final _this = this as SubtitleLoadResponse;
+  return 'SubtitleLoadResponse(status: ${_this.status}, path: ${_this.path}, url: ${_this.url})';
 }
 
 
@@ -1489,7 +1530,7 @@ class _$SubtitleLoadResponseCopyWithImpl<$Res>
 /// Create a copy of SubtitleLoadResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? path = null,Object? url = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(SubtitleLoadResponse(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,url: freezed == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -1654,16 +1695,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleLoadResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleLoadResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.path, path) || other.path == path)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,path,url);
+int get hashCode {
+    return Object.hash(runtimeType,status,path,url);
+}
 
 @override
 String toString() {
-  return 'SubtitleLoadResponse(status: $status, path: $path, url: $url)';
+    return 'SubtitleLoadResponse(status: $status, path: $path, url: $url)';
 }
 
 
@@ -1720,16 +1763,21 @@ $SubtitleTrackCopyWith<SubtitleTrack> get copyWith => _$SubtitleTrackCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleTrack&&(identical(other.id, id) || other.id == id)&&(identical(other.language, language) || other.language == language)&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
+  final _this = this as SubtitleTrack;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SubtitleTrack&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.url, _this.url) || other.url == _this.url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,language,name,url);
+int get hashCode {
+  final _this = this as SubtitleTrack;
+  return Object.hash(runtimeType,_this.id,_this.language,_this.name,_this.url);
+}
 
 @override
 String toString() {
-  return 'SubtitleTrack(id: $id, language: $language, name: $name, url: $url)';
+  final _this = this as SubtitleTrack;
+  return 'SubtitleTrack(id: ${_this.id}, language: ${_this.language}, name: ${_this.name}, url: ${_this.url})';
 }
 
 
@@ -1758,7 +1806,7 @@ class _$SubtitleTrackCopyWithImpl<$Res>
 /// Create a copy of SubtitleTrack
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? language = null,Object? name = null,Object? url = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(SubtitleTrack(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,language: null == language ? _self.language : language // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -1925,16 +1973,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleTrack&&(identical(other.id, id) || other.id == id)&&(identical(other.language, language) || other.language == language)&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SubtitleTrack&&(identical(other.id, id) || other.id == id)&&(identical(other.language, language) || other.language == language)&&(identical(other.name, name) || other.name == name)&&(identical(other.url, url) || other.url == url));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,language,name,url);
+int get hashCode {
+    return Object.hash(runtimeType,id,language,name,url);
+}
 
 @override
 String toString() {
-  return 'SubtitleTrack(id: $id, language: $language, name: $name, url: $url)';
+    return 'SubtitleTrack(id: $id, language: $language, name: $name, url: $url)';
 }
 
 

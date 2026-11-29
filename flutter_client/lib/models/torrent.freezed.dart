@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'torrent.dart';
@@ -9,6 +9,7 @@ part of 'torrent.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $TorrentSearchRequestCopyWith<TorrentSearchRequest> get copyWith => _$TorrentSea
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentSearchRequest&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.limit, limit) || other.limit == limit));
+  final _this = this as TorrentSearchRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentSearchRequest&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.mediaType, _this.mediaType) || other.mediaType == _this.mediaType)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.season, _this.season) || other.season == _this.season)&&(identical(other.episode, _this.episode) || other.episode == _this.episode)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.limit, _this.limit) || other.limit == _this.limit));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaType,tmdbId,season,episode,year,limit);
+int get hashCode {
+  final _this = this as TorrentSearchRequest;
+  return Object.hash(runtimeType,_this.query,_this.mediaType,_this.tmdbId,_this.season,_this.episode,_this.year,_this.limit);
+}
 
 @override
 String toString() {
-  return 'TorrentSearchRequest(query: $query, mediaType: $mediaType, tmdbId: $tmdbId, season: $season, episode: $episode, year: $year, limit: $limit)';
+  final _this = this as TorrentSearchRequest;
+  return 'TorrentSearchRequest(query: ${_this.query}, mediaType: ${_this.mediaType}, tmdbId: ${_this.tmdbId}, season: ${_this.season}, episode: ${_this.episode}, year: ${_this.year}, limit: ${_this.limit})';
 }
 
 
@@ -66,7 +72,7 @@ class _$TorrentSearchRequestCopyWithImpl<$Res>
 /// Create a copy of TorrentSearchRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? mediaType = freezed,Object? tmdbId = freezed,Object? season = freezed,Object? episode = freezed,Object? year = freezed,Object? limit = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(TorrentSearchRequest(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,mediaType: freezed == mediaType ? _self.mediaType : mediaType // ignore: cast_nullable_to_non_nullable
 as String?,tmdbId: freezed == tmdbId ? _self.tmdbId : tmdbId // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentSearchRequest&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.limit, limit) || other.limit == limit));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentSearchRequest&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.limit, limit) || other.limit == limit));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,mediaType,tmdbId,season,episode,year,limit);
+int get hashCode {
+    return Object.hash(runtimeType,query,mediaType,tmdbId,season,episode,year,limit);
+}
 
 @override
 String toString() {
-  return 'TorrentSearchRequest(query: $query, mediaType: $mediaType, tmdbId: $tmdbId, season: $season, episode: $episode, year: $year, limit: $limit)';
+    return 'TorrentSearchRequest(query: $query, mediaType: $mediaType, tmdbId: $tmdbId, season: $season, episode: $episode, year: $year, limit: $limit)';
 }
 
 
@@ -309,16 +317,21 @@ $TorrentResultCopyWith<TorrentResult> get copyWith => _$TorrentResultCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentResult&&(identical(other.name, name) || other.name == name)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.magnet, magnet) || other.magnet == magnet)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.leechers, leechers) || other.leechers == leechers)&&(identical(other.size, size) || other.size == size)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.sourceSite, sourceSite) || other.sourceSite == sourceSite)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.isCached, isCached) || other.isCached == isCached)&&(identical(other.matchScore, matchScore) || other.matchScore == matchScore)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.date, date) || other.date == date));
+  final _this = this as TorrentResult;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentResult&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.hash, _this.hash) || other.hash == _this.hash)&&(identical(other.magnet, _this.magnet) || other.magnet == _this.magnet)&&(identical(other.seeders, _this.seeders) || other.seeders == _this.seeders)&&(identical(other.leechers, _this.leechers) || other.leechers == _this.leechers)&&(identical(other.size, _this.size) || other.size == _this.size)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.sourceSite, _this.sourceSite) || other.sourceSite == _this.sourceSite)&&(identical(other.quality, _this.quality) || other.quality == _this.quality)&&(identical(other.isCached, _this.isCached) || other.isCached == _this.isCached)&&(identical(other.matchScore, _this.matchScore) || other.matchScore == _this.matchScore)&&(identical(other.uploader, _this.uploader) || other.uploader == _this.uploader)&&(identical(other.date, _this.date) || other.date == _this.date));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,hash,magnet,seeders,leechers,size,sizeBytes,sourceSite,quality,isCached,matchScore,uploader,date);
+int get hashCode {
+  final _this = this as TorrentResult;
+  return Object.hash(runtimeType,_this.name,_this.hash,_this.magnet,_this.seeders,_this.leechers,_this.size,_this.sizeBytes,_this.sourceSite,_this.quality,_this.isCached,_this.matchScore,_this.uploader,_this.date);
+}
 
 @override
 String toString() {
-  return 'TorrentResult(name: $name, hash: $hash, magnet: $magnet, seeders: $seeders, leechers: $leechers, size: $size, sizeBytes: $sizeBytes, sourceSite: $sourceSite, quality: $quality, isCached: $isCached, matchScore: $matchScore, uploader: $uploader, date: $date)';
+  final _this = this as TorrentResult;
+  return 'TorrentResult(name: ${_this.name}, hash: ${_this.hash}, magnet: ${_this.magnet}, seeders: ${_this.seeders}, leechers: ${_this.leechers}, size: ${_this.size}, sizeBytes: ${_this.sizeBytes}, sourceSite: ${_this.sourceSite}, quality: ${_this.quality}, isCached: ${_this.isCached}, matchScore: ${_this.matchScore}, uploader: ${_this.uploader}, date: ${_this.date})';
 }
 
 
@@ -347,7 +360,7 @@ class _$TorrentResultCopyWithImpl<$Res>
 /// Create a copy of TorrentResult
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? hash = null,Object? magnet = null,Object? seeders = null,Object? leechers = null,Object? size = null,Object? sizeBytes = null,Object? sourceSite = null,Object? quality = null,Object? isCached = null,Object? matchScore = null,Object? uploader = null,Object? date = null,}) {
-  return _then(_self.copyWith(
+  return _then(TorrentResult(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,hash: null == hash ? _self.hash : hash // ignore: cast_nullable_to_non_nullable
 as String,magnet: null == magnet ? _self.magnet : magnet // ignore: cast_nullable_to_non_nullable
@@ -532,16 +545,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentResult&&(identical(other.name, name) || other.name == name)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.magnet, magnet) || other.magnet == magnet)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.leechers, leechers) || other.leechers == leechers)&&(identical(other.size, size) || other.size == size)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.sourceSite, sourceSite) || other.sourceSite == sourceSite)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.isCached, isCached) || other.isCached == isCached)&&(identical(other.matchScore, matchScore) || other.matchScore == matchScore)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.date, date) || other.date == date));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentResult&&(identical(other.name, name) || other.name == name)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.magnet, magnet) || other.magnet == magnet)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.leechers, leechers) || other.leechers == leechers)&&(identical(other.size, size) || other.size == size)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.sourceSite, sourceSite) || other.sourceSite == sourceSite)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.isCached, isCached) || other.isCached == isCached)&&(identical(other.matchScore, matchScore) || other.matchScore == matchScore)&&(identical(other.uploader, uploader) || other.uploader == uploader)&&(identical(other.date, date) || other.date == date));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,hash,magnet,seeders,leechers,size,sizeBytes,sourceSite,quality,isCached,matchScore,uploader,date);
+int get hashCode {
+    return Object.hash(runtimeType,name,hash,magnet,seeders,leechers,size,sizeBytes,sourceSite,quality,isCached,matchScore,uploader,date);
+}
 
 @override
 String toString() {
-  return 'TorrentResult(name: $name, hash: $hash, magnet: $magnet, seeders: $seeders, leechers: $leechers, size: $size, sizeBytes: $sizeBytes, sourceSite: $sourceSite, quality: $quality, isCached: $isCached, matchScore: $matchScore, uploader: $uploader, date: $date)';
+    return 'TorrentResult(name: $name, hash: $hash, magnet: $magnet, seeders: $seeders, leechers: $leechers, size: $size, sizeBytes: $sizeBytes, sourceSite: $sourceSite, quality: $quality, isCached: $isCached, matchScore: $matchScore, uploader: $uploader, date: $date)';
 }
 
 
@@ -608,16 +623,21 @@ $TorrentSearchResponseCopyWith<TorrentSearchResponse> get copyWith => _$TorrentS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentSearchResponse&&const DeepCollectionEquality().equals(other.filtered, filtered)&&const DeepCollectionEquality().equals(other.unfiltered, unfiltered)&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType));
+  final _this = this as TorrentSearchResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentSearchResponse&&const DeepCollectionEquality().equals(other.filtered, _this.filtered)&&const DeepCollectionEquality().equals(other.unfiltered, _this.unfiltered)&&(identical(other.query, _this.query) || other.query == _this.query)&&(identical(other.mediaType, _this.mediaType) || other.mediaType == _this.mediaType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(filtered),const DeepCollectionEquality().hash(unfiltered),query,mediaType);
+int get hashCode {
+  final _this = this as TorrentSearchResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.filtered),const DeepCollectionEquality().hash(_this.unfiltered),_this.query,_this.mediaType);
+}
 
 @override
 String toString() {
-  return 'TorrentSearchResponse(filtered: $filtered, unfiltered: $unfiltered, query: $query, mediaType: $mediaType)';
+  final _this = this as TorrentSearchResponse;
+  return 'TorrentSearchResponse(filtered: ${_this.filtered}, unfiltered: ${_this.unfiltered}, query: ${_this.query}, mediaType: ${_this.mediaType})';
 }
 
 
@@ -646,7 +666,7 @@ class _$TorrentSearchResponseCopyWithImpl<$Res>
 /// Create a copy of TorrentSearchResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? filtered = null,Object? unfiltered = null,Object? query = null,Object? mediaType = null,}) {
-  return _then(_self.copyWith(
+  return _then(TorrentSearchResponse(
 filtered: null == filtered ? _self.filtered : filtered // ignore: cast_nullable_to_non_nullable
 as List<TorrentResult>,unfiltered: null == unfiltered ? _self.unfiltered : unfiltered // ignore: cast_nullable_to_non_nullable
 as List<TorrentResult>,query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
@@ -792,7 +812,7 @@ return $default(_that.filtered,_that.unfiltered,_that.query,_that.mediaType);cas
 @JsonSerializable()
 
 class _TorrentSearchResponse implements TorrentSearchResponse {
-  const _TorrentSearchResponse({required final  List<TorrentResult> filtered, required final  List<TorrentResult> unfiltered, required this.query, required this.mediaType}): _filtered = filtered,_unfiltered = unfiltered;
+  const _TorrentSearchResponse({required  List<TorrentResult> filtered, required  List<TorrentResult> unfiltered, required this.query, required this.mediaType}): _filtered = filtered,_unfiltered = unfiltered;
   factory _TorrentSearchResponse.fromJson(Map<String, dynamic> json) => _$TorrentSearchResponseFromJson(json);
 
  final  List<TorrentResult> _filtered;
@@ -825,16 +845,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentSearchResponse&&const DeepCollectionEquality().equals(other._filtered, _filtered)&&const DeepCollectionEquality().equals(other._unfiltered, _unfiltered)&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentSearchResponse&&const DeepCollectionEquality().equals(other.filtered, _filtered)&&const DeepCollectionEquality().equals(other.unfiltered, _unfiltered)&&(identical(other.query, query) || other.query == query)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_filtered),const DeepCollectionEquality().hash(_unfiltered),query,mediaType);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_filtered),const DeepCollectionEquality().hash(_unfiltered),query,mediaType);
+}
 
 @override
 String toString() {
-  return 'TorrentSearchResponse(filtered: $filtered, unfiltered: $unfiltered, query: $query, mediaType: $mediaType)';
+    return 'TorrentSearchResponse(filtered: $filtered, unfiltered: $unfiltered, query: $query, mediaType: $mediaType)';
 }
 
 
@@ -892,16 +914,21 @@ $TorrentStatusCopyWith<TorrentStatus> get copyWith => _$TorrentStatusCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentStatus&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.linksCount, linksCount) || other.linksCount == linksCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.message, message) || other.message == message));
+  final _this = this as TorrentStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentStatus&&(identical(other.torrentId, _this.torrentId) || other.torrentId == _this.torrentId)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.seeders, _this.seeders) || other.seeders == _this.seeders)&&(identical(other.linksCount, _this.linksCount) || other.linksCount == _this.linksCount)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mediaType, _this.mediaType) || other.mediaType == _this.mediaType)&&(identical(other.season, _this.season) || other.season == _this.season)&&(identical(other.episode, _this.episode) || other.episode == _this.episode)&&(identical(other.elapsedSeconds, _this.elapsedSeconds) || other.elapsedSeconds == _this.elapsedSeconds)&&(identical(other.message, _this.message) || other.message == _this.message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,name,status,progress,speed,seeders,linksCount,title,mediaType,season,episode,elapsedSeconds,message);
+int get hashCode {
+  final _this = this as TorrentStatus;
+  return Object.hash(runtimeType,_this.torrentId,_this.name,_this.status,_this.progress,_this.speed,_this.seeders,_this.linksCount,_this.title,_this.mediaType,_this.season,_this.episode,_this.elapsedSeconds,_this.message);
+}
 
 @override
 String toString() {
-  return 'TorrentStatus(torrentId: $torrentId, name: $name, status: $status, progress: $progress, speed: $speed, seeders: $seeders, linksCount: $linksCount, title: $title, mediaType: $mediaType, season: $season, episode: $episode, elapsedSeconds: $elapsedSeconds, message: $message)';
+  final _this = this as TorrentStatus;
+  return 'TorrentStatus(torrentId: ${_this.torrentId}, name: ${_this.name}, status: ${_this.status}, progress: ${_this.progress}, speed: ${_this.speed}, seeders: ${_this.seeders}, linksCount: ${_this.linksCount}, title: ${_this.title}, mediaType: ${_this.mediaType}, season: ${_this.season}, episode: ${_this.episode}, elapsedSeconds: ${_this.elapsedSeconds}, message: ${_this.message})';
 }
 
 
@@ -930,7 +957,7 @@ class _$TorrentStatusCopyWithImpl<$Res>
 /// Create a copy of TorrentStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? torrentId = null,Object? name = null,Object? status = null,Object? progress = null,Object? speed = null,Object? seeders = null,Object? linksCount = null,Object? title = null,Object? mediaType = null,Object? season = freezed,Object? episode = freezed,Object? elapsedSeconds = null,Object? message = null,}) {
-  return _then(_self.copyWith(
+  return _then(TorrentStatus(
 torrentId: null == torrentId ? _self.torrentId : torrentId // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
@@ -1115,16 +1142,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentStatus&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.linksCount, linksCount) || other.linksCount == linksCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentStatus&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.name, name) || other.name == name)&&(identical(other.status, status) || other.status == status)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders)&&(identical(other.linksCount, linksCount) || other.linksCount == linksCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.message, message) || other.message == message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,name,status,progress,speed,seeders,linksCount,title,mediaType,season,episode,elapsedSeconds,message);
+int get hashCode {
+    return Object.hash(runtimeType,torrentId,name,status,progress,speed,seeders,linksCount,title,mediaType,season,episode,elapsedSeconds,message);
+}
 
 @override
 String toString() {
-  return 'TorrentStatus(torrentId: $torrentId, name: $name, status: $status, progress: $progress, speed: $speed, seeders: $seeders, linksCount: $linksCount, title: $title, mediaType: $mediaType, season: $season, episode: $episode, elapsedSeconds: $elapsedSeconds, message: $message)';
+    return 'TorrentStatus(torrentId: $torrentId, name: $name, status: $status, progress: $progress, speed: $speed, seeders: $seeders, linksCount: $linksCount, title: $title, mediaType: $mediaType, season: $season, episode: $episode, elapsedSeconds: $elapsedSeconds, message: $message)';
 }
 
 
@@ -1191,16 +1220,21 @@ $TorrentResolveResponseCopyWith<TorrentResolveResponse> get copyWith => _$Torren
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentResolveResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.status, status) || other.status == status)&&(identical(other.selectedFile, selectedFile) || other.selectedFile == selectedFile)&&(identical(other.message, message) || other.message == message));
+  final _this = this as TorrentResolveResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TorrentResolveResponse&&(identical(other.torrentId, _this.torrentId) || other.torrentId == _this.torrentId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.selectedFile, _this.selectedFile) || other.selectedFile == _this.selectedFile)&&(identical(other.message, _this.message) || other.message == _this.message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,status,selectedFile,message);
+int get hashCode {
+  final _this = this as TorrentResolveResponse;
+  return Object.hash(runtimeType,_this.torrentId,_this.status,_this.selectedFile,_this.message);
+}
 
 @override
 String toString() {
-  return 'TorrentResolveResponse(torrentId: $torrentId, status: $status, selectedFile: $selectedFile, message: $message)';
+  final _this = this as TorrentResolveResponse;
+  return 'TorrentResolveResponse(torrentId: ${_this.torrentId}, status: ${_this.status}, selectedFile: ${_this.selectedFile}, message: ${_this.message})';
 }
 
 
@@ -1229,7 +1263,7 @@ class _$TorrentResolveResponseCopyWithImpl<$Res>
 /// Create a copy of TorrentResolveResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? torrentId = null,Object? status = null,Object? selectedFile = freezed,Object? message = null,}) {
-  return _then(_self.copyWith(
+  return _then(TorrentResolveResponse(
 torrentId: null == torrentId ? _self.torrentId : torrentId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,selectedFile: freezed == selectedFile ? _self.selectedFile : selectedFile // ignore: cast_nullable_to_non_nullable
@@ -1396,16 +1430,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentResolveResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.status, status) || other.status == status)&&(identical(other.selectedFile, selectedFile) || other.selectedFile == selectedFile)&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TorrentResolveResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.status, status) || other.status == status)&&(identical(other.selectedFile, selectedFile) || other.selectedFile == selectedFile)&&(identical(other.message, message) || other.message == message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,status,selectedFile,message);
+int get hashCode {
+    return Object.hash(runtimeType,torrentId,status,selectedFile,message);
+}
 
 @override
 String toString() {
-  return 'TorrentResolveResponse(torrentId: $torrentId, status: $status, selectedFile: $selectedFile, message: $message)';
+    return 'TorrentResolveResponse(torrentId: $torrentId, status: $status, selectedFile: $selectedFile, message: $message)';
 }
 
 

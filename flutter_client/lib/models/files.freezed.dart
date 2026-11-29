@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'files.dart';
@@ -9,6 +9,7 @@ part of 'files.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -31,16 +32,21 @@ $FileBrowseEntryCopyWith<FileBrowseEntry> get copyWith => _$FileBrowseEntryCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
+  final _this = this as FileBrowseEntry;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseEntry&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.isDir, _this.isDir) || other.isDir == _this.isDir)&&(identical(other.subtitle, _this.subtitle) || other.subtitle == _this.subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,path,isDir,subtitle);
+int get hashCode {
+  final _this = this as FileBrowseEntry;
+  return Object.hash(runtimeType,_this.name,_this.path,_this.isDir,_this.subtitle);
+}
 
 @override
 String toString() {
-  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir, subtitle: $subtitle)';
+  final _this = this as FileBrowseEntry;
+  return 'FileBrowseEntry(name: ${_this.name}, path: ${_this.path}, isDir: ${_this.isDir}, subtitle: ${_this.subtitle})';
 }
 
 
@@ -69,7 +75,7 @@ class _$FileBrowseEntryCopyWithImpl<$Res>
 /// Create a copy of FileBrowseEntry
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? path = null,Object? isDir = null,Object? subtitle = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(FileBrowseEntry(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,isDir: null == isDir ? _self.isDir : isDir // ignore: cast_nullable_to_non_nullable
@@ -239,16 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseEntry&&(identical(other.name, name) || other.name == name)&&(identical(other.path, path) || other.path == path)&&(identical(other.isDir, isDir) || other.isDir == isDir)&&(identical(other.subtitle, subtitle) || other.subtitle == subtitle));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,name,path,isDir,subtitle);
+int get hashCode {
+    return Object.hash(runtimeType,name,path,isDir,subtitle);
+}
 
 @override
 String toString() {
-  return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir, subtitle: $subtitle)';
+    return 'FileBrowseEntry(name: $name, path: $path, isDir: $isDir, subtitle: $subtitle)';
 }
 
 
@@ -307,16 +315,21 @@ $FileBrowseResponseCopyWith<FileBrowseResponse> get copyWith => _$FileBrowseResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other.entries, entries)&&(identical(other.store, store) || other.store == store));
+  final _this = this as FileBrowseResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FileBrowseResponse&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.parent, _this.parent) || other.parent == _this.parent)&&const DeepCollectionEquality().equals(other.entries, _this.entries)&&(identical(other.store, _this.store) || other.store == _this.store));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(entries),store);
+int get hashCode {
+  final _this = this as FileBrowseResponse;
+  return Object.hash(runtimeType,_this.path,_this.parent,const DeepCollectionEquality().hash(_this.entries),_this.store);
+}
 
 @override
 String toString() {
-  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries, store: $store)';
+  final _this = this as FileBrowseResponse;
+  return 'FileBrowseResponse(path: ${_this.path}, parent: ${_this.parent}, entries: ${_this.entries}, store: ${_this.store})';
 }
 
 
@@ -345,7 +358,7 @@ class _$FileBrowseResponseCopyWithImpl<$Res>
 /// Create a copy of FileBrowseResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? path = null,Object? parent = freezed,Object? entries = null,Object? store = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(FileBrowseResponse(
 path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,parent: freezed == parent ? _self.parent : parent // ignore: cast_nullable_to_non_nullable
 as String?,entries: null == entries ? _self.entries : entries // ignore: cast_nullable_to_non_nullable
@@ -491,7 +504,7 @@ return $default(_that.path,_that.parent,_that.entries,_that.store);case _:
 @JsonSerializable()
 
 class _FileBrowseResponse implements FileBrowseResponse {
-  const _FileBrowseResponse({required this.path, this.parent, required final  List<FileBrowseEntry> entries, this.store}): _entries = entries;
+  const _FileBrowseResponse({required this.path, this.parent, required  List<FileBrowseEntry> entries, this.store}): _entries = entries;
   factory _FileBrowseResponse.fromJson(Map<String, dynamic> json) => _$FileBrowseResponseFromJson(json);
 
 @override final  String path;
@@ -519,16 +532,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other._entries, _entries)&&(identical(other.store, store) || other.store == store));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _FileBrowseResponse&&(identical(other.path, path) || other.path == path)&&(identical(other.parent, parent) || other.parent == parent)&&const DeepCollectionEquality().equals(other.entries, _entries)&&(identical(other.store, store) || other.store == store));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(_entries),store);
+int get hashCode {
+    return Object.hash(runtimeType,path,parent,const DeepCollectionEquality().hash(_entries),store);
+}
 
 @override
 String toString() {
-  return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries, store: $store)';
+    return 'FileBrowseResponse(path: $path, parent: $parent, entries: $entries, store: $store)';
 }
 
 

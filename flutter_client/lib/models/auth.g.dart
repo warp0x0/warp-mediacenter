@@ -13,7 +13,7 @@ _AuthStatus _$AuthStatusFromJson(Map<String, dynamic> json) => _AuthStatus(
   denied: json['denied'] as bool,
   error: json['error'] as String?,
   reason: json['reason'] as String?,
-  expiresAt: json['expires_at']?.toString(),
+  expiresAt: _stringOrNull(json['expires_at']),
   lastRefreshYmd: json['last_refresh_ymd'] as String?,
 );
 

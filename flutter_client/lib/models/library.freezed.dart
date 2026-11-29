@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'library.dart';
@@ -9,6 +9,7 @@ part of 'library.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $LibrarySectionCopyWith<LibrarySection> get copyWith => _$LibrarySectionCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySection&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&const DeepCollectionEquality().equals(other.paths, paths)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as LibrarySection;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySection&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&const DeepCollectionEquality().equals(other.paths, _this.paths)&&(identical(other.enabled, _this.enabled) || other.enabled == _this.enabled)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,kind,const DeepCollectionEquality().hash(paths),enabled,createdAt,updatedAt);
+int get hashCode {
+  final _this = this as LibrarySection;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.kind,const DeepCollectionEquality().hash(_this.paths),_this.enabled,_this.createdAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'LibrarySection(id: $id, name: $name, kind: $kind, paths: $paths, enabled: $enabled, createdAt: $createdAt, updatedAt: $updatedAt)';
+  final _this = this as LibrarySection;
+  return 'LibrarySection(id: ${_this.id}, name: ${_this.name}, kind: ${_this.kind}, paths: ${_this.paths}, enabled: ${_this.enabled}, createdAt: ${_this.createdAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -66,7 +72,7 @@ class _$LibrarySectionCopyWithImpl<$Res>
 /// Create a copy of LibrarySection
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? kind = null,Object? paths = null,Object? enabled = null,Object? createdAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibrarySection(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -215,7 +221,7 @@ return $default(_that.id,_that.name,_that.kind,_that.paths,_that.enabled,_that.c
 @JsonSerializable()
 
 class _LibrarySection implements LibrarySection {
-  const _LibrarySection({required this.id, required this.name, required this.kind, required final  List<String> paths, required this.enabled, required this.createdAt, required this.updatedAt}): _paths = paths;
+  const _LibrarySection({required this.id, required this.name, required this.kind, required  List<String> paths, required this.enabled, required this.createdAt, required this.updatedAt}): _paths = paths;
   factory _LibrarySection.fromJson(Map<String, dynamic> json) => _$LibrarySectionFromJson(json);
 
 @override final  int id;
@@ -245,16 +251,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySection&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&const DeepCollectionEquality().equals(other._paths, _paths)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySection&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.kind, kind) || other.kind == kind)&&const DeepCollectionEquality().equals(other.paths, _paths)&&(identical(other.enabled, enabled) || other.enabled == enabled)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,kind,const DeepCollectionEquality().hash(_paths),enabled,createdAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,kind,const DeepCollectionEquality().hash(_paths),enabled,createdAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'LibrarySection(id: $id, name: $name, kind: $kind, paths: $paths, enabled: $enabled, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'LibrarySection(id: $id, name: $name, kind: $kind, paths: $paths, enabled: $enabled, createdAt: $createdAt, updatedAt: $updatedAt)';
 }
 
 
@@ -315,16 +323,21 @@ $LibrarySectionsResponseCopyWith<LibrarySectionsResponse> get copyWith => _$Libr
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySectionsResponse&&const DeepCollectionEquality().equals(other.sections, sections)&&(identical(other.count, count) || other.count == count));
+  final _this = this as LibrarySectionsResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySectionsResponse&&const DeepCollectionEquality().equals(other.sections, _this.sections)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(sections),count);
+int get hashCode {
+  final _this = this as LibrarySectionsResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.sections),_this.count);
+}
 
 @override
 String toString() {
-  return 'LibrarySectionsResponse(sections: $sections, count: $count)';
+  final _this = this as LibrarySectionsResponse;
+  return 'LibrarySectionsResponse(sections: ${_this.sections}, count: ${_this.count})';
 }
 
 
@@ -353,7 +366,7 @@ class _$LibrarySectionsResponseCopyWithImpl<$Res>
 /// Create a copy of LibrarySectionsResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sections = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibrarySectionsResponse(
 sections: null == sections ? _self.sections : sections // ignore: cast_nullable_to_non_nullable
 as List<LibrarySection>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
 as int,
@@ -497,7 +510,7 @@ return $default(_that.sections,_that.count);case _:
 @JsonSerializable()
 
 class _LibrarySectionsResponse implements LibrarySectionsResponse {
-  const _LibrarySectionsResponse({required final  List<LibrarySection> sections, required this.count}): _sections = sections;
+  const _LibrarySectionsResponse({required  List<LibrarySection> sections, required this.count}): _sections = sections;
   factory _LibrarySectionsResponse.fromJson(Map<String, dynamic> json) => _$LibrarySectionsResponseFromJson(json);
 
  final  List<LibrarySection> _sections;
@@ -522,16 +535,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySectionsResponse&&const DeepCollectionEquality().equals(other._sections, _sections)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySectionsResponse&&const DeepCollectionEquality().equals(other.sections, _sections)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_sections),count);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_sections),count);
+}
 
 @override
 String toString() {
-  return 'LibrarySectionsResponse(sections: $sections, count: $count)';
+    return 'LibrarySectionsResponse(sections: $sections, count: $count)';
 }
 
 
@@ -587,16 +602,21 @@ $SourceRowCopyWith<SourceRow> get copyWith => _$SourceRowCopyWithImpl<SourceRow>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceRow&&(identical(other.id, id) || other.id == id)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.url, url) || other.url == url)&&(identical(other.filePath, filePath) || other.filePath == filePath)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.scraper, scraper) || other.scraper == scraper)&&(identical(other.lastChecked, lastChecked) || other.lastChecked == lastChecked)&&(identical(other.fileSize, fileSize) || other.fileSize == fileSize)&&(identical(other.fileMtime, fileMtime) || other.fileMtime == fileMtime)&&(identical(other.fileHash, fileHash) || other.fileHash == fileHash)&&(identical(other.status, status) || other.status == status));
+  final _this = this as SourceRow;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SourceRow&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.titleId, _this.titleId) || other.titleId == _this.titleId)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.filePath, _this.filePath) || other.filePath == _this.filePath)&&(identical(other.sourceType, _this.sourceType) || other.sourceType == _this.sourceType)&&(identical(other.quality, _this.quality) || other.quality == _this.quality)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.scraper, _this.scraper) || other.scraper == _this.scraper)&&(identical(other.lastChecked, _this.lastChecked) || other.lastChecked == _this.lastChecked)&&(identical(other.fileSize, _this.fileSize) || other.fileSize == _this.fileSize)&&(identical(other.fileMtime, _this.fileMtime) || other.fileMtime == _this.fileMtime)&&(identical(other.fileHash, _this.fileHash) || other.fileHash == _this.fileHash)&&(identical(other.status, _this.status) || other.status == _this.status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,titleId,url,filePath,sourceType,quality,sizeBytes,scraper,lastChecked,fileSize,fileMtime,fileHash,status);
+int get hashCode {
+  final _this = this as SourceRow;
+  return Object.hash(runtimeType,_this.id,_this.titleId,_this.url,_this.filePath,_this.sourceType,_this.quality,_this.sizeBytes,_this.scraper,_this.lastChecked,_this.fileSize,_this.fileMtime,_this.fileHash,_this.status);
+}
 
 @override
 String toString() {
-  return 'SourceRow(id: $id, titleId: $titleId, url: $url, filePath: $filePath, sourceType: $sourceType, quality: $quality, sizeBytes: $sizeBytes, scraper: $scraper, lastChecked: $lastChecked, fileSize: $fileSize, fileMtime: $fileMtime, fileHash: $fileHash, status: $status)';
+  final _this = this as SourceRow;
+  return 'SourceRow(id: ${_this.id}, titleId: ${_this.titleId}, url: ${_this.url}, filePath: ${_this.filePath}, sourceType: ${_this.sourceType}, quality: ${_this.quality}, sizeBytes: ${_this.sizeBytes}, scraper: ${_this.scraper}, lastChecked: ${_this.lastChecked}, fileSize: ${_this.fileSize}, fileMtime: ${_this.fileMtime}, fileHash: ${_this.fileHash}, status: ${_this.status})';
 }
 
 
@@ -625,7 +645,7 @@ class _$SourceRowCopyWithImpl<$Res>
 /// Create a copy of SourceRow
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? titleId = null,Object? url = null,Object? filePath = freezed,Object? sourceType = null,Object? quality = freezed,Object? sizeBytes = freezed,Object? scraper = freezed,Object? lastChecked = freezed,Object? fileSize = freezed,Object? fileMtime = freezed,Object? fileHash = freezed,Object? status = null,}) {
-  return _then(_self.copyWith(
+  return _then(SourceRow(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,titleId: null == titleId ? _self.titleId : titleId // ignore: cast_nullable_to_non_nullable
 as int,url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
@@ -810,16 +830,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceRow&&(identical(other.id, id) || other.id == id)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.url, url) || other.url == url)&&(identical(other.filePath, filePath) || other.filePath == filePath)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.scraper, scraper) || other.scraper == scraper)&&(identical(other.lastChecked, lastChecked) || other.lastChecked == lastChecked)&&(identical(other.fileSize, fileSize) || other.fileSize == fileSize)&&(identical(other.fileMtime, fileMtime) || other.fileMtime == fileMtime)&&(identical(other.fileHash, fileHash) || other.fileHash == fileHash)&&(identical(other.status, status) || other.status == status));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SourceRow&&(identical(other.id, id) || other.id == id)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.url, url) || other.url == url)&&(identical(other.filePath, filePath) || other.filePath == filePath)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.scraper, scraper) || other.scraper == scraper)&&(identical(other.lastChecked, lastChecked) || other.lastChecked == lastChecked)&&(identical(other.fileSize, fileSize) || other.fileSize == fileSize)&&(identical(other.fileMtime, fileMtime) || other.fileMtime == fileMtime)&&(identical(other.fileHash, fileHash) || other.fileHash == fileHash)&&(identical(other.status, status) || other.status == status));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,titleId,url,filePath,sourceType,quality,sizeBytes,scraper,lastChecked,fileSize,fileMtime,fileHash,status);
+int get hashCode {
+    return Object.hash(runtimeType,id,titleId,url,filePath,sourceType,quality,sizeBytes,scraper,lastChecked,fileSize,fileMtime,fileHash,status);
+}
 
 @override
 String toString() {
-  return 'SourceRow(id: $id, titleId: $titleId, url: $url, filePath: $filePath, sourceType: $sourceType, quality: $quality, sizeBytes: $sizeBytes, scraper: $scraper, lastChecked: $lastChecked, fileSize: $fileSize, fileMtime: $fileMtime, fileHash: $fileHash, status: $status)';
+    return 'SourceRow(id: $id, titleId: $titleId, url: $url, filePath: $filePath, sourceType: $sourceType, quality: $quality, sizeBytes: $sizeBytes, scraper: $scraper, lastChecked: $lastChecked, fileSize: $fileSize, fileMtime: $fileMtime, fileHash: $fileHash, status: $status)';
 }
 
 
@@ -886,16 +908,21 @@ $LibraryTitleDetailCopyWith<LibraryTitleDetail> get copyWith => _$LibraryTitleDe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryTitleDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hasLocalSource, hasLocalSource) || other.hasLocalSource == hasLocalSource)&&(identical(other.sourceCount, sourceCount) || other.sourceCount == sourceCount)&&const DeepCollectionEquality().equals(other.sourceTypes, sourceTypes));
+  final _this = this as LibraryTitleDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryTitleDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.posterUrl, _this.posterUrl) || other.posterUrl == _this.posterUrl)&&(identical(other.backdropUrl, _this.backdropUrl) || other.backdropUrl == _this.backdropUrl)&&(identical(other.posterPath, _this.posterPath) || other.posterPath == _this.posterPath)&&(identical(other.backdropPath, _this.backdropPath) || other.backdropPath == _this.backdropPath)&&(identical(other.addedAt, _this.addedAt) || other.addedAt == _this.addedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt)&&(identical(other.hasLocalSource, _this.hasLocalSource) || other.hasLocalSource == _this.hasLocalSource)&&(identical(other.sourceCount, _this.sourceCount) || other.sourceCount == _this.sourceCount)&&const DeepCollectionEquality().equals(other.sourceTypes, _this.sourceTypes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt,hasLocalSource,sourceCount,const DeepCollectionEquality().hash(sourceTypes));
+int get hashCode {
+  final _this = this as LibraryTitleDetail;
+  return Object.hash(runtimeType,_this.id,_this.tmdbId,_this.type,_this.title,_this.year,_this.overview,_this.posterUrl,_this.backdropUrl,_this.posterPath,_this.backdropPath,_this.addedAt,_this.updatedAt,_this.hasLocalSource,_this.sourceCount,const DeepCollectionEquality().hash(_this.sourceTypes));
+}
 
 @override
 String toString() {
-  return 'LibraryTitleDetail(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt, hasLocalSource: $hasLocalSource, sourceCount: $sourceCount, sourceTypes: $sourceTypes)';
+  final _this = this as LibraryTitleDetail;
+  return 'LibraryTitleDetail(id: ${_this.id}, tmdbId: ${_this.tmdbId}, type: ${_this.type}, title: ${_this.title}, year: ${_this.year}, overview: ${_this.overview}, posterUrl: ${_this.posterUrl}, backdropUrl: ${_this.backdropUrl}, posterPath: ${_this.posterPath}, backdropPath: ${_this.backdropPath}, addedAt: ${_this.addedAt}, updatedAt: ${_this.updatedAt}, hasLocalSource: ${_this.hasLocalSource}, sourceCount: ${_this.sourceCount}, sourceTypes: ${_this.sourceTypes})';
 }
 
 
@@ -924,7 +951,7 @@ class _$LibraryTitleDetailCopyWithImpl<$Res>
 /// Create a copy of LibraryTitleDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tmdbId = freezed,Object? type = null,Object? title = null,Object? year = freezed,Object? overview = freezed,Object? posterUrl = freezed,Object? backdropUrl = freezed,Object? posterPath = freezed,Object? backdropPath = freezed,Object? addedAt = null,Object? updatedAt = null,Object? hasLocalSource = freezed,Object? sourceCount = freezed,Object? sourceTypes = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(LibraryTitleDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tmdbId: freezed == tmdbId ? _self.tmdbId : tmdbId // ignore: cast_nullable_to_non_nullable
 as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -1081,7 +1108,7 @@ return $default(_that.id,_that.tmdbId,_that.type,_that.title,_that.year,_that.ov
 @JsonSerializable()
 
 class _LibraryTitleDetail implements LibraryTitleDetail {
-  const _LibraryTitleDetail({required this.id, this.tmdbId, required this.type, required this.title, this.year, this.overview, this.posterUrl, this.backdropUrl, this.posterPath, this.backdropPath, required this.addedAt, required this.updatedAt, this.hasLocalSource, this.sourceCount, final  List<String>? sourceTypes}): _sourceTypes = sourceTypes;
+  const _LibraryTitleDetail({required this.id, this.tmdbId, required this.type, required this.title, this.year, this.overview, this.posterUrl, this.backdropUrl, this.posterPath, this.backdropPath, required this.addedAt, required this.updatedAt, this.hasLocalSource, this.sourceCount,  List<String>? sourceTypes}): _sourceTypes = sourceTypes;
   factory _LibraryTitleDetail.fromJson(Map<String, dynamic> json) => _$LibraryTitleDetailFromJson(json);
 
 @override final  int id;
@@ -1121,16 +1148,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryTitleDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hasLocalSource, hasLocalSource) || other.hasLocalSource == hasLocalSource)&&(identical(other.sourceCount, sourceCount) || other.sourceCount == sourceCount)&&const DeepCollectionEquality().equals(other._sourceTypes, _sourceTypes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryTitleDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.hasLocalSource, hasLocalSource) || other.hasLocalSource == hasLocalSource)&&(identical(other.sourceCount, sourceCount) || other.sourceCount == sourceCount)&&const DeepCollectionEquality().equals(other.sourceTypes, _sourceTypes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt,hasLocalSource,sourceCount,const DeepCollectionEquality().hash(_sourceTypes));
+int get hashCode {
+    return Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt,hasLocalSource,sourceCount,const DeepCollectionEquality().hash(_sourceTypes));
+}
 
 @override
 String toString() {
-  return 'LibraryTitleDetail(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt, hasLocalSource: $hasLocalSource, sourceCount: $sourceCount, sourceTypes: $sourceTypes)';
+    return 'LibraryTitleDetail(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt, hasLocalSource: $hasLocalSource, sourceCount: $sourceCount, sourceTypes: $sourceTypes)';
 }
 
 
@@ -1199,16 +1228,21 @@ $TitleSourcesResponseCopyWith<TitleSourcesResponse> get copyWith => _$TitleSourc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleSourcesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.sourceTypeFilter, sourceTypeFilter) || other.sourceTypeFilter == sourceTypeFilter)&&const DeepCollectionEquality().equals(other.sources, sources)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TitleSourcesResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleSourcesResponse&&(identical(other.titleId, _this.titleId) || other.titleId == _this.titleId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.sourceTypeFilter, _this.sourceTypeFilter) || other.sourceTypeFilter == _this.sourceTypeFilter)&&const DeepCollectionEquality().equals(other.sources, _this.sources)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,titleId,title,sourceTypeFilter,const DeepCollectionEquality().hash(sources),count);
+int get hashCode {
+  final _this = this as TitleSourcesResponse;
+  return Object.hash(runtimeType,_this.titleId,_this.title,_this.sourceTypeFilter,const DeepCollectionEquality().hash(_this.sources),_this.count);
+}
 
 @override
 String toString() {
-  return 'TitleSourcesResponse(titleId: $titleId, title: $title, sourceTypeFilter: $sourceTypeFilter, sources: $sources, count: $count)';
+  final _this = this as TitleSourcesResponse;
+  return 'TitleSourcesResponse(titleId: ${_this.titleId}, title: ${_this.title}, sourceTypeFilter: ${_this.sourceTypeFilter}, sources: ${_this.sources}, count: ${_this.count})';
 }
 
 
@@ -1237,7 +1271,7 @@ class _$TitleSourcesResponseCopyWithImpl<$Res>
 /// Create a copy of TitleSourcesResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? titleId = null,Object? title = null,Object? sourceTypeFilter = freezed,Object? sources = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TitleSourcesResponse(
 titleId: null == titleId ? _self.titleId : titleId // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,sourceTypeFilter: freezed == sourceTypeFilter ? _self.sourceTypeFilter : sourceTypeFilter // ignore: cast_nullable_to_non_nullable
@@ -1384,7 +1418,7 @@ return $default(_that.titleId,_that.title,_that.sourceTypeFilter,_that.sources,_
 @JsonSerializable()
 
 class _TitleSourcesResponse implements TitleSourcesResponse {
-  const _TitleSourcesResponse({required this.titleId, required this.title, this.sourceTypeFilter, required final  List<SourceRow> sources, required this.count}): _sources = sources;
+  const _TitleSourcesResponse({required this.titleId, required this.title, this.sourceTypeFilter, required  List<SourceRow> sources, required this.count}): _sources = sources;
   factory _TitleSourcesResponse.fromJson(Map<String, dynamic> json) => _$TitleSourcesResponseFromJson(json);
 
 @override final  int titleId;
@@ -1412,16 +1446,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleSourcesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.sourceTypeFilter, sourceTypeFilter) || other.sourceTypeFilter == sourceTypeFilter)&&const DeepCollectionEquality().equals(other._sources, _sources)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleSourcesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.sourceTypeFilter, sourceTypeFilter) || other.sourceTypeFilter == sourceTypeFilter)&&const DeepCollectionEquality().equals(other.sources, _sources)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,titleId,title,sourceTypeFilter,const DeepCollectionEquality().hash(_sources),count);
+int get hashCode {
+    return Object.hash(runtimeType,titleId,title,sourceTypeFilter,const DeepCollectionEquality().hash(_sources),count);
+}
 
 @override
 String toString() {
-  return 'TitleSourcesResponse(titleId: $titleId, title: $title, sourceTypeFilter: $sourceTypeFilter, sources: $sources, count: $count)';
+    return 'TitleSourcesResponse(titleId: $titleId, title: $title, sourceTypeFilter: $sourceTypeFilter, sources: $sources, count: $count)';
 }
 
 
@@ -1480,16 +1516,21 @@ $TitleEpisodeCopyWith<TitleEpisode> get copyWith => _$TitleEpisodeCopyWithImpl<T
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleEpisode&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.name, name) || other.name == name)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as TitleEpisode;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleEpisode&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.titleId, _this.titleId) || other.titleId == _this.titleId)&&(identical(other.season, _this.season) || other.season == _this.season)&&(identical(other.episode, _this.episode) || other.episode == _this.episode)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.airDate, _this.airDate) || other.airDate == _this.airDate)&&(identical(other.addedAt, _this.addedAt) || other.addedAt == _this.addedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,titleId,season,episode,name,airDate,addedAt,updatedAt);
+int get hashCode {
+  final _this = this as TitleEpisode;
+  return Object.hash(runtimeType,_this.id,_this.tmdbId,_this.titleId,_this.season,_this.episode,_this.name,_this.airDate,_this.addedAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'TitleEpisode(id: $id, tmdbId: $tmdbId, titleId: $titleId, season: $season, episode: $episode, name: $name, airDate: $airDate, addedAt: $addedAt, updatedAt: $updatedAt)';
+  final _this = this as TitleEpisode;
+  return 'TitleEpisode(id: ${_this.id}, tmdbId: ${_this.tmdbId}, titleId: ${_this.titleId}, season: ${_this.season}, episode: ${_this.episode}, name: ${_this.name}, airDate: ${_this.airDate}, addedAt: ${_this.addedAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -1518,7 +1559,7 @@ class _$TitleEpisodeCopyWithImpl<$Res>
 /// Create a copy of TitleEpisode
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tmdbId = freezed,Object? titleId = null,Object? season = null,Object? episode = null,Object? name = freezed,Object? airDate = freezed,Object? addedAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(TitleEpisode(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tmdbId: freezed == tmdbId ? _self.tmdbId : tmdbId // ignore: cast_nullable_to_non_nullable
 as String?,titleId: null == titleId ? _self.titleId : titleId // ignore: cast_nullable_to_non_nullable
@@ -1695,16 +1736,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleEpisode&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.name, name) || other.name == name)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleEpisode&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.name, name) || other.name == name)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,titleId,season,episode,name,airDate,addedAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,tmdbId,titleId,season,episode,name,airDate,addedAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'TitleEpisode(id: $id, tmdbId: $tmdbId, titleId: $titleId, season: $season, episode: $episode, name: $name, airDate: $airDate, addedAt: $addedAt, updatedAt: $updatedAt)';
+    return 'TitleEpisode(id: $id, tmdbId: $tmdbId, titleId: $titleId, season: $season, episode: $episode, name: $name, airDate: $airDate, addedAt: $addedAt, updatedAt: $updatedAt)';
 }
 
 
@@ -1767,16 +1810,21 @@ $TitleEpisodesResponseCopyWith<TitleEpisodesResponse> get copyWith => _$TitleEpi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleEpisodesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonFilter, seasonFilter) || other.seasonFilter == seasonFilter)&&const DeepCollectionEquality().equals(other.episodes, episodes)&&(identical(other.count, count) || other.count == count));
+  final _this = this as TitleEpisodesResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TitleEpisodesResponse&&(identical(other.titleId, _this.titleId) || other.titleId == _this.titleId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.seasonFilter, _this.seasonFilter) || other.seasonFilter == _this.seasonFilter)&&const DeepCollectionEquality().equals(other.episodes, _this.episodes)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,titleId,title,seasonFilter,const DeepCollectionEquality().hash(episodes),count);
+int get hashCode {
+  final _this = this as TitleEpisodesResponse;
+  return Object.hash(runtimeType,_this.titleId,_this.title,_this.seasonFilter,const DeepCollectionEquality().hash(_this.episodes),_this.count);
+}
 
 @override
 String toString() {
-  return 'TitleEpisodesResponse(titleId: $titleId, title: $title, seasonFilter: $seasonFilter, episodes: $episodes, count: $count)';
+  final _this = this as TitleEpisodesResponse;
+  return 'TitleEpisodesResponse(titleId: ${_this.titleId}, title: ${_this.title}, seasonFilter: ${_this.seasonFilter}, episodes: ${_this.episodes}, count: ${_this.count})';
 }
 
 
@@ -1805,7 +1853,7 @@ class _$TitleEpisodesResponseCopyWithImpl<$Res>
 /// Create a copy of TitleEpisodesResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? titleId = null,Object? title = null,Object? seasonFilter = freezed,Object? episodes = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(TitleEpisodesResponse(
 titleId: null == titleId ? _self.titleId : titleId // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,seasonFilter: freezed == seasonFilter ? _self.seasonFilter : seasonFilter // ignore: cast_nullable_to_non_nullable
@@ -1952,7 +2000,7 @@ return $default(_that.titleId,_that.title,_that.seasonFilter,_that.episodes,_tha
 @JsonSerializable()
 
 class _TitleEpisodesResponse implements TitleEpisodesResponse {
-  const _TitleEpisodesResponse({required this.titleId, required this.title, this.seasonFilter, required final  List<TitleEpisode> episodes, required this.count}): _episodes = episodes;
+  const _TitleEpisodesResponse({required this.titleId, required this.title, this.seasonFilter, required  List<TitleEpisode> episodes, required this.count}): _episodes = episodes;
   factory _TitleEpisodesResponse.fromJson(Map<String, dynamic> json) => _$TitleEpisodesResponseFromJson(json);
 
 @override final  int titleId;
@@ -1980,16 +2028,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleEpisodesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonFilter, seasonFilter) || other.seasonFilter == seasonFilter)&&const DeepCollectionEquality().equals(other._episodes, _episodes)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TitleEpisodesResponse&&(identical(other.titleId, titleId) || other.titleId == titleId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonFilter, seasonFilter) || other.seasonFilter == seasonFilter)&&const DeepCollectionEquality().equals(other.episodes, _episodes)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,titleId,title,seasonFilter,const DeepCollectionEquality().hash(_episodes),count);
+int get hashCode {
+    return Object.hash(runtimeType,titleId,title,seasonFilter,const DeepCollectionEquality().hash(_episodes),count);
+}
 
 @override
 String toString() {
-  return 'TitleEpisodesResponse(titleId: $titleId, title: $title, seasonFilter: $seasonFilter, episodes: $episodes, count: $count)';
+    return 'TitleEpisodesResponse(titleId: $titleId, title: $title, seasonFilter: $seasonFilter, episodes: $episodes, count: $count)';
 }
 
 
@@ -2048,16 +2098,21 @@ $LibrarySearchItemCopyWith<LibrarySearchItem> get copyWith => _$LibrarySearchIte
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySearchItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  final _this = this as LibrarySearchItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySearchItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.posterUrl, _this.posterUrl) || other.posterUrl == _this.posterUrl)&&(identical(other.backdropUrl, _this.backdropUrl) || other.backdropUrl == _this.backdropUrl)&&(identical(other.posterPath, _this.posterPath) || other.posterPath == _this.posterPath)&&(identical(other.backdropPath, _this.backdropPath) || other.backdropPath == _this.backdropPath)&&(identical(other.addedAt, _this.addedAt) || other.addedAt == _this.addedAt)&&(identical(other.updatedAt, _this.updatedAt) || other.updatedAt == _this.updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt);
+int get hashCode {
+  final _this = this as LibrarySearchItem;
+  return Object.hash(runtimeType,_this.id,_this.tmdbId,_this.type,_this.title,_this.year,_this.overview,_this.posterUrl,_this.backdropUrl,_this.posterPath,_this.backdropPath,_this.addedAt,_this.updatedAt);
+}
 
 @override
 String toString() {
-  return 'LibrarySearchItem(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt)';
+  final _this = this as LibrarySearchItem;
+  return 'LibrarySearchItem(id: ${_this.id}, tmdbId: ${_this.tmdbId}, type: ${_this.type}, title: ${_this.title}, year: ${_this.year}, overview: ${_this.overview}, posterUrl: ${_this.posterUrl}, backdropUrl: ${_this.backdropUrl}, posterPath: ${_this.posterPath}, backdropPath: ${_this.backdropPath}, addedAt: ${_this.addedAt}, updatedAt: ${_this.updatedAt})';
 }
 
 
@@ -2086,7 +2141,7 @@ class _$LibrarySearchItemCopyWithImpl<$Res>
 /// Create a copy of LibrarySearchItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? tmdbId = freezed,Object? type = null,Object? title = null,Object? year = freezed,Object? overview = freezed,Object? posterUrl = freezed,Object? backdropUrl = freezed,Object? posterPath = freezed,Object? backdropPath = freezed,Object? addedAt = null,Object? updatedAt = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibrarySearchItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,tmdbId: freezed == tmdbId ? _self.tmdbId : tmdbId // ignore: cast_nullable_to_non_nullable
 as String?,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -2269,16 +2324,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySearchItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySearchItem&&(identical(other.id, id) || other.id == id)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.type, type) || other.type == type)&&(identical(other.title, title) || other.title == title)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.backdropUrl, backdropUrl) || other.backdropUrl == backdropUrl)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.addedAt, addedAt) || other.addedAt == addedAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt);
+int get hashCode {
+    return Object.hash(runtimeType,id,tmdbId,type,title,year,overview,posterUrl,backdropUrl,posterPath,backdropPath,addedAt,updatedAt);
+}
 
 @override
 String toString() {
-  return 'LibrarySearchItem(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt)';
+    return 'LibrarySearchItem(id: $id, tmdbId: $tmdbId, type: $type, title: $title, year: $year, overview: $overview, posterUrl: $posterUrl, backdropUrl: $backdropUrl, posterPath: $posterPath, backdropPath: $backdropPath, addedAt: $addedAt, updatedAt: $updatedAt)';
 }
 
 
@@ -2344,16 +2401,21 @@ $LibrarySearchResponseCopyWith<LibrarySearchResponse> get copyWith => _$LibraryS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySearchResponse&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.count, count) || other.count == count));
+  final _this = this as LibrarySearchResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibrarySearchResponse&&(identical(other.query, _this.query) || other.query == _this.query)&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.count, _this.count) || other.count == _this.count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(items),count);
+int get hashCode {
+  final _this = this as LibrarySearchResponse;
+  return Object.hash(runtimeType,_this.query,const DeepCollectionEquality().hash(_this.items),_this.count);
+}
 
 @override
 String toString() {
-  return 'LibrarySearchResponse(query: $query, items: $items, count: $count)';
+  final _this = this as LibrarySearchResponse;
+  return 'LibrarySearchResponse(query: ${_this.query}, items: ${_this.items}, count: ${_this.count})';
 }
 
 
@@ -2382,7 +2444,7 @@ class _$LibrarySearchResponseCopyWithImpl<$Res>
 /// Create a copy of LibrarySearchResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? query = null,Object? items = null,Object? count = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibrarySearchResponse(
 query: null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
 as String,items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<LibrarySearchItem>,count: null == count ? _self.count : count // ignore: cast_nullable_to_non_nullable
@@ -2527,7 +2589,7 @@ return $default(_that.query,_that.items,_that.count);case _:
 @JsonSerializable()
 
 class _LibrarySearchResponse implements LibrarySearchResponse {
-  const _LibrarySearchResponse({required this.query, required final  List<LibrarySearchItem> items, required this.count}): _items = items;
+  const _LibrarySearchResponse({required this.query, required  List<LibrarySearchItem> items, required this.count}): _items = items;
   factory _LibrarySearchResponse.fromJson(Map<String, dynamic> json) => _$LibrarySearchResponseFromJson(json);
 
 @override final  String query;
@@ -2553,16 +2615,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySearchResponse&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.count, count) || other.count == count));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibrarySearchResponse&&(identical(other.query, query) || other.query == query)&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.count, count) || other.count == count));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_items),count);
+int get hashCode {
+    return Object.hash(runtimeType,query,const DeepCollectionEquality().hash(_items),count);
+}
 
 @override
 String toString() {
-  return 'LibrarySearchResponse(query: $query, items: $items, count: $count)';
+    return 'LibrarySearchResponse(query: $query, items: $items, count: $count)';
 }
 
 
@@ -2619,16 +2683,21 @@ $LibraryListResponseCopyWith<LibraryListResponse> get copyWith => _$LibraryListR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryListResponse&&const DeepCollectionEquality().equals(other.items, items)&&(identical(other.total, total) || other.total == total)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.offset, offset) || other.offset == offset)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext));
+  final _this = this as LibraryListResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryListResponse&&const DeepCollectionEquality().equals(other.items, _this.items)&&(identical(other.total, _this.total) || other.total == _this.total)&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.offset, _this.offset) || other.offset == _this.offset)&&(identical(other.hasNext, _this.hasNext) || other.hasNext == _this.hasNext));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(items),total,limit,offset,hasNext);
+int get hashCode {
+  final _this = this as LibraryListResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.items),_this.total,_this.limit,_this.offset,_this.hasNext);
+}
 
 @override
 String toString() {
-  return 'LibraryListResponse(items: $items, total: $total, limit: $limit, offset: $offset, hasNext: $hasNext)';
+  final _this = this as LibraryListResponse;
+  return 'LibraryListResponse(items: ${_this.items}, total: ${_this.total}, limit: ${_this.limit}, offset: ${_this.offset}, hasNext: ${_this.hasNext})';
 }
 
 
@@ -2657,7 +2726,7 @@ class _$LibraryListResponseCopyWithImpl<$Res>
 /// Create a copy of LibraryListResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? items = null,Object? total = null,Object? limit = null,Object? offset = null,Object? hasNext = null,}) {
-  return _then(_self.copyWith(
+  return _then(LibraryListResponse(
 items: null == items ? _self.items : items // ignore: cast_nullable_to_non_nullable
 as List<LibrarySearchItem>,total: null == total ? _self.total : total // ignore: cast_nullable_to_non_nullable
 as int,limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
@@ -2804,7 +2873,7 @@ return $default(_that.items,_that.total,_that.limit,_that.offset,_that.hasNext);
 @JsonSerializable()
 
 class _LibraryListResponse implements LibraryListResponse {
-  const _LibraryListResponse({required final  List<LibrarySearchItem> items, required this.total, required this.limit, required this.offset, required this.hasNext}): _items = items;
+  const _LibraryListResponse({required  List<LibrarySearchItem> items, required this.total, required this.limit, required this.offset, required this.hasNext}): _items = items;
   factory _LibraryListResponse.fromJson(Map<String, dynamic> json) => _$LibraryListResponseFromJson(json);
 
  final  List<LibrarySearchItem> _items;
@@ -2832,16 +2901,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryListResponse&&const DeepCollectionEquality().equals(other._items, _items)&&(identical(other.total, total) || other.total == total)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.offset, offset) || other.offset == offset)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryListResponse&&const DeepCollectionEquality().equals(other.items, _items)&&(identical(other.total, total) || other.total == total)&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.offset, offset) || other.offset == offset)&&(identical(other.hasNext, hasNext) || other.hasNext == hasNext));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),total,limit,offset,hasNext);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_items),total,limit,offset,hasNext);
+}
 
 @override
 String toString() {
-  return 'LibraryListResponse(items: $items, total: $total, limit: $limit, offset: $offset, hasNext: $hasNext)';
+    return 'LibraryListResponse(items: $items, total: $total, limit: $limit, offset: $offset, hasNext: $hasNext)';
 }
 
 
@@ -2900,16 +2971,21 @@ $ScanStatusCopyWith<ScanStatus> get copyWith => _$ScanStatusCopyWithImpl<ScanSta
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanStatus&&(identical(other.scanId, scanId) || other.scanId == scanId)&&(identical(other.status, status) || other.status == status)&&(identical(other.sectionsTotal, sectionsTotal) || other.sectionsTotal == sectionsTotal)&&(identical(other.sectionsCompleted, sectionsCompleted) || other.sectionsCompleted == sectionsCompleted)&&(identical(other.filesFound, filesFound) || other.filesFound == filesFound)&&(identical(other.titlesAdded, titlesAdded) || other.titlesAdded == titlesAdded)&&(identical(other.titlesUpdated, titlesUpdated) || other.titlesUpdated == titlesUpdated)&&(identical(other.sourcesAdded, sourcesAdded) || other.sourcesAdded == sourcesAdded)&&(identical(other.currentFile, currentFile) || other.currentFile == currentFile)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.done, done) || other.done == done));
+  final _this = this as ScanStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanStatus&&(identical(other.scanId, _this.scanId) || other.scanId == _this.scanId)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.sectionsTotal, _this.sectionsTotal) || other.sectionsTotal == _this.sectionsTotal)&&(identical(other.sectionsCompleted, _this.sectionsCompleted) || other.sectionsCompleted == _this.sectionsCompleted)&&(identical(other.filesFound, _this.filesFound) || other.filesFound == _this.filesFound)&&(identical(other.titlesAdded, _this.titlesAdded) || other.titlesAdded == _this.titlesAdded)&&(identical(other.titlesUpdated, _this.titlesUpdated) || other.titlesUpdated == _this.titlesUpdated)&&(identical(other.sourcesAdded, _this.sourcesAdded) || other.sourcesAdded == _this.sourcesAdded)&&(identical(other.currentFile, _this.currentFile) || other.currentFile == _this.currentFile)&&(identical(other.elapsedSeconds, _this.elapsedSeconds) || other.elapsedSeconds == _this.elapsedSeconds)&&(identical(other.done, _this.done) || other.done == _this.done));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,scanId,status,sectionsTotal,sectionsCompleted,filesFound,titlesAdded,titlesUpdated,sourcesAdded,currentFile,elapsedSeconds,done);
+int get hashCode {
+  final _this = this as ScanStatus;
+  return Object.hash(runtimeType,_this.scanId,_this.status,_this.sectionsTotal,_this.sectionsCompleted,_this.filesFound,_this.titlesAdded,_this.titlesUpdated,_this.sourcesAdded,_this.currentFile,_this.elapsedSeconds,_this.done);
+}
 
 @override
 String toString() {
-  return 'ScanStatus(scanId: $scanId, status: $status, sectionsTotal: $sectionsTotal, sectionsCompleted: $sectionsCompleted, filesFound: $filesFound, titlesAdded: $titlesAdded, titlesUpdated: $titlesUpdated, sourcesAdded: $sourcesAdded, currentFile: $currentFile, elapsedSeconds: $elapsedSeconds, done: $done)';
+  final _this = this as ScanStatus;
+  return 'ScanStatus(scanId: ${_this.scanId}, status: ${_this.status}, sectionsTotal: ${_this.sectionsTotal}, sectionsCompleted: ${_this.sectionsCompleted}, filesFound: ${_this.filesFound}, titlesAdded: ${_this.titlesAdded}, titlesUpdated: ${_this.titlesUpdated}, sourcesAdded: ${_this.sourcesAdded}, currentFile: ${_this.currentFile}, elapsedSeconds: ${_this.elapsedSeconds}, done: ${_this.done})';
 }
 
 
@@ -2938,7 +3014,7 @@ class _$ScanStatusCopyWithImpl<$Res>
 /// Create a copy of ScanStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? scanId = null,Object? status = null,Object? sectionsTotal = null,Object? sectionsCompleted = null,Object? filesFound = null,Object? titlesAdded = null,Object? titlesUpdated = null,Object? sourcesAdded = null,Object? currentFile = freezed,Object? elapsedSeconds = null,Object? done = null,}) {
-  return _then(_self.copyWith(
+  return _then(ScanStatus(
 scanId: null == scanId ? _self.scanId : scanId // ignore: cast_nullable_to_non_nullable
 as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,sectionsTotal: null == sectionsTotal ? _self.sectionsTotal : sectionsTotal // ignore: cast_nullable_to_non_nullable
@@ -3119,16 +3195,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanStatus&&(identical(other.scanId, scanId) || other.scanId == scanId)&&(identical(other.status, status) || other.status == status)&&(identical(other.sectionsTotal, sectionsTotal) || other.sectionsTotal == sectionsTotal)&&(identical(other.sectionsCompleted, sectionsCompleted) || other.sectionsCompleted == sectionsCompleted)&&(identical(other.filesFound, filesFound) || other.filesFound == filesFound)&&(identical(other.titlesAdded, titlesAdded) || other.titlesAdded == titlesAdded)&&(identical(other.titlesUpdated, titlesUpdated) || other.titlesUpdated == titlesUpdated)&&(identical(other.sourcesAdded, sourcesAdded) || other.sourcesAdded == sourcesAdded)&&(identical(other.currentFile, currentFile) || other.currentFile == currentFile)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.done, done) || other.done == done));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanStatus&&(identical(other.scanId, scanId) || other.scanId == scanId)&&(identical(other.status, status) || other.status == status)&&(identical(other.sectionsTotal, sectionsTotal) || other.sectionsTotal == sectionsTotal)&&(identical(other.sectionsCompleted, sectionsCompleted) || other.sectionsCompleted == sectionsCompleted)&&(identical(other.filesFound, filesFound) || other.filesFound == filesFound)&&(identical(other.titlesAdded, titlesAdded) || other.titlesAdded == titlesAdded)&&(identical(other.titlesUpdated, titlesUpdated) || other.titlesUpdated == titlesUpdated)&&(identical(other.sourcesAdded, sourcesAdded) || other.sourcesAdded == sourcesAdded)&&(identical(other.currentFile, currentFile) || other.currentFile == currentFile)&&(identical(other.elapsedSeconds, elapsedSeconds) || other.elapsedSeconds == elapsedSeconds)&&(identical(other.done, done) || other.done == done));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,scanId,status,sectionsTotal,sectionsCompleted,filesFound,titlesAdded,titlesUpdated,sourcesAdded,currentFile,elapsedSeconds,done);
+int get hashCode {
+    return Object.hash(runtimeType,scanId,status,sectionsTotal,sectionsCompleted,filesFound,titlesAdded,titlesUpdated,sourcesAdded,currentFile,elapsedSeconds,done);
+}
 
 @override
 String toString() {
-  return 'ScanStatus(scanId: $scanId, status: $status, sectionsTotal: $sectionsTotal, sectionsCompleted: $sectionsCompleted, filesFound: $filesFound, titlesAdded: $titlesAdded, titlesUpdated: $titlesUpdated, sourcesAdded: $sourcesAdded, currentFile: $currentFile, elapsedSeconds: $elapsedSeconds, done: $done)';
+    return 'ScanStatus(scanId: $scanId, status: $status, sectionsTotal: $sectionsTotal, sectionsCompleted: $sectionsCompleted, filesFound: $filesFound, titlesAdded: $titlesAdded, titlesUpdated: $titlesUpdated, sourcesAdded: $sourcesAdded, currentFile: $currentFile, elapsedSeconds: $elapsedSeconds, done: $done)';
 }
 
 
@@ -3193,16 +3271,21 @@ $ScanResultSummaryCopyWith<ScanResultSummary> get copyWith => _$ScanResultSummar
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanResultSummary&&(identical(other.totalFiles, totalFiles) || other.totalFiles == totalFiles)&&(identical(other.newTitles, newTitles) || other.newTitles == newTitles)&&(identical(other.updatedTitles, updatedTitles) || other.updatedTitles == updatedTitles)&&(identical(other.newEpisodes, newEpisodes) || other.newEpisodes == newEpisodes)&&(identical(other.durationSec, durationSec) || other.durationSec == durationSec));
+  final _this = this as ScanResultSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanResultSummary&&(identical(other.totalFiles, _this.totalFiles) || other.totalFiles == _this.totalFiles)&&(identical(other.newTitles, _this.newTitles) || other.newTitles == _this.newTitles)&&(identical(other.updatedTitles, _this.updatedTitles) || other.updatedTitles == _this.updatedTitles)&&(identical(other.newEpisodes, _this.newEpisodes) || other.newEpisodes == _this.newEpisodes)&&(identical(other.durationSec, _this.durationSec) || other.durationSec == _this.durationSec));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalFiles,newTitles,updatedTitles,newEpisodes,durationSec);
+int get hashCode {
+  final _this = this as ScanResultSummary;
+  return Object.hash(runtimeType,_this.totalFiles,_this.newTitles,_this.updatedTitles,_this.newEpisodes,_this.durationSec);
+}
 
 @override
 String toString() {
-  return 'ScanResultSummary(totalFiles: $totalFiles, newTitles: $newTitles, updatedTitles: $updatedTitles, newEpisodes: $newEpisodes, durationSec: $durationSec)';
+  final _this = this as ScanResultSummary;
+  return 'ScanResultSummary(totalFiles: ${_this.totalFiles}, newTitles: ${_this.newTitles}, updatedTitles: ${_this.updatedTitles}, newEpisodes: ${_this.newEpisodes}, durationSec: ${_this.durationSec})';
 }
 
 
@@ -3231,7 +3314,7 @@ class _$ScanResultSummaryCopyWithImpl<$Res>
 /// Create a copy of ScanResultSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? totalFiles = null,Object? newTitles = null,Object? updatedTitles = null,Object? newEpisodes = null,Object? durationSec = null,}) {
-  return _then(_self.copyWith(
+  return _then(ScanResultSummary(
 totalFiles: null == totalFiles ? _self.totalFiles : totalFiles // ignore: cast_nullable_to_non_nullable
 as int,newTitles: null == newTitles ? _self.newTitles : newTitles // ignore: cast_nullable_to_non_nullable
 as int,updatedTitles: null == updatedTitles ? _self.updatedTitles : updatedTitles // ignore: cast_nullable_to_non_nullable
@@ -3400,16 +3483,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanResultSummary&&(identical(other.totalFiles, totalFiles) || other.totalFiles == totalFiles)&&(identical(other.newTitles, newTitles) || other.newTitles == newTitles)&&(identical(other.updatedTitles, updatedTitles) || other.updatedTitles == updatedTitles)&&(identical(other.newEpisodes, newEpisodes) || other.newEpisodes == newEpisodes)&&(identical(other.durationSec, durationSec) || other.durationSec == durationSec));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanResultSummary&&(identical(other.totalFiles, totalFiles) || other.totalFiles == totalFiles)&&(identical(other.newTitles, newTitles) || other.newTitles == newTitles)&&(identical(other.updatedTitles, updatedTitles) || other.updatedTitles == updatedTitles)&&(identical(other.newEpisodes, newEpisodes) || other.newEpisodes == newEpisodes)&&(identical(other.durationSec, durationSec) || other.durationSec == durationSec));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,totalFiles,newTitles,updatedTitles,newEpisodes,durationSec);
+int get hashCode {
+    return Object.hash(runtimeType,totalFiles,newTitles,updatedTitles,newEpisodes,durationSec);
+}
 
 @override
 String toString() {
-  return 'ScanResultSummary(totalFiles: $totalFiles, newTitles: $newTitles, updatedTitles: $updatedTitles, newEpisodes: $newEpisodes, durationSec: $durationSec)';
+    return 'ScanResultSummary(totalFiles: $totalFiles, newTitles: $newTitles, updatedTitles: $updatedTitles, newEpisodes: $newEpisodes, durationSec: $durationSec)';
 }
 
 
@@ -3468,16 +3553,21 @@ $ScanStatusResponseCopyWith<ScanStatusResponse> get copyWith => _$ScanStatusResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanStatusResponse&&(identical(other.running, running) || other.running == running)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.message, message) || other.message == message)&&const DeepCollectionEquality().equals(other.logs, logs)&&(identical(other.filesDone, filesDone) || other.filesDone == filesDone)&&(identical(other.filesTotal, filesTotal) || other.filesTotal == filesTotal)&&(identical(other.result, result) || other.result == result));
+  final _this = this as ScanStatusResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScanStatusResponse&&(identical(other.running, _this.running) || other.running == _this.running)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.message, _this.message) || other.message == _this.message)&&const DeepCollectionEquality().equals(other.logs, _this.logs)&&(identical(other.filesDone, _this.filesDone) || other.filesDone == _this.filesDone)&&(identical(other.filesTotal, _this.filesTotal) || other.filesTotal == _this.filesTotal)&&(identical(other.result, _this.result) || other.result == _this.result));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,running,progress,message,const DeepCollectionEquality().hash(logs),filesDone,filesTotal,result);
+int get hashCode {
+  final _this = this as ScanStatusResponse;
+  return Object.hash(runtimeType,_this.running,_this.progress,_this.message,const DeepCollectionEquality().hash(_this.logs),_this.filesDone,_this.filesTotal,_this.result);
+}
 
 @override
 String toString() {
-  return 'ScanStatusResponse(running: $running, progress: $progress, message: $message, logs: $logs, filesDone: $filesDone, filesTotal: $filesTotal, result: $result)';
+  final _this = this as ScanStatusResponse;
+  return 'ScanStatusResponse(running: ${_this.running}, progress: ${_this.progress}, message: ${_this.message}, logs: ${_this.logs}, filesDone: ${_this.filesDone}, filesTotal: ${_this.filesTotal}, result: ${_this.result})';
 }
 
 
@@ -3506,7 +3596,7 @@ class _$ScanStatusResponseCopyWithImpl<$Res>
 /// Create a copy of ScanStatusResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? running = null,Object? progress = null,Object? message = null,Object? logs = null,Object? filesDone = freezed,Object? filesTotal = freezed,Object? result = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ScanStatusResponse(
 running: null == running ? _self.running : running // ignore: cast_nullable_to_non_nullable
 as bool,progress: null == progress ? _self.progress : progress // ignore: cast_nullable_to_non_nullable
 as double,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -3667,7 +3757,7 @@ return $default(_that.running,_that.progress,_that.message,_that.logs,_that.file
 @JsonSerializable()
 
 class _ScanStatusResponse implements ScanStatusResponse {
-  const _ScanStatusResponse({required this.running, required this.progress, required this.message, required final  List<String> logs, this.filesDone, this.filesTotal, this.result}): _logs = logs;
+  const _ScanStatusResponse({required this.running, required this.progress, required this.message, required  List<String> logs, this.filesDone, this.filesTotal, this.result}): _logs = logs;
   factory _ScanStatusResponse.fromJson(Map<String, dynamic> json) => _$ScanStatusResponseFromJson(json);
 
 @override final  bool running;
@@ -3697,16 +3787,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanStatusResponse&&(identical(other.running, running) || other.running == running)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.message, message) || other.message == message)&&const DeepCollectionEquality().equals(other._logs, _logs)&&(identical(other.filesDone, filesDone) || other.filesDone == filesDone)&&(identical(other.filesTotal, filesTotal) || other.filesTotal == filesTotal)&&(identical(other.result, result) || other.result == result));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScanStatusResponse&&(identical(other.running, running) || other.running == running)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.message, message) || other.message == message)&&const DeepCollectionEquality().equals(other.logs, _logs)&&(identical(other.filesDone, filesDone) || other.filesDone == filesDone)&&(identical(other.filesTotal, filesTotal) || other.filesTotal == filesTotal)&&(identical(other.result, result) || other.result == result));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,running,progress,message,const DeepCollectionEquality().hash(_logs),filesDone,filesTotal,result);
+int get hashCode {
+    return Object.hash(runtimeType,running,progress,message,const DeepCollectionEquality().hash(_logs),filesDone,filesTotal,result);
+}
 
 @override
 String toString() {
-  return 'ScanStatusResponse(running: $running, progress: $progress, message: $message, logs: $logs, filesDone: $filesDone, filesTotal: $filesTotal, result: $result)';
+    return 'ScanStatusResponse(running: $running, progress: $progress, message: $message, logs: $logs, filesDone: $filesDone, filesTotal: $filesTotal, result: $result)';
 }
 
 

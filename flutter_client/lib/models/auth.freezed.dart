@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'auth.dart';
@@ -9,13 +9,14 @@ part of 'auth.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$AuthStatus {
 
- bool get authenticated; bool get pending; bool get expired; bool get denied; String? get error; String? get reason; String? get expiresAt; String? get lastRefreshYmd;
+ bool get authenticated; bool get pending; bool get expired; bool get denied; String? get error; String? get reason;@JsonKey(fromJson: _stringOrNull) String? get expiresAt; String? get lastRefreshYmd;
 /// Create a copy of AuthStatus
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +29,21 @@ $AuthStatusCopyWith<AuthStatus> get copyWith => _$AuthStatusCopyWithImpl<AuthSta
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthStatus&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.expired, expired) || other.expired == expired)&&(identical(other.denied, denied) || other.denied == denied)&&(identical(other.error, error) || other.error == error)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.lastRefreshYmd, lastRefreshYmd) || other.lastRefreshYmd == lastRefreshYmd));
+  final _this = this as AuthStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AuthStatus&&(identical(other.authenticated, _this.authenticated) || other.authenticated == _this.authenticated)&&(identical(other.pending, _this.pending) || other.pending == _this.pending)&&(identical(other.expired, _this.expired) || other.expired == _this.expired)&&(identical(other.denied, _this.denied) || other.denied == _this.denied)&&(identical(other.error, _this.error) || other.error == _this.error)&&(identical(other.reason, _this.reason) || other.reason == _this.reason)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&(identical(other.lastRefreshYmd, _this.lastRefreshYmd) || other.lastRefreshYmd == _this.lastRefreshYmd));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authenticated,pending,expired,denied,error,reason,expiresAt,lastRefreshYmd);
+int get hashCode {
+  final _this = this as AuthStatus;
+  return Object.hash(runtimeType,_this.authenticated,_this.pending,_this.expired,_this.denied,_this.error,_this.reason,_this.expiresAt,_this.lastRefreshYmd);
+}
 
 @override
 String toString() {
-  return 'AuthStatus(authenticated: $authenticated, pending: $pending, expired: $expired, denied: $denied, error: $error, reason: $reason, expiresAt: $expiresAt, lastRefreshYmd: $lastRefreshYmd)';
+  final _this = this as AuthStatus;
+  return 'AuthStatus(authenticated: ${_this.authenticated}, pending: ${_this.pending}, expired: ${_this.expired}, denied: ${_this.denied}, error: ${_this.error}, reason: ${_this.reason}, expiresAt: ${_this.expiresAt}, lastRefreshYmd: ${_this.lastRefreshYmd})';
 }
 
 
@@ -48,7 +54,7 @@ abstract mixin class $AuthStatusCopyWith<$Res>  {
   factory $AuthStatusCopyWith(AuthStatus value, $Res Function(AuthStatus) _then) = _$AuthStatusCopyWithImpl;
 @useResult
 $Res call({
- bool authenticated, bool pending, bool expired, bool denied, String? error, String? reason, String? expiresAt, String? lastRefreshYmd
+ bool authenticated, bool pending, bool expired, bool denied, String? error, String? reason,@JsonKey(fromJson: _stringOrNull) String? expiresAt, String? lastRefreshYmd
 });
 
 
@@ -66,7 +72,7 @@ class _$AuthStatusCopyWithImpl<$Res>
 /// Create a copy of AuthStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? authenticated = null,Object? pending = null,Object? expired = null,Object? denied = null,Object? error = freezed,Object? reason = freezed,Object? expiresAt = freezed,Object? lastRefreshYmd = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(AuthStatus(
 authenticated: null == authenticated ? _self.authenticated : authenticated // ignore: cast_nullable_to_non_nullable
 as bool,pending: null == pending ? _self.pending : pending // ignore: cast_nullable_to_non_nullable
 as bool,expired: null == expired ? _self.expired : expired // ignore: cast_nullable_to_non_nullable
@@ -160,7 +166,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason,  String? expiresAt,  String? lastRefreshYmd)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason, @JsonKey(fromJson: _stringOrNull)  String? expiresAt,  String? lastRefreshYmd)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AuthStatus() when $default != null:
 return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_that.error,_that.reason,_that.expiresAt,_that.lastRefreshYmd);case _:
@@ -181,7 +187,7 @@ return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason,  String? expiresAt,  String? lastRefreshYmd)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason, @JsonKey(fromJson: _stringOrNull)  String? expiresAt,  String? lastRefreshYmd)  $default,) {final _that = this;
 switch (_that) {
 case _AuthStatus():
 return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_that.error,_that.reason,_that.expiresAt,_that.lastRefreshYmd);case _:
@@ -201,7 +207,7 @@ return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason,  String? expiresAt,  String? lastRefreshYmd)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool authenticated,  bool pending,  bool expired,  bool denied,  String? error,  String? reason, @JsonKey(fromJson: _stringOrNull)  String? expiresAt,  String? lastRefreshYmd)?  $default,) {final _that = this;
 switch (_that) {
 case _AuthStatus() when $default != null:
 return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_that.error,_that.reason,_that.expiresAt,_that.lastRefreshYmd);case _:
@@ -216,7 +222,7 @@ return $default(_that.authenticated,_that.pending,_that.expired,_that.denied,_th
 @JsonSerializable()
 
 class _AuthStatus implements AuthStatus {
-  const _AuthStatus({required this.authenticated, required this.pending, required this.expired, required this.denied, this.error, this.reason, this.expiresAt, this.lastRefreshYmd});
+  const _AuthStatus({required this.authenticated, required this.pending, required this.expired, required this.denied, this.error, this.reason, @JsonKey(fromJson: _stringOrNull) this.expiresAt, this.lastRefreshYmd});
   factory _AuthStatus.fromJson(Map<String, dynamic> json) => _$AuthStatusFromJson(json);
 
 @override final  bool authenticated;
@@ -225,7 +231,7 @@ class _AuthStatus implements AuthStatus {
 @override final  bool denied;
 @override final  String? error;
 @override final  String? reason;
-@override final  String? expiresAt;
+@override@JsonKey(fromJson: _stringOrNull) final  String? expiresAt;
 @override final  String? lastRefreshYmd;
 
 /// Create a copy of AuthStatus
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthStatus&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.expired, expired) || other.expired == expired)&&(identical(other.denied, denied) || other.denied == denied)&&(identical(other.error, error) || other.error == error)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.lastRefreshYmd, lastRefreshYmd) || other.lastRefreshYmd == lastRefreshYmd));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AuthStatus&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.pending, pending) || other.pending == pending)&&(identical(other.expired, expired) || other.expired == expired)&&(identical(other.denied, denied) || other.denied == denied)&&(identical(other.error, error) || other.error == error)&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&(identical(other.lastRefreshYmd, lastRefreshYmd) || other.lastRefreshYmd == lastRefreshYmd));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,authenticated,pending,expired,denied,error,reason,expiresAt,lastRefreshYmd);
+int get hashCode {
+    return Object.hash(runtimeType,authenticated,pending,expired,denied,error,reason,expiresAt,lastRefreshYmd);
+}
 
 @override
 String toString() {
-  return 'AuthStatus(authenticated: $authenticated, pending: $pending, expired: $expired, denied: $denied, error: $error, reason: $reason, expiresAt: $expiresAt, lastRefreshYmd: $lastRefreshYmd)';
+    return 'AuthStatus(authenticated: $authenticated, pending: $pending, expired: $expired, denied: $denied, error: $error, reason: $reason, expiresAt: $expiresAt, lastRefreshYmd: $lastRefreshYmd)';
 }
 
 
@@ -261,7 +269,7 @@ abstract mixin class _$AuthStatusCopyWith<$Res> implements $AuthStatusCopyWith<$
   factory _$AuthStatusCopyWith(_AuthStatus value, $Res Function(_AuthStatus) _then) = __$AuthStatusCopyWithImpl;
 @override @useResult
 $Res call({
- bool authenticated, bool pending, bool expired, bool denied, String? error, String? reason, String? expiresAt, String? lastRefreshYmd
+ bool authenticated, bool pending, bool expired, bool denied, String? error, String? reason,@JsonKey(fromJson: _stringOrNull) String? expiresAt, String? lastRefreshYmd
 });
 
 
@@ -312,16 +320,21 @@ $TraktAuthStartResponseCopyWith<TraktAuthStartResponse> get copyWith => _$TraktA
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraktAuthStartResponse&&(identical(other.deviceCode, deviceCode) || other.deviceCode == deviceCode)&&(identical(other.userCode, userCode) || other.userCode == userCode)&&(identical(other.verificationUrl, verificationUrl) || other.verificationUrl == verificationUrl)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.interval, interval) || other.interval == interval));
+  final _this = this as TraktAuthStartResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraktAuthStartResponse&&(identical(other.deviceCode, _this.deviceCode) || other.deviceCode == _this.deviceCode)&&(identical(other.userCode, _this.userCode) || other.userCode == _this.userCode)&&(identical(other.verificationUrl, _this.verificationUrl) || other.verificationUrl == _this.verificationUrl)&&(identical(other.expiresIn, _this.expiresIn) || other.expiresIn == _this.expiresIn)&&(identical(other.interval, _this.interval) || other.interval == _this.interval));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,deviceCode,userCode,verificationUrl,expiresIn,interval);
+int get hashCode {
+  final _this = this as TraktAuthStartResponse;
+  return Object.hash(runtimeType,_this.deviceCode,_this.userCode,_this.verificationUrl,_this.expiresIn,_this.interval);
+}
 
 @override
 String toString() {
-  return 'TraktAuthStartResponse(deviceCode: $deviceCode, userCode: $userCode, verificationUrl: $verificationUrl, expiresIn: $expiresIn, interval: $interval)';
+  final _this = this as TraktAuthStartResponse;
+  return 'TraktAuthStartResponse(deviceCode: ${_this.deviceCode}, userCode: ${_this.userCode}, verificationUrl: ${_this.verificationUrl}, expiresIn: ${_this.expiresIn}, interval: ${_this.interval})';
 }
 
 
@@ -350,7 +363,7 @@ class _$TraktAuthStartResponseCopyWithImpl<$Res>
 /// Create a copy of TraktAuthStartResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? deviceCode = null,Object? userCode = null,Object? verificationUrl = null,Object? expiresIn = null,Object? interval = null,}) {
-  return _then(_self.copyWith(
+  return _then(TraktAuthStartResponse(
 deviceCode: null == deviceCode ? _self.deviceCode : deviceCode // ignore: cast_nullable_to_non_nullable
 as String,userCode: null == userCode ? _self.userCode : userCode // ignore: cast_nullable_to_non_nullable
 as String,verificationUrl: null == verificationUrl ? _self.verificationUrl : verificationUrl // ignore: cast_nullable_to_non_nullable
@@ -519,16 +532,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraktAuthStartResponse&&(identical(other.deviceCode, deviceCode) || other.deviceCode == deviceCode)&&(identical(other.userCode, userCode) || other.userCode == userCode)&&(identical(other.verificationUrl, verificationUrl) || other.verificationUrl == verificationUrl)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.interval, interval) || other.interval == interval));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraktAuthStartResponse&&(identical(other.deviceCode, deviceCode) || other.deviceCode == deviceCode)&&(identical(other.userCode, userCode) || other.userCode == userCode)&&(identical(other.verificationUrl, verificationUrl) || other.verificationUrl == verificationUrl)&&(identical(other.expiresIn, expiresIn) || other.expiresIn == expiresIn)&&(identical(other.interval, interval) || other.interval == interval));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,deviceCode,userCode,verificationUrl,expiresIn,interval);
+int get hashCode {
+    return Object.hash(runtimeType,deviceCode,userCode,verificationUrl,expiresIn,interval);
+}
 
 @override
 String toString() {
-  return 'TraktAuthStartResponse(deviceCode: $deviceCode, userCode: $userCode, verificationUrl: $verificationUrl, expiresIn: $expiresIn, interval: $interval)';
+    return 'TraktAuthStartResponse(deviceCode: $deviceCode, userCode: $userCode, verificationUrl: $verificationUrl, expiresIn: $expiresIn, interval: $interval)';
 }
 
 
@@ -587,16 +602,21 @@ $TraktUserProfileCopyWith<TraktUserProfile> get copyWith => _$TraktUserProfileCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraktUserProfile&&(identical(other.username, username) || other.username == username)&&(identical(other.name, name) || other.name == name)&&(identical(other.private, private) || other.private == private)&&(identical(other.vip, vip) || other.vip == vip)&&(identical(other.about, about) || other.about == about)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+  final _this = this as TraktUserProfile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TraktUserProfile&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.private, _this.private) || other.private == _this.private)&&(identical(other.vip, _this.vip) || other.vip == _this.vip)&&(identical(other.about, _this.about) || other.about == _this.about)&&(identical(other.avatarUrl, _this.avatarUrl) || other.avatarUrl == _this.avatarUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,name,private,vip,about,avatarUrl);
+int get hashCode {
+  final _this = this as TraktUserProfile;
+  return Object.hash(runtimeType,_this.username,_this.name,_this.private,_this.vip,_this.about,_this.avatarUrl);
+}
 
 @override
 String toString() {
-  return 'TraktUserProfile(username: $username, name: $name, private: $private, vip: $vip, about: $about, avatarUrl: $avatarUrl)';
+  final _this = this as TraktUserProfile;
+  return 'TraktUserProfile(username: ${_this.username}, name: ${_this.name}, private: ${_this.private}, vip: ${_this.vip}, about: ${_this.about}, avatarUrl: ${_this.avatarUrl})';
 }
 
 
@@ -625,7 +645,7 @@ class _$TraktUserProfileCopyWithImpl<$Res>
 /// Create a copy of TraktUserProfile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? username = null,Object? name = null,Object? private = null,Object? vip = null,Object? about = freezed,Object? avatarUrl = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(TraktUserProfile(
 username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,private: null == private ? _self.private : private // ignore: cast_nullable_to_non_nullable
@@ -796,16 +816,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraktUserProfile&&(identical(other.username, username) || other.username == username)&&(identical(other.name, name) || other.name == name)&&(identical(other.private, private) || other.private == private)&&(identical(other.vip, vip) || other.vip == vip)&&(identical(other.about, about) || other.about == about)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _TraktUserProfile&&(identical(other.username, username) || other.username == username)&&(identical(other.name, name) || other.name == name)&&(identical(other.private, private) || other.private == private)&&(identical(other.vip, vip) || other.vip == vip)&&(identical(other.about, about) || other.about == about)&&(identical(other.avatarUrl, avatarUrl) || other.avatarUrl == avatarUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,username,name,private,vip,about,avatarUrl);
+int get hashCode {
+    return Object.hash(runtimeType,username,name,private,vip,about,avatarUrl);
+}
 
 @override
 String toString() {
-  return 'TraktUserProfile(username: $username, name: $name, private: $private, vip: $vip, about: $about, avatarUrl: $avatarUrl)';
+    return 'TraktUserProfile(username: $username, name: $name, private: $private, vip: $vip, about: $about, avatarUrl: $avatarUrl)';
 }
 
 
@@ -865,16 +887,21 @@ $ProviderStatusCopyWith<ProviderStatus> get copyWith => _$ProviderStatusCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProviderStatus&&(identical(other.status, status) || other.status == status)&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.apiKeyConfigured, apiKeyConfigured) || other.apiKeyConfigured == apiKeyConfigured)&&(identical(other.url, url) || other.url == url)&&(identical(other.error, error) || other.error == error));
+  final _this = this as ProviderStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProviderStatus&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.authenticated, _this.authenticated) || other.authenticated == _this.authenticated)&&(identical(other.apiKeyConfigured, _this.apiKeyConfigured) || other.apiKeyConfigured == _this.apiKeyConfigured)&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.error, _this.error) || other.error == _this.error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,authenticated,apiKeyConfigured,url,error);
+int get hashCode {
+  final _this = this as ProviderStatus;
+  return Object.hash(runtimeType,_this.status,_this.authenticated,_this.apiKeyConfigured,_this.url,_this.error);
+}
 
 @override
 String toString() {
-  return 'ProviderStatus(status: $status, authenticated: $authenticated, apiKeyConfigured: $apiKeyConfigured, url: $url, error: $error)';
+  final _this = this as ProviderStatus;
+  return 'ProviderStatus(status: ${_this.status}, authenticated: ${_this.authenticated}, apiKeyConfigured: ${_this.apiKeyConfigured}, url: ${_this.url}, error: ${_this.error})';
 }
 
 
@@ -903,7 +930,7 @@ class _$ProviderStatusCopyWithImpl<$Res>
 /// Create a copy of ProviderStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? authenticated = freezed,Object? apiKeyConfigured = freezed,Object? url = freezed,Object? error = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ProviderStatus(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,authenticated: freezed == authenticated ? _self.authenticated : authenticated // ignore: cast_nullable_to_non_nullable
 as bool?,apiKeyConfigured: freezed == apiKeyConfigured ? _self.apiKeyConfigured : apiKeyConfigured // ignore: cast_nullable_to_non_nullable
@@ -1072,16 +1099,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProviderStatus&&(identical(other.status, status) || other.status == status)&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.apiKeyConfigured, apiKeyConfigured) || other.apiKeyConfigured == apiKeyConfigured)&&(identical(other.url, url) || other.url == url)&&(identical(other.error, error) || other.error == error));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProviderStatus&&(identical(other.status, status) || other.status == status)&&(identical(other.authenticated, authenticated) || other.authenticated == authenticated)&&(identical(other.apiKeyConfigured, apiKeyConfigured) || other.apiKeyConfigured == apiKeyConfigured)&&(identical(other.url, url) || other.url == url)&&(identical(other.error, error) || other.error == error));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,authenticated,apiKeyConfigured,url,error);
+int get hashCode {
+    return Object.hash(runtimeType,status,authenticated,apiKeyConfigured,url,error);
+}
 
 @override
 String toString() {
-  return 'ProviderStatus(status: $status, authenticated: $authenticated, apiKeyConfigured: $apiKeyConfigured, url: $url, error: $error)';
+    return 'ProviderStatus(status: $status, authenticated: $authenticated, apiKeyConfigured: $apiKeyConfigured, url: $url, error: $error)';
 }
 
 
@@ -1140,16 +1169,21 @@ $ProvidersResponseCopyWith<ProvidersResponse> get copyWith => _$ProvidersRespons
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProvidersResponse&&(identical(other.tmdb, tmdb) || other.tmdb == tmdb)&&(identical(other.trakt, trakt) || other.trakt == trakt)&&(identical(other.realdebrid, realdebrid) || other.realdebrid == realdebrid)&&(identical(other.torrentApi, torrentApi) || other.torrentApi == torrentApi));
+  final _this = this as ProvidersResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProvidersResponse&&(identical(other.tmdb, _this.tmdb) || other.tmdb == _this.tmdb)&&(identical(other.trakt, _this.trakt) || other.trakt == _this.trakt)&&(identical(other.realdebrid, _this.realdebrid) || other.realdebrid == _this.realdebrid)&&(identical(other.torrentApi, _this.torrentApi) || other.torrentApi == _this.torrentApi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tmdb,trakt,realdebrid,torrentApi);
+int get hashCode {
+  final _this = this as ProvidersResponse;
+  return Object.hash(runtimeType,_this.tmdb,_this.trakt,_this.realdebrid,_this.torrentApi);
+}
 
 @override
 String toString() {
-  return 'ProvidersResponse(tmdb: $tmdb, trakt: $trakt, realdebrid: $realdebrid, torrentApi: $torrentApi)';
+  final _this = this as ProvidersResponse;
+  return 'ProvidersResponse(tmdb: ${_this.tmdb}, trakt: ${_this.trakt}, realdebrid: ${_this.realdebrid}, torrentApi: ${_this.torrentApi})';
 }
 
 
@@ -1178,7 +1212,7 @@ class _$ProvidersResponseCopyWithImpl<$Res>
 /// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? tmdb = null,Object? trakt = null,Object? realdebrid = null,Object? torrentApi = null,}) {
-  return _then(_self.copyWith(
+  return _then(ProvidersResponse(
 tmdb: null == tmdb ? _self.tmdb : tmdb // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,trakt: null == trakt ? _self.trakt : trakt // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,realdebrid: null == realdebrid ? _self.realdebrid : realdebrid // ignore: cast_nullable_to_non_nullable
@@ -1381,16 +1415,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProvidersResponse&&(identical(other.tmdb, tmdb) || other.tmdb == tmdb)&&(identical(other.trakt, trakt) || other.trakt == trakt)&&(identical(other.realdebrid, realdebrid) || other.realdebrid == realdebrid)&&(identical(other.torrentApi, torrentApi) || other.torrentApi == torrentApi));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProvidersResponse&&(identical(other.tmdb, tmdb) || other.tmdb == tmdb)&&(identical(other.trakt, trakt) || other.trakt == trakt)&&(identical(other.realdebrid, realdebrid) || other.realdebrid == realdebrid)&&(identical(other.torrentApi, torrentApi) || other.torrentApi == torrentApi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,tmdb,trakt,realdebrid,torrentApi);
+int get hashCode {
+    return Object.hash(runtimeType,tmdb,trakt,realdebrid,torrentApi);
+}
 
 @override
 String toString() {
-  return 'ProvidersResponse(tmdb: $tmdb, trakt: $trakt, realdebrid: $realdebrid, torrentApi: $torrentApi)';
+    return 'ProvidersResponse(tmdb: $tmdb, trakt: $trakt, realdebrid: $realdebrid, torrentApi: $torrentApi)';
 }
 
 
@@ -1484,16 +1520,21 @@ $SettingsResponseCopyWith<SettingsResponse> get copyWith => _$SettingsResponseCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsResponse&&const DeepCollectionEquality().equals(other.settings, settings));
+  final _this = this as SettingsResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsResponse&&const DeepCollectionEquality().equals(other.settings, _this.settings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(settings));
+int get hashCode {
+  final _this = this as SettingsResponse;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.settings));
+}
 
 @override
 String toString() {
-  return 'SettingsResponse(settings: $settings)';
+  final _this = this as SettingsResponse;
+  return 'SettingsResponse(settings: ${_this.settings})';
 }
 
 
@@ -1522,7 +1563,7 @@ class _$SettingsResponseCopyWithImpl<$Res>
 /// Create a copy of SettingsResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? settings = null,}) {
-  return _then(_self.copyWith(
+  return _then(SettingsResponse(
 settings: null == settings ? _self.settings : settings // ignore: cast_nullable_to_non_nullable
 as Map<String, String?>,
   ));
@@ -1665,7 +1706,7 @@ return $default(_that.settings);case _:
 @JsonSerializable()
 
 class _SettingsResponse implements SettingsResponse {
-  const _SettingsResponse({required final  Map<String, String?> settings}): _settings = settings;
+  const _SettingsResponse({required  Map<String, String?> settings}): _settings = settings;
   factory _SettingsResponse.fromJson(Map<String, dynamic> json) => _$SettingsResponseFromJson(json);
 
  final  Map<String, String?> _settings;
@@ -1689,16 +1730,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsResponse&&const DeepCollectionEquality().equals(other._settings, _settings));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsResponse&&const DeepCollectionEquality().equals(other.settings, _settings));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_settings));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_settings));
+}
 
 @override
 String toString() {
-  return 'SettingsResponse(settings: $settings)';
+    return 'SettingsResponse(settings: $settings)';
 }
 
 
@@ -1753,16 +1796,21 @@ $SettingsUpdateResponseCopyWith<SettingsUpdateResponse> get copyWith => _$Settin
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsUpdateResponse&&(identical(other.message, message) || other.message == message)&&(identical(other.key, key) || other.key == key));
+  final _this = this as SettingsUpdateResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsUpdateResponse&&(identical(other.message, _this.message) || other.message == _this.message)&&(identical(other.key, _this.key) || other.key == _this.key));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,message,key);
+int get hashCode {
+  final _this = this as SettingsUpdateResponse;
+  return Object.hash(runtimeType,_this.message,_this.key);
+}
 
 @override
 String toString() {
-  return 'SettingsUpdateResponse(message: $message, key: $key)';
+  final _this = this as SettingsUpdateResponse;
+  return 'SettingsUpdateResponse(message: ${_this.message}, key: ${_this.key})';
 }
 
 
@@ -1791,7 +1839,7 @@ class _$SettingsUpdateResponseCopyWithImpl<$Res>
 /// Create a copy of SettingsUpdateResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? message = null,Object? key = null,}) {
-  return _then(_self.copyWith(
+  return _then(SettingsUpdateResponse(
 message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,key: null == key ? _self.key : key // ignore: cast_nullable_to_non_nullable
 as String,
@@ -1954,16 +2002,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsUpdateResponse&&(identical(other.message, message) || other.message == message)&&(identical(other.key, key) || other.key == key));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SettingsUpdateResponse&&(identical(other.message, message) || other.message == message)&&(identical(other.key, key) || other.key == key));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,message,key);
+int get hashCode {
+    return Object.hash(runtimeType,message,key);
+}
 
 @override
 String toString() {
-  return 'SettingsUpdateResponse(message: $message, key: $key)';
+    return 'SettingsUpdateResponse(message: $message, key: $key)';
 }
 
 

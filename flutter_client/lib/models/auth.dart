@@ -12,13 +12,16 @@ abstract class AuthStatus with _$AuthStatus {
     required bool denied,
     String? error,
     String? reason,
-    String? expiresAt,
+    // Trakt sends an epoch-seconds int; keep it a string for display.
+    @JsonKey(fromJson: _stringOrNull) String? expiresAt,
     String? lastRefreshYmd,
   }) = _AuthStatus;
 
   factory AuthStatus.fromJson(Map<String, dynamic> json) =>
       _$AuthStatusFromJson(json);
 }
+
+String? _stringOrNull(Object? value) => value?.toString();
 
 @freezed
 abstract class TraktAuthStartResponse with _$TraktAuthStartResponse {

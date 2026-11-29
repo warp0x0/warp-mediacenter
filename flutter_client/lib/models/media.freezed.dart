@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'media.dart';
@@ -9,6 +9,7 @@ part of 'media.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $ImageAssetCopyWith<ImageAsset> get copyWith => _$ImageAssetCopyWithImpl<ImageAs
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageAsset&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.language, language) || other.language == language));
+  final _this = this as ImageAsset;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImageAsset&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.width, _this.width) || other.width == _this.width)&&(identical(other.height, _this.height) || other.height == _this.height)&&(identical(other.aspectRatio, _this.aspectRatio) || other.aspectRatio == _this.aspectRatio)&&(identical(other.language, _this.language) || other.language == _this.language));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,width,height,aspectRatio,language);
+int get hashCode {
+  final _this = this as ImageAsset;
+  return Object.hash(runtimeType,_this.url,_this.width,_this.height,_this.aspectRatio,_this.language);
+}
 
 @override
 String toString() {
-  return 'ImageAsset(url: $url, width: $width, height: $height, aspectRatio: $aspectRatio, language: $language)';
+  final _this = this as ImageAsset;
+  return 'ImageAsset(url: ${_this.url}, width: ${_this.width}, height: ${_this.height}, aspectRatio: ${_this.aspectRatio}, language: ${_this.language})';
 }
 
 
@@ -66,7 +72,7 @@ class _$ImageAssetCopyWithImpl<$Res>
 /// Create a copy of ImageAsset
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? width = freezed,Object? height = freezed,Object? aspectRatio = freezed,Object? language = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ImageAsset(
 url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,width: freezed == width ? _self.width : width // ignore: cast_nullable_to_non_nullable
 as int?,height: freezed == height ? _self.height : height // ignore: cast_nullable_to_non_nullable
@@ -235,16 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageAsset&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.language, language) || other.language == language));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImageAsset&&(identical(other.url, url) || other.url == url)&&(identical(other.width, width) || other.width == width)&&(identical(other.height, height) || other.height == height)&&(identical(other.aspectRatio, aspectRatio) || other.aspectRatio == aspectRatio)&&(identical(other.language, language) || other.language == language));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,width,height,aspectRatio,language);
+int get hashCode {
+    return Object.hash(runtimeType,url,width,height,aspectRatio,language);
+}
 
 @override
 String toString() {
-  return 'ImageAsset(url: $url, width: $width, height: $height, aspectRatio: $aspectRatio, language: $language)';
+    return 'ImageAsset(url: $url, width: $width, height: $height, aspectRatio: $aspectRatio, language: $language)';
 }
 
 
@@ -303,16 +311,21 @@ $GenreCopyWith<Genre> get copyWith => _$GenreCopyWithImpl<Genre>(this as Genre, 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Genre&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+  final _this = this as Genre;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Genre&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode {
+  final _this = this as Genre;
+  return Object.hash(runtimeType,_this.id,_this.name);
+}
 
 @override
 String toString() {
-  return 'Genre(id: $id, name: $name)';
+  final _this = this as Genre;
+  return 'Genre(id: ${_this.id}, name: ${_this.name})';
 }
 
 
@@ -341,7 +354,7 @@ class _$GenreCopyWithImpl<$Res>
 /// Create a copy of Genre
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,}) {
-  return _then(_self.copyWith(
+  return _then(Genre(
 id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,
@@ -504,16 +517,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Genre&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Genre&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name);
+int get hashCode {
+    return Object.hash(runtimeType,id,name);
+}
 
 @override
 String toString() {
-  return 'Genre(id: $id, name: $name)';
+    return 'Genre(id: $id, name: $name)';
 }
 
 
@@ -569,16 +584,21 @@ $MediaNestedCopyWith<MediaNested> get copyWith => _$MediaNestedCopyWithImpl<Medi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaNested&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.name, name) || other.name == name)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.genres, genres));
+  final _this = this as MediaNested;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaNested&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.posterPath, _this.posterPath) || other.posterPath == _this.posterPath)&&(identical(other.backdropPath, _this.backdropPath) || other.backdropPath == _this.backdropPath)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&const DeepCollectionEquality().equals(other.genres, _this.genres));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,name,year,overview,posterPath,backdropPath,rating,const DeepCollectionEquality().hash(genres));
+int get hashCode {
+  final _this = this as MediaNested;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.name,_this.year,_this.overview,_this.posterPath,_this.backdropPath,_this.rating,const DeepCollectionEquality().hash(_this.genres));
+}
 
 @override
 String toString() {
-  return 'MediaNested(id: $id, title: $title, name: $name, year: $year, overview: $overview, posterPath: $posterPath, backdropPath: $backdropPath, rating: $rating, genres: $genres)';
+  final _this = this as MediaNested;
+  return 'MediaNested(id: ${_this.id}, title: ${_this.title}, name: ${_this.name}, year: ${_this.year}, overview: ${_this.overview}, posterPath: ${_this.posterPath}, backdropPath: ${_this.backdropPath}, rating: ${_this.rating}, genres: ${_this.genres})';
 }
 
 
@@ -607,7 +627,7 @@ class _$MediaNestedCopyWithImpl<$Res>
 /// Create a copy of MediaNested
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? name = null,Object? year = freezed,Object? overview = freezed,Object? posterPath = freezed,Object? backdropPath = freezed,Object? rating = freezed,Object? genres = null,}) {
-  return _then(_self.copyWith(
+  return _then(MediaNested(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
@@ -758,7 +778,7 @@ return $default(_that.id,_that.title,_that.name,_that.year,_that.overview,_that.
 @JsonSerializable()
 
 class _MediaNested implements MediaNested {
-  const _MediaNested({required this.id, required this.title, required this.name, this.year, this.overview, this.posterPath, this.backdropPath, this.rating, final  List<Genre> genres = const []}): _genres = genres;
+  const _MediaNested({required this.id, required this.title, required this.name, this.year, this.overview, this.posterPath, this.backdropPath, this.rating,  List<Genre> genres = const []}): _genres = genres;
   factory _MediaNested.fromJson(Map<String, dynamic> json) => _$MediaNestedFromJson(json);
 
 @override final  String id;
@@ -790,16 +810,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaNested&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.name, name) || other.name == name)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other._genres, _genres));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaNested&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.name, name) || other.name == name)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.genres, _genres));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,name,year,overview,posterPath,backdropPath,rating,const DeepCollectionEquality().hash(_genres));
+int get hashCode {
+    return Object.hash(runtimeType,id,title,name,year,overview,posterPath,backdropPath,rating,const DeepCollectionEquality().hash(_genres));
+}
 
 @override
 String toString() {
-  return 'MediaNested(id: $id, title: $title, name: $name, year: $year, overview: $overview, posterPath: $posterPath, backdropPath: $backdropPath, rating: $rating, genres: $genres)';
+    return 'MediaNested(id: $id, title: $title, name: $name, year: $year, overview: $overview, posterPath: $posterPath, backdropPath: $backdropPath, rating: $rating, genres: $genres)';
 }
 
 
@@ -862,16 +884,21 @@ $MediaItemCopyWith<MediaItem> get copyWith => _$MediaItemCopyWithImpl<MediaItem>
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.type, type) || other.type == type)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.license, license) || other.license == license)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.genres, genres)&&(identical(other.originCountry, originCountry) || other.originCountry == originCountry)&&(identical(other.externalUrl, externalUrl) || other.externalUrl == externalUrl)&&const DeepCollectionEquality().equals(other.extra, extra)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.media, media) || other.media == media));
+  final _this = this as MediaItem;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaItem&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.sourceTag, _this.sourceTag) || other.sourceTag == _this.sourceTag)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.license, _this.license) || other.license == _this.license)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&const DeepCollectionEquality().equals(other.genres, _this.genres)&&(identical(other.originCountry, _this.originCountry) || other.originCountry == _this.originCountry)&&(identical(other.externalUrl, _this.externalUrl) || other.externalUrl == _this.externalUrl)&&const DeepCollectionEquality().equals(other.extra, _this.extra)&&(identical(other.posterPath, _this.posterPath) || other.posterPath == _this.posterPath)&&(identical(other.backdropPath, _this.backdropPath) || other.backdropPath == _this.backdropPath)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.traktId, _this.traktId) || other.traktId == _this.traktId)&&(identical(other.media, _this.media) || other.media == _this.media));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,type,sourceTag,year,overview,poster,license,rating,const DeepCollectionEquality().hash(genres),originCountry,externalUrl,const DeepCollectionEquality().hash(extra),posterPath,backdropPath,tmdbId,traktId,media);
+int get hashCode {
+  final _this = this as MediaItem;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.type,_this.sourceTag,_this.year,_this.overview,_this.poster,_this.license,_this.rating,const DeepCollectionEquality().hash(_this.genres),_this.originCountry,_this.externalUrl,const DeepCollectionEquality().hash(_this.extra),_this.posterPath,_this.backdropPath,_this.tmdbId,_this.traktId,_this.media);
+}
 
 @override
 String toString() {
-  return 'MediaItem(id: $id, title: $title, type: $type, sourceTag: $sourceTag, year: $year, overview: $overview, poster: $poster, license: $license, rating: $rating, genres: $genres, originCountry: $originCountry, externalUrl: $externalUrl, extra: $extra, posterPath: $posterPath, backdropPath: $backdropPath, tmdbId: $tmdbId, traktId: $traktId, media: $media)';
+  final _this = this as MediaItem;
+  return 'MediaItem(id: ${_this.id}, title: ${_this.title}, type: ${_this.type}, sourceTag: ${_this.sourceTag}, year: ${_this.year}, overview: ${_this.overview}, poster: ${_this.poster}, license: ${_this.license}, rating: ${_this.rating}, genres: ${_this.genres}, originCountry: ${_this.originCountry}, externalUrl: ${_this.externalUrl}, extra: ${_this.extra}, posterPath: ${_this.posterPath}, backdropPath: ${_this.backdropPath}, tmdbId: ${_this.tmdbId}, traktId: ${_this.traktId}, media: ${_this.media})';
 }
 
 
@@ -900,7 +927,7 @@ class _$MediaItemCopyWithImpl<$Res>
 /// Create a copy of MediaItem
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? type = null,Object? sourceTag = null,Object? year = freezed,Object? overview = freezed,Object? poster = freezed,Object? license = freezed,Object? rating = freezed,Object? genres = null,Object? originCountry = freezed,Object? externalUrl = freezed,Object? extra = null,Object? posterPath = freezed,Object? backdropPath = freezed,Object? tmdbId = freezed,Object? traktId = freezed,Object? media = null,}) {
-  return _then(_self.copyWith(
+  return _then(MediaItem(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
@@ -1081,7 +1108,7 @@ return $default(_that.id,_that.title,_that.type,_that.sourceTag,_that.year,_that
 @JsonSerializable()
 
 class _MediaItem implements MediaItem {
-  const _MediaItem({required this.id, required this.title, required this.type, required this.sourceTag, this.year, this.overview, this.poster, this.license, this.rating, final  List<String> genres = const [], this.originCountry, this.externalUrl, final  Map<String, dynamic> extra = const {}, this.posterPath, this.backdropPath, this.tmdbId, this.traktId, required this.media}): _genres = genres,_extra = extra;
+  const _MediaItem({required this.id, required this.title, required this.type, required this.sourceTag, this.year, this.overview, this.poster, this.license, this.rating,  List<String> genres = const [], this.originCountry, this.externalUrl,  Map<String, dynamic> extra = const {}, this.posterPath, this.backdropPath, this.tmdbId, this.traktId, required this.media}): _genres = genres,_extra = extra;
   factory _MediaItem.fromJson(Map<String, dynamic> json) => _$MediaItemFromJson(json);
 
 @override final  String id;
@@ -1128,16 +1155,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.type, type) || other.type == type)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.license, license) || other.license == license)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other._genres, _genres)&&(identical(other.originCountry, originCountry) || other.originCountry == originCountry)&&(identical(other.externalUrl, externalUrl) || other.externalUrl == externalUrl)&&const DeepCollectionEquality().equals(other._extra, _extra)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.media, media) || other.media == media));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaItem&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.type, type) || other.type == type)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag)&&(identical(other.year, year) || other.year == year)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.license, license) || other.license == license)&&(identical(other.rating, rating) || other.rating == rating)&&const DeepCollectionEquality().equals(other.genres, _genres)&&(identical(other.originCountry, originCountry) || other.originCountry == originCountry)&&(identical(other.externalUrl, externalUrl) || other.externalUrl == externalUrl)&&const DeepCollectionEquality().equals(other.extra, _extra)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.media, media) || other.media == media));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,type,sourceTag,year,overview,poster,license,rating,const DeepCollectionEquality().hash(_genres),originCountry,externalUrl,const DeepCollectionEquality().hash(_extra),posterPath,backdropPath,tmdbId,traktId,media);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,type,sourceTag,year,overview,poster,license,rating,const DeepCollectionEquality().hash(_genres),originCountry,externalUrl,const DeepCollectionEquality().hash(_extra),posterPath,backdropPath,tmdbId,traktId,media);
+}
 
 @override
 String toString() {
-  return 'MediaItem(id: $id, title: $title, type: $type, sourceTag: $sourceTag, year: $year, overview: $overview, poster: $poster, license: $license, rating: $rating, genres: $genres, originCountry: $originCountry, externalUrl: $externalUrl, extra: $extra, posterPath: $posterPath, backdropPath: $backdropPath, tmdbId: $tmdbId, traktId: $traktId, media: $media)';
+    return 'MediaItem(id: $id, title: $title, type: $type, sourceTag: $sourceTag, year: $year, overview: $overview, poster: $poster, license: $license, rating: $rating, genres: $genres, originCountry: $originCountry, externalUrl: $externalUrl, extra: $extra, posterPath: $posterPath, backdropPath: $backdropPath, tmdbId: $tmdbId, traktId: $traktId, media: $media)';
 }
 
 
@@ -1230,16 +1259,21 @@ $CastMemberCopyWith<CastMember> get copyWith => _$CastMemberCopyWithImpl<CastMem
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastMember&&const DeepCollectionEquality().equals(other.id, id)&&(identical(other.name, name) || other.name == name)&&(identical(other.character, character) || other.character == character)&&(identical(other.profilePath, profilePath) || other.profilePath == profilePath)&&(identical(other.profileImage, profileImage) || other.profileImage == profileImage)&&(identical(other.order, order) || other.order == order));
+  final _this = this as CastMember;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CastMember&&const DeepCollectionEquality().equals(other.id, _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.character, _this.character) || other.character == _this.character)&&(identical(other.profilePath, _this.profilePath) || other.profilePath == _this.profilePath)&&(identical(other.profileImage, _this.profileImage) || other.profileImage == _this.profileImage)&&(identical(other.order, _this.order) || other.order == _this.order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(id),name,character,profilePath,profileImage,order);
+int get hashCode {
+  final _this = this as CastMember;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.id),_this.name,_this.character,_this.profilePath,_this.profileImage,_this.order);
+}
 
 @override
 String toString() {
-  return 'CastMember(id: $id, name: $name, character: $character, profilePath: $profilePath, profileImage: $profileImage, order: $order)';
+  final _this = this as CastMember;
+  return 'CastMember(id: ${_this.id}, name: ${_this.name}, character: ${_this.character}, profilePath: ${_this.profilePath}, profileImage: ${_this.profileImage}, order: ${_this.order})';
 }
 
 
@@ -1268,7 +1302,7 @@ class _$CastMemberCopyWithImpl<$Res>
 /// Create a copy of CastMember
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = freezed,Object? name = null,Object? character = freezed,Object? profilePath = freezed,Object? profileImage = freezed,Object? order = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(CastMember(
 id: freezed == id ? _self.id : id ,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,character: freezed == character ? _self.character : character // ignore: cast_nullable_to_non_nullable
 as String?,profilePath: freezed == profilePath ? _self.profilePath : profilePath // ignore: cast_nullable_to_non_nullable
@@ -1450,16 +1484,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastMember&&const DeepCollectionEquality().equals(other.id, id)&&(identical(other.name, name) || other.name == name)&&(identical(other.character, character) || other.character == character)&&(identical(other.profilePath, profilePath) || other.profilePath == profilePath)&&(identical(other.profileImage, profileImage) || other.profileImage == profileImage)&&(identical(other.order, order) || other.order == order));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _CastMember&&const DeepCollectionEquality().equals(other.id, id)&&(identical(other.name, name) || other.name == name)&&(identical(other.character, character) || other.character == character)&&(identical(other.profilePath, profilePath) || other.profilePath == profilePath)&&(identical(other.profileImage, profileImage) || other.profileImage == profileImage)&&(identical(other.order, order) || other.order == order));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(id),name,character,profilePath,profileImage,order);
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(id),name,character,profilePath,profileImage,order);
+}
 
 @override
 String toString() {
-  return 'CastMember(id: $id, name: $name, character: $character, profilePath: $profilePath, profileImage: $profileImage, order: $order)';
+    return 'CastMember(id: $id, name: $name, character: $character, profilePath: $profilePath, profileImage: $profileImage, order: $order)';
 }
 
 
@@ -1530,16 +1566,21 @@ $TrailerCopyWith<Trailer> get copyWith => _$TrailerCopyWithImpl<Trailer>(this as
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Trailer&&(identical(other.url, url) || other.url == url)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.license, license) || other.license == license)&&const DeepCollectionEquality().equals(other.captions, captions)&&(identical(other.isDownload, isDownload) || other.isDownload == isDownload)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag));
+  final _this = this as Trailer;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Trailer&&(identical(other.url, _this.url) || other.url == _this.url)&&(identical(other.quality, _this.quality) || other.quality == _this.quality)&&(identical(other.mimeType, _this.mimeType) || other.mimeType == _this.mimeType)&&(identical(other.sizeBytes, _this.sizeBytes) || other.sizeBytes == _this.sizeBytes)&&(identical(other.license, _this.license) || other.license == _this.license)&&const DeepCollectionEquality().equals(other.captions, _this.captions)&&(identical(other.isDownload, _this.isDownload) || other.isDownload == _this.isDownload)&&(identical(other.sourceTag, _this.sourceTag) || other.sourceTag == _this.sourceTag));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,quality,mimeType,sizeBytes,license,const DeepCollectionEquality().hash(captions),isDownload,sourceTag);
+int get hashCode {
+  final _this = this as Trailer;
+  return Object.hash(runtimeType,_this.url,_this.quality,_this.mimeType,_this.sizeBytes,_this.license,const DeepCollectionEquality().hash(_this.captions),_this.isDownload,_this.sourceTag);
+}
 
 @override
 String toString() {
-  return 'Trailer(url: $url, quality: $quality, mimeType: $mimeType, sizeBytes: $sizeBytes, license: $license, captions: $captions, isDownload: $isDownload, sourceTag: $sourceTag)';
+  final _this = this as Trailer;
+  return 'Trailer(url: ${_this.url}, quality: ${_this.quality}, mimeType: ${_this.mimeType}, sizeBytes: ${_this.sizeBytes}, license: ${_this.license}, captions: ${_this.captions}, isDownload: ${_this.isDownload}, sourceTag: ${_this.sourceTag})';
 }
 
 
@@ -1568,7 +1609,7 @@ class _$TrailerCopyWithImpl<$Res>
 /// Create a copy of Trailer
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? url = null,Object? quality = freezed,Object? mimeType = freezed,Object? sizeBytes = freezed,Object? license = freezed,Object? captions = null,Object? isDownload = freezed,Object? sourceTag = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(Trailer(
 url: null == url ? _self.url : url // ignore: cast_nullable_to_non_nullable
 as String,quality: freezed == quality ? _self.quality : quality // ignore: cast_nullable_to_non_nullable
 as String?,mimeType: freezed == mimeType ? _self.mimeType : mimeType // ignore: cast_nullable_to_non_nullable
@@ -1718,7 +1759,7 @@ return $default(_that.url,_that.quality,_that.mimeType,_that.sizeBytes,_that.lic
 @JsonSerializable()
 
 class _Trailer implements Trailer {
-  const _Trailer({required this.url, this.quality, this.mimeType, this.sizeBytes, this.license, final  List<dynamic> captions = const [], this.isDownload, this.sourceTag}): _captions = captions;
+  const _Trailer({required this.url, this.quality, this.mimeType, this.sizeBytes, this.license,  List<dynamic> captions = const [], this.isDownload, this.sourceTag}): _captions = captions;
   factory _Trailer.fromJson(Map<String, dynamic> json) => _$TrailerFromJson(json);
 
 @override final  String url;
@@ -1749,16 +1790,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Trailer&&(identical(other.url, url) || other.url == url)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.license, license) || other.license == license)&&const DeepCollectionEquality().equals(other._captions, _captions)&&(identical(other.isDownload, isDownload) || other.isDownload == isDownload)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Trailer&&(identical(other.url, url) || other.url == url)&&(identical(other.quality, quality) || other.quality == quality)&&(identical(other.mimeType, mimeType) || other.mimeType == mimeType)&&(identical(other.sizeBytes, sizeBytes) || other.sizeBytes == sizeBytes)&&(identical(other.license, license) || other.license == license)&&const DeepCollectionEquality().equals(other.captions, _captions)&&(identical(other.isDownload, isDownload) || other.isDownload == isDownload)&&(identical(other.sourceTag, sourceTag) || other.sourceTag == sourceTag));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,url,quality,mimeType,sizeBytes,license,const DeepCollectionEquality().hash(_captions),isDownload,sourceTag);
+int get hashCode {
+    return Object.hash(runtimeType,url,quality,mimeType,sizeBytes,license,const DeepCollectionEquality().hash(_captions),isDownload,sourceTag);
+}
 
 @override
 String toString() {
-  return 'Trailer(url: $url, quality: $quality, mimeType: $mimeType, sizeBytes: $sizeBytes, license: $license, captions: $captions, isDownload: $isDownload, sourceTag: $sourceTag)';
+    return 'Trailer(url: $url, quality: $quality, mimeType: $mimeType, sizeBytes: $sizeBytes, license: $license, captions: $captions, isDownload: $isDownload, sourceTag: $sourceTag)';
 }
 
 

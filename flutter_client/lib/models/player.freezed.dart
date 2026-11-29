@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'player.dart';
@@ -9,6 +9,7 @@ part of 'player.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $PlayerStateCopyWith<PlayerState> get copyWith => _$PlayerStateCopyWithImpl<Play
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerState&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.isPlaying, isPlaying) || other.isPlaying == isPlaying)&&(identical(other.volume, volume) || other.volume == volume));
+  final _this = this as PlayerState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerState&&(identical(other.positionMs, _this.positionMs) || other.positionMs == _this.positionMs)&&(identical(other.durationMs, _this.durationMs) || other.durationMs == _this.durationMs)&&(identical(other.isPlaying, _this.isPlaying) || other.isPlaying == _this.isPlaying)&&(identical(other.volume, _this.volume) || other.volume == _this.volume));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,positionMs,durationMs,isPlaying,volume);
+int get hashCode {
+  final _this = this as PlayerState;
+  return Object.hash(runtimeType,_this.positionMs,_this.durationMs,_this.isPlaying,_this.volume);
+}
 
 @override
 String toString() {
-  return 'PlayerState(positionMs: $positionMs, durationMs: $durationMs, isPlaying: $isPlaying, volume: $volume)';
+  final _this = this as PlayerState;
+  return 'PlayerState(positionMs: ${_this.positionMs}, durationMs: ${_this.durationMs}, isPlaying: ${_this.isPlaying}, volume: ${_this.volume})';
 }
 
 
@@ -66,7 +72,7 @@ class _$PlayerStateCopyWithImpl<$Res>
 /// Create a copy of PlayerState
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? positionMs = null,Object? durationMs = null,Object? isPlaying = null,Object? volume = null,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerState(
 positionMs: null == positionMs ? _self.positionMs : positionMs // ignore: cast_nullable_to_non_nullable
 as int,durationMs: null == durationMs ? _self.durationMs : durationMs // ignore: cast_nullable_to_non_nullable
 as int,isPlaying: null == isPlaying ? _self.isPlaying : isPlaying // ignore: cast_nullable_to_non_nullable
@@ -233,16 +239,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerState&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.isPlaying, isPlaying) || other.isPlaying == isPlaying)&&(identical(other.volume, volume) || other.volume == volume));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerState&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.isPlaying, isPlaying) || other.isPlaying == isPlaying)&&(identical(other.volume, volume) || other.volume == volume));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,positionMs,durationMs,isPlaying,volume);
+int get hashCode {
+    return Object.hash(runtimeType,positionMs,durationMs,isPlaying,volume);
+}
 
 @override
 String toString() {
-  return 'PlayerState(positionMs: $positionMs, durationMs: $durationMs, isPlaying: $isPlaying, volume: $volume)';
+    return 'PlayerState(positionMs: $positionMs, durationMs: $durationMs, isPlaying: $isPlaying, volume: $volume)';
 }
 
 
@@ -300,16 +308,21 @@ $PlayerStatusCopyWith<PlayerStatus> get copyWith => _$PlayerStatusCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerStatus&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.source, source) || other.source == source)&&(identical(other.state, state) || other.state == state)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.rate, rate) || other.rate == rate)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.subtitlePath, subtitlePath) || other.subtitlePath == subtitlePath)&&(identical(other.audioTrackId, audioTrackId) || other.audioTrackId == audioTrackId)&&(identical(other.subtitleTrackId, subtitleTrackId) || other.subtitleTrackId == subtitleTrackId)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt));
+  final _this = this as PlayerStatus;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerStatus&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.positionMs, _this.positionMs) || other.positionMs == _this.positionMs)&&(identical(other.durationMs, _this.durationMs) || other.durationMs == _this.durationMs)&&(identical(other.volume, _this.volume) || other.volume == _this.volume)&&(identical(other.rate, _this.rate) || other.rate == _this.rate)&&(identical(other.isStream, _this.isStream) || other.isStream == _this.isStream)&&(identical(other.subtitlePath, _this.subtitlePath) || other.subtitlePath == _this.subtitlePath)&&(identical(other.audioTrackId, _this.audioTrackId) || other.audioTrackId == _this.audioTrackId)&&(identical(other.subtitleTrackId, _this.subtitleTrackId) || other.subtitleTrackId == _this.subtitleTrackId)&&(identical(other.startedAt, _this.startedAt) || other.startedAt == _this.startedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,playing,title,mediaKind,source,state,positionMs,durationMs,volume,rate,isStream,subtitlePath,audioTrackId,subtitleTrackId,startedAt);
+int get hashCode {
+  final _this = this as PlayerStatus;
+  return Object.hash(runtimeType,_this.playing,_this.title,_this.mediaKind,_this.source,_this.state,_this.positionMs,_this.durationMs,_this.volume,_this.rate,_this.isStream,_this.subtitlePath,_this.audioTrackId,_this.subtitleTrackId,_this.startedAt);
+}
 
 @override
 String toString() {
-  return 'PlayerStatus(playing: $playing, title: $title, mediaKind: $mediaKind, source: $source, state: $state, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, rate: $rate, isStream: $isStream, subtitlePath: $subtitlePath, audioTrackId: $audioTrackId, subtitleTrackId: $subtitleTrackId, startedAt: $startedAt)';
+  final _this = this as PlayerStatus;
+  return 'PlayerStatus(playing: ${_this.playing}, title: ${_this.title}, mediaKind: ${_this.mediaKind}, source: ${_this.source}, state: ${_this.state}, positionMs: ${_this.positionMs}, durationMs: ${_this.durationMs}, volume: ${_this.volume}, rate: ${_this.rate}, isStream: ${_this.isStream}, subtitlePath: ${_this.subtitlePath}, audioTrackId: ${_this.audioTrackId}, subtitleTrackId: ${_this.subtitleTrackId}, startedAt: ${_this.startedAt})';
 }
 
 
@@ -338,7 +351,7 @@ class _$PlayerStatusCopyWithImpl<$Res>
 /// Create a copy of PlayerStatus
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? playing = null,Object? title = freezed,Object? mediaKind = freezed,Object? source = freezed,Object? state = freezed,Object? positionMs = freezed,Object? durationMs = freezed,Object? volume = freezed,Object? rate = freezed,Object? isStream = freezed,Object? subtitlePath = freezed,Object? audioTrackId = freezed,Object? subtitleTrackId = freezed,Object? startedAt = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerStatus(
 playing: null == playing ? _self.playing : playing // ignore: cast_nullable_to_non_nullable
 as bool,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String?,mediaKind: freezed == mediaKind ? _self.mediaKind : mediaKind // ignore: cast_nullable_to_non_nullable
@@ -525,16 +538,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerStatus&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.source, source) || other.source == source)&&(identical(other.state, state) || other.state == state)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.rate, rate) || other.rate == rate)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.subtitlePath, subtitlePath) || other.subtitlePath == subtitlePath)&&(identical(other.audioTrackId, audioTrackId) || other.audioTrackId == audioTrackId)&&(identical(other.subtitleTrackId, subtitleTrackId) || other.subtitleTrackId == subtitleTrackId)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerStatus&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.source, source) || other.source == source)&&(identical(other.state, state) || other.state == state)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.rate, rate) || other.rate == rate)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.subtitlePath, subtitlePath) || other.subtitlePath == subtitlePath)&&(identical(other.audioTrackId, audioTrackId) || other.audioTrackId == audioTrackId)&&(identical(other.subtitleTrackId, subtitleTrackId) || other.subtitleTrackId == subtitleTrackId)&&(identical(other.startedAt, startedAt) || other.startedAt == startedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,playing,title,mediaKind,source,state,positionMs,durationMs,volume,rate,isStream,subtitlePath,audioTrackId,subtitleTrackId,startedAt);
+int get hashCode {
+    return Object.hash(runtimeType,playing,title,mediaKind,source,state,positionMs,durationMs,volume,rate,isStream,subtitlePath,audioTrackId,subtitleTrackId,startedAt);
+}
 
 @override
 String toString() {
-  return 'PlayerStatus(playing: $playing, title: $title, mediaKind: $mediaKind, source: $source, state: $state, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, rate: $rate, isStream: $isStream, subtitlePath: $subtitlePath, audioTrackId: $audioTrackId, subtitleTrackId: $subtitleTrackId, startedAt: $startedAt)';
+    return 'PlayerStatus(playing: $playing, title: $title, mediaKind: $mediaKind, source: $source, state: $state, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, rate: $rate, isStream: $isStream, subtitlePath: $subtitlePath, audioTrackId: $audioTrackId, subtitleTrackId: $subtitleTrackId, startedAt: $startedAt)';
 }
 
 
@@ -602,16 +617,21 @@ $PlayerPlayRequestCopyWith<PlayerPlayRequest> get copyWith => _$PlayerPlayReques
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerPlayRequest&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.mediaFolder, mediaFolder) || other.mediaFolder == mediaFolder)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.language, language) || other.language == language)&&(identical(other.startPaused, startPaused) || other.startPaused == startPaused)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.autoSubtitles, autoSubtitles) || other.autoSubtitles == autoSubtitles)&&(identical(other.resumeFromLastPosition, resumeFromLastPosition) || other.resumeFromLastPosition == resumeFromLastPosition)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&const DeepCollectionEquality().equals(other.mediaPayload, mediaPayload)&&const DeepCollectionEquality().equals(other.showPayload, showPayload)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType));
+  final _this = this as PlayerPlayRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerPlayRequest&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.mediaFolder, _this.mediaFolder) || other.mediaFolder == _this.mediaFolder)&&(identical(other.season, _this.season) || other.season == _this.season)&&(identical(other.episode, _this.episode) || other.episode == _this.episode)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.language, _this.language) || other.language == _this.language)&&(identical(other.startPaused, _this.startPaused) || other.startPaused == _this.startPaused)&&(identical(other.isStream, _this.isStream) || other.isStream == _this.isStream)&&(identical(other.autoSubtitles, _this.autoSubtitles) || other.autoSubtitles == _this.autoSubtitles)&&(identical(other.resumeFromLastPosition, _this.resumeFromLastPosition) || other.resumeFromLastPosition == _this.resumeFromLastPosition)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&const DeepCollectionEquality().equals(other.mediaPayload, _this.mediaPayload)&&const DeepCollectionEquality().equals(other.showPayload, _this.showPayload)&&(identical(other.sourceType, _this.sourceType) || other.sourceType == _this.sourceType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,source,sessionId,title,mediaKind,mediaFolder,season,episode,year,language,startPaused,isStream,autoSubtitles,resumeFromLastPosition,tmdbId,const DeepCollectionEquality().hash(mediaPayload),const DeepCollectionEquality().hash(showPayload),sourceType);
+int get hashCode {
+  final _this = this as PlayerPlayRequest;
+  return Object.hash(runtimeType,_this.source,_this.sessionId,_this.title,_this.mediaKind,_this.mediaFolder,_this.season,_this.episode,_this.year,_this.language,_this.startPaused,_this.isStream,_this.autoSubtitles,_this.resumeFromLastPosition,_this.tmdbId,const DeepCollectionEquality().hash(_this.mediaPayload),const DeepCollectionEquality().hash(_this.showPayload),_this.sourceType);
+}
 
 @override
 String toString() {
-  return 'PlayerPlayRequest(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, mediaFolder: $mediaFolder, season: $season, episode: $episode, year: $year, language: $language, startPaused: $startPaused, isStream: $isStream, autoSubtitles: $autoSubtitles, resumeFromLastPosition: $resumeFromLastPosition, tmdbId: $tmdbId, mediaPayload: $mediaPayload, showPayload: $showPayload, sourceType: $sourceType)';
+  final _this = this as PlayerPlayRequest;
+  return 'PlayerPlayRequest(source: ${_this.source}, sessionId: ${_this.sessionId}, title: ${_this.title}, mediaKind: ${_this.mediaKind}, mediaFolder: ${_this.mediaFolder}, season: ${_this.season}, episode: ${_this.episode}, year: ${_this.year}, language: ${_this.language}, startPaused: ${_this.startPaused}, isStream: ${_this.isStream}, autoSubtitles: ${_this.autoSubtitles}, resumeFromLastPosition: ${_this.resumeFromLastPosition}, tmdbId: ${_this.tmdbId}, mediaPayload: ${_this.mediaPayload}, showPayload: ${_this.showPayload}, sourceType: ${_this.sourceType})';
 }
 
 
@@ -640,7 +660,7 @@ class _$PlayerPlayRequestCopyWithImpl<$Res>
 /// Create a copy of PlayerPlayRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? source = null,Object? sessionId = freezed,Object? title = freezed,Object? mediaKind = freezed,Object? mediaFolder = freezed,Object? season = freezed,Object? episode = freezed,Object? year = freezed,Object? language = freezed,Object? startPaused = freezed,Object? isStream = freezed,Object? autoSubtitles = freezed,Object? resumeFromLastPosition = freezed,Object? tmdbId = freezed,Object? mediaPayload = freezed,Object? showPayload = freezed,Object? sourceType = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerPlayRequest(
 source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as String,sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -831,16 +851,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerPlayRequest&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.mediaFolder, mediaFolder) || other.mediaFolder == mediaFolder)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.language, language) || other.language == language)&&(identical(other.startPaused, startPaused) || other.startPaused == startPaused)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.autoSubtitles, autoSubtitles) || other.autoSubtitles == autoSubtitles)&&(identical(other.resumeFromLastPosition, resumeFromLastPosition) || other.resumeFromLastPosition == resumeFromLastPosition)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&const DeepCollectionEquality().equals(other.mediaPayload, mediaPayload)&&const DeepCollectionEquality().equals(other.showPayload, showPayload)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerPlayRequest&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.mediaFolder, mediaFolder) || other.mediaFolder == mediaFolder)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.year, year) || other.year == year)&&(identical(other.language, language) || other.language == language)&&(identical(other.startPaused, startPaused) || other.startPaused == startPaused)&&(identical(other.isStream, isStream) || other.isStream == isStream)&&(identical(other.autoSubtitles, autoSubtitles) || other.autoSubtitles == autoSubtitles)&&(identical(other.resumeFromLastPosition, resumeFromLastPosition) || other.resumeFromLastPosition == resumeFromLastPosition)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&const DeepCollectionEquality().equals(other.mediaPayload, mediaPayload)&&const DeepCollectionEquality().equals(other.showPayload, showPayload)&&(identical(other.sourceType, sourceType) || other.sourceType == sourceType));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,source,sessionId,title,mediaKind,mediaFolder,season,episode,year,language,startPaused,isStream,autoSubtitles,resumeFromLastPosition,tmdbId,const DeepCollectionEquality().hash(mediaPayload),const DeepCollectionEquality().hash(showPayload),sourceType);
+int get hashCode {
+    return Object.hash(runtimeType,source,sessionId,title,mediaKind,mediaFolder,season,episode,year,language,startPaused,isStream,autoSubtitles,resumeFromLastPosition,tmdbId,const DeepCollectionEquality().hash(mediaPayload),const DeepCollectionEquality().hash(showPayload),sourceType);
+}
 
 @override
 String toString() {
-  return 'PlayerPlayRequest(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, mediaFolder: $mediaFolder, season: $season, episode: $episode, year: $year, language: $language, startPaused: $startPaused, isStream: $isStream, autoSubtitles: $autoSubtitles, resumeFromLastPosition: $resumeFromLastPosition, tmdbId: $tmdbId, mediaPayload: $mediaPayload, showPayload: $showPayload, sourceType: $sourceType)';
+    return 'PlayerPlayRequest(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, mediaFolder: $mediaFolder, season: $season, episode: $episode, year: $year, language: $language, startPaused: $startPaused, isStream: $isStream, autoSubtitles: $autoSubtitles, resumeFromLastPosition: $resumeFromLastPosition, tmdbId: $tmdbId, mediaPayload: $mediaPayload, showPayload: $showPayload, sourceType: $sourceType)';
 }
 
 
@@ -909,16 +931,21 @@ $PlayerPlayResponseCopyWith<PlayerPlayResponse> get copyWith => _$PlayerPlayResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerPlayResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.title, title) || other.title == title)&&(identical(other.playerMode, playerMode) || other.playerMode == playerMode));
+  final _this = this as PlayerPlayResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerPlayResponse&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.playerMode, _this.playerMode) || other.playerMode == _this.playerMode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,title,playerMode);
+int get hashCode {
+  final _this = this as PlayerPlayResponse;
+  return Object.hash(runtimeType,_this.status,_this.title,_this.playerMode);
+}
 
 @override
 String toString() {
-  return 'PlayerPlayResponse(status: $status, title: $title, playerMode: $playerMode)';
+  final _this = this as PlayerPlayResponse;
+  return 'PlayerPlayResponse(status: ${_this.status}, title: ${_this.title}, playerMode: ${_this.playerMode})';
 }
 
 
@@ -947,7 +974,7 @@ class _$PlayerPlayResponseCopyWithImpl<$Res>
 /// Create a copy of PlayerPlayResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? title = null,Object? playerMode = null,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerPlayResponse(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,playerMode: null == playerMode ? _self.playerMode : playerMode // ignore: cast_nullable_to_non_nullable
@@ -1112,16 +1139,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerPlayResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.title, title) || other.title == title)&&(identical(other.playerMode, playerMode) || other.playerMode == playerMode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerPlayResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.title, title) || other.title == title)&&(identical(other.playerMode, playerMode) || other.playerMode == playerMode));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,title,playerMode);
+int get hashCode {
+    return Object.hash(runtimeType,status,title,playerMode);
+}
 
 @override
 String toString() {
-  return 'PlayerPlayResponse(status: $status, title: $title, playerMode: $playerMode)';
+    return 'PlayerPlayResponse(status: $status, title: $title, playerMode: $playerMode)';
 }
 
 
@@ -1178,16 +1207,21 @@ $NativePlayerCommandResponseCopyWith<NativePlayerCommandResponse> get copyWith =
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NativePlayerCommandResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.state, state) || other.state == state)&&(identical(other.message, message) || other.message == message));
+  final _this = this as NativePlayerCommandResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NativePlayerCommandResponse&&(identical(other.ok, _this.ok) || other.ok == _this.ok)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.message, _this.message) || other.message == _this.message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ok,state,message);
+int get hashCode {
+  final _this = this as NativePlayerCommandResponse;
+  return Object.hash(runtimeType,_this.ok,_this.state,_this.message);
+}
 
 @override
 String toString() {
-  return 'NativePlayerCommandResponse(ok: $ok, state: $state, message: $message)';
+  final _this = this as NativePlayerCommandResponse;
+  return 'NativePlayerCommandResponse(ok: ${_this.ok}, state: ${_this.state}, message: ${_this.message})';
 }
 
 
@@ -1216,7 +1250,7 @@ class _$NativePlayerCommandResponseCopyWithImpl<$Res>
 /// Create a copy of NativePlayerCommandResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ok = null,Object? state = null,Object? message = null,}) {
-  return _then(_self.copyWith(
+  return _then(NativePlayerCommandResponse(
 ok: null == ok ? _self.ok : ok // ignore: cast_nullable_to_non_nullable
 as bool,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -1381,16 +1415,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NativePlayerCommandResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.state, state) || other.state == state)&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NativePlayerCommandResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.state, state) || other.state == state)&&(identical(other.message, message) || other.message == message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ok,state,message);
+int get hashCode {
+    return Object.hash(runtimeType,ok,state,message);
+}
 
 @override
 String toString() {
-  return 'NativePlayerCommandResponse(ok: $ok, state: $state, message: $message)';
+    return 'NativePlayerCommandResponse(ok: $ok, state: $state, message: $message)';
 }
 
 
@@ -1447,16 +1483,21 @@ $NativePlayerStatusResponseCopyWith<NativePlayerStatusResponse> get copyWith => 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is NativePlayerStatusResponse&&(identical(other.available, available) || other.available == available)&&(identical(other.state, state) || other.state == state)&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.source, source) || other.source == source)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+  final _this = this as NativePlayerStatusResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is NativePlayerStatusResponse&&(identical(other.available, _this.available) || other.available == _this.available)&&(identical(other.state, _this.state) || other.state == _this.state)&&(identical(other.playing, _this.playing) || other.playing == _this.playing)&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.positionMs, _this.positionMs) || other.positionMs == _this.positionMs)&&(identical(other.durationMs, _this.durationMs) || other.durationMs == _this.durationMs)&&(identical(other.volume, _this.volume) || other.volume == _this.volume)&&(identical(other.updatedAtMs, _this.updatedAtMs) || other.updatedAtMs == _this.updatedAtMs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,available,state,playing,source,title,mediaKind,sessionId,positionMs,durationMs,volume,updatedAtMs);
+int get hashCode {
+  final _this = this as NativePlayerStatusResponse;
+  return Object.hash(runtimeType,_this.available,_this.state,_this.playing,_this.source,_this.title,_this.mediaKind,_this.sessionId,_this.positionMs,_this.durationMs,_this.volume,_this.updatedAtMs);
+}
 
 @override
 String toString() {
-  return 'NativePlayerStatusResponse(available: $available, state: $state, playing: $playing, source: $source, title: $title, mediaKind: $mediaKind, sessionId: $sessionId, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, updatedAtMs: $updatedAtMs)';
+  final _this = this as NativePlayerStatusResponse;
+  return 'NativePlayerStatusResponse(available: ${_this.available}, state: ${_this.state}, playing: ${_this.playing}, source: ${_this.source}, title: ${_this.title}, mediaKind: ${_this.mediaKind}, sessionId: ${_this.sessionId}, positionMs: ${_this.positionMs}, durationMs: ${_this.durationMs}, volume: ${_this.volume}, updatedAtMs: ${_this.updatedAtMs})';
 }
 
 
@@ -1485,7 +1526,7 @@ class _$NativePlayerStatusResponseCopyWithImpl<$Res>
 /// Create a copy of NativePlayerStatusResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? available = null,Object? state = null,Object? playing = null,Object? source = freezed,Object? title = freezed,Object? mediaKind = freezed,Object? sessionId = freezed,Object? positionMs = null,Object? durationMs = null,Object? volume = null,Object? updatedAtMs = null,}) {
-  return _then(_self.copyWith(
+  return _then(NativePlayerStatusResponse(
 available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
 as bool,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as String,playing: null == playing ? _self.playing : playing // ignore: cast_nullable_to_non_nullable
@@ -1666,16 +1707,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _NativePlayerStatusResponse&&(identical(other.available, available) || other.available == available)&&(identical(other.state, state) || other.state == state)&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.source, source) || other.source == source)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _NativePlayerStatusResponse&&(identical(other.available, available) || other.available == available)&&(identical(other.state, state) || other.state == state)&&(identical(other.playing, playing) || other.playing == playing)&&(identical(other.source, source) || other.source == source)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.positionMs, positionMs) || other.positionMs == positionMs)&&(identical(other.durationMs, durationMs) || other.durationMs == durationMs)&&(identical(other.volume, volume) || other.volume == volume)&&(identical(other.updatedAtMs, updatedAtMs) || other.updatedAtMs == updatedAtMs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,available,state,playing,source,title,mediaKind,sessionId,positionMs,durationMs,volume,updatedAtMs);
+int get hashCode {
+    return Object.hash(runtimeType,available,state,playing,source,title,mediaKind,sessionId,positionMs,durationMs,volume,updatedAtMs);
+}
 
 @override
 String toString() {
-  return 'NativePlayerStatusResponse(available: $available, state: $state, playing: $playing, source: $source, title: $title, mediaKind: $mediaKind, sessionId: $sessionId, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, updatedAtMs: $updatedAtMs)';
+    return 'NativePlayerStatusResponse(available: $available, state: $state, playing: $playing, source: $source, title: $title, mediaKind: $mediaKind, sessionId: $sessionId, positionMs: $positionMs, durationMs: $durationMs, volume: $volume, updatedAtMs: $updatedAtMs)';
 }
 
 
@@ -1740,16 +1783,21 @@ $PendingPlaybackCopyWith<PendingPlayback> get copyWith => _$PendingPlaybackCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PendingPlayback&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.year, year) || other.year == year)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.resumePercent, resumePercent) || other.resumePercent == resumePercent));
+  final _this = this as PendingPlayback;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PendingPlayback&&(identical(other.source, _this.source) || other.source == _this.source)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.mediaKind, _this.mediaKind) || other.mediaKind == _this.mediaKind)&&(identical(other.tmdbId, _this.tmdbId) || other.tmdbId == _this.tmdbId)&&(identical(other.imdbId, _this.imdbId) || other.imdbId == _this.imdbId)&&(identical(other.traktId, _this.traktId) || other.traktId == _this.traktId)&&(identical(other.year, _this.year) || other.year == _this.year)&&(identical(other.season, _this.season) || other.season == _this.season)&&(identical(other.episode, _this.episode) || other.episode == _this.episode)&&(identical(other.resumePercent, _this.resumePercent) || other.resumePercent == _this.resumePercent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,source,sessionId,title,mediaKind,tmdbId,imdbId,traktId,year,season,episode,resumePercent);
+int get hashCode {
+  final _this = this as PendingPlayback;
+  return Object.hash(runtimeType,_this.source,_this.sessionId,_this.title,_this.mediaKind,_this.tmdbId,_this.imdbId,_this.traktId,_this.year,_this.season,_this.episode,_this.resumePercent);
+}
 
 @override
 String toString() {
-  return 'PendingPlayback(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, tmdbId: $tmdbId, imdbId: $imdbId, traktId: $traktId, year: $year, season: $season, episode: $episode, resumePercent: $resumePercent)';
+  final _this = this as PendingPlayback;
+  return 'PendingPlayback(source: ${_this.source}, sessionId: ${_this.sessionId}, title: ${_this.title}, mediaKind: ${_this.mediaKind}, tmdbId: ${_this.tmdbId}, imdbId: ${_this.imdbId}, traktId: ${_this.traktId}, year: ${_this.year}, season: ${_this.season}, episode: ${_this.episode}, resumePercent: ${_this.resumePercent})';
 }
 
 
@@ -1778,7 +1826,7 @@ class _$PendingPlaybackCopyWithImpl<$Res>
 /// Create a copy of PendingPlayback
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? source = null,Object? sessionId = freezed,Object? title = freezed,Object? mediaKind = freezed,Object? tmdbId = freezed,Object? imdbId = freezed,Object? traktId = freezed,Object? year = freezed,Object? season = freezed,Object? episode = freezed,Object? resumePercent = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PendingPlayback(
 source: null == source ? _self.source : source // ignore: cast_nullable_to_non_nullable
 as String,sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -1959,16 +2007,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PendingPlayback&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.year, year) || other.year == year)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.resumePercent, resumePercent) || other.resumePercent == resumePercent));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PendingPlayback&&(identical(other.source, source) || other.source == source)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.title, title) || other.title == title)&&(identical(other.mediaKind, mediaKind) || other.mediaKind == mediaKind)&&(identical(other.tmdbId, tmdbId) || other.tmdbId == tmdbId)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.traktId, traktId) || other.traktId == traktId)&&(identical(other.year, year) || other.year == year)&&(identical(other.season, season) || other.season == season)&&(identical(other.episode, episode) || other.episode == episode)&&(identical(other.resumePercent, resumePercent) || other.resumePercent == resumePercent));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,source,sessionId,title,mediaKind,tmdbId,imdbId,traktId,year,season,episode,resumePercent);
+int get hashCode {
+    return Object.hash(runtimeType,source,sessionId,title,mediaKind,tmdbId,imdbId,traktId,year,season,episode,resumePercent);
+}
 
 @override
 String toString() {
-  return 'PendingPlayback(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, tmdbId: $tmdbId, imdbId: $imdbId, traktId: $traktId, year: $year, season: $season, episode: $episode, resumePercent: $resumePercent)';
+    return 'PendingPlayback(source: $source, sessionId: $sessionId, title: $title, mediaKind: $mediaKind, tmdbId: $tmdbId, imdbId: $imdbId, traktId: $traktId, year: $year, season: $season, episode: $episode, resumePercent: $resumePercent)';
 }
 
 
@@ -2033,16 +2083,21 @@ $PlayerScrobbleRequestCopyWith<PlayerScrobbleRequest> get copyWith => _$PlayerSc
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerScrobbleRequest&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&const DeepCollectionEquality().equals(other.media, media)&&const DeepCollectionEquality().equals(other.show, show)&&(identical(other.progress, progress) || other.progress == progress));
+  final _this = this as PlayerScrobbleRequest;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerScrobbleRequest&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.mediaType, _this.mediaType) || other.mediaType == _this.mediaType)&&const DeepCollectionEquality().equals(other.media, _this.media)&&const DeepCollectionEquality().equals(other.show, _this.show)&&(identical(other.progress, _this.progress) || other.progress == _this.progress));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sessionId,mediaType,const DeepCollectionEquality().hash(media),const DeepCollectionEquality().hash(show),progress);
+int get hashCode {
+  final _this = this as PlayerScrobbleRequest;
+  return Object.hash(runtimeType,_this.sessionId,_this.mediaType,const DeepCollectionEquality().hash(_this.media),const DeepCollectionEquality().hash(_this.show),_this.progress);
+}
 
 @override
 String toString() {
-  return 'PlayerScrobbleRequest(sessionId: $sessionId, mediaType: $mediaType, media: $media, show: $show, progress: $progress)';
+  final _this = this as PlayerScrobbleRequest;
+  return 'PlayerScrobbleRequest(sessionId: ${_this.sessionId}, mediaType: ${_this.mediaType}, media: ${_this.media}, show: ${_this.show}, progress: ${_this.progress})';
 }
 
 
@@ -2071,7 +2126,7 @@ class _$PlayerScrobbleRequestCopyWithImpl<$Res>
 /// Create a copy of PlayerScrobbleRequest
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? sessionId = freezed,Object? mediaType = null,Object? media = null,Object? show = freezed,Object? progress = null,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerScrobbleRequest(
 sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
 as String?,mediaType: null == mediaType ? _self.mediaType : mediaType // ignore: cast_nullable_to_non_nullable
 as String,media: null == media ? _self.media : media // ignore: cast_nullable_to_non_nullable
@@ -2218,7 +2273,7 @@ return $default(_that.sessionId,_that.mediaType,_that.media,_that.show,_that.pro
 @JsonSerializable()
 
 class _PlayerScrobbleRequest implements PlayerScrobbleRequest {
-  const _PlayerScrobbleRequest({this.sessionId, required this.mediaType, required final  Map<String, dynamic> media, final  Map<String, dynamic>? show, required this.progress}): _media = media,_show = show;
+  const _PlayerScrobbleRequest({this.sessionId, required this.mediaType, required  Map<String, dynamic> media,  Map<String, dynamic>? show, required this.progress}): _media = media,_show = show;
   factory _PlayerScrobbleRequest.fromJson(Map<String, dynamic> json) => _$PlayerScrobbleRequestFromJson(json);
 
 @override final  String? sessionId;
@@ -2254,16 +2309,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerScrobbleRequest&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&const DeepCollectionEquality().equals(other._media, _media)&&const DeepCollectionEquality().equals(other._show, _show)&&(identical(other.progress, progress) || other.progress == progress));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerScrobbleRequest&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&const DeepCollectionEquality().equals(other.media, _media)&&const DeepCollectionEquality().equals(other.show, _show)&&(identical(other.progress, progress) || other.progress == progress));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,sessionId,mediaType,const DeepCollectionEquality().hash(_media),const DeepCollectionEquality().hash(_show),progress);
+int get hashCode {
+    return Object.hash(runtimeType,sessionId,mediaType,const DeepCollectionEquality().hash(_media),const DeepCollectionEquality().hash(_show),progress);
+}
 
 @override
 String toString() {
-  return 'PlayerScrobbleRequest(sessionId: $sessionId, mediaType: $mediaType, media: $media, show: $show, progress: $progress)';
+    return 'PlayerScrobbleRequest(sessionId: $sessionId, mediaType: $mediaType, media: $media, show: $show, progress: $progress)';
 }
 
 
@@ -2322,16 +2379,21 @@ $PlayerScrobbleResponseCopyWith<PlayerScrobbleResponse> get copyWith => _$Player
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerScrobbleResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.conflict, conflict) || other.conflict == conflict)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.action, action) || other.action == action)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.watchedAt, watchedAt) || other.watchedAt == watchedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&const DeepCollectionEquality().equals(other.response, response));
+  final _this = this as PlayerScrobbleResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerScrobbleResponse&&(identical(other.ok, _this.ok) || other.ok == _this.ok)&&(identical(other.conflict, _this.conflict) || other.conflict == _this.conflict)&&(identical(other.sessionId, _this.sessionId) || other.sessionId == _this.sessionId)&&(identical(other.action, _this.action) || other.action == _this.action)&&(identical(other.mediaType, _this.mediaType) || other.mediaType == _this.mediaType)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.watchedAt, _this.watchedAt) || other.watchedAt == _this.watchedAt)&&(identical(other.expiresAt, _this.expiresAt) || other.expiresAt == _this.expiresAt)&&const DeepCollectionEquality().equals(other.response, _this.response));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ok,conflict,sessionId,action,mediaType,progress,watchedAt,expiresAt,const DeepCollectionEquality().hash(response));
+int get hashCode {
+  final _this = this as PlayerScrobbleResponse;
+  return Object.hash(runtimeType,_this.ok,_this.conflict,_this.sessionId,_this.action,_this.mediaType,_this.progress,_this.watchedAt,_this.expiresAt,const DeepCollectionEquality().hash(_this.response));
+}
 
 @override
 String toString() {
-  return 'PlayerScrobbleResponse(ok: $ok, conflict: $conflict, sessionId: $sessionId, action: $action, mediaType: $mediaType, progress: $progress, watchedAt: $watchedAt, expiresAt: $expiresAt, response: $response)';
+  final _this = this as PlayerScrobbleResponse;
+  return 'PlayerScrobbleResponse(ok: ${_this.ok}, conflict: ${_this.conflict}, sessionId: ${_this.sessionId}, action: ${_this.action}, mediaType: ${_this.mediaType}, progress: ${_this.progress}, watchedAt: ${_this.watchedAt}, expiresAt: ${_this.expiresAt}, response: ${_this.response})';
 }
 
 
@@ -2360,7 +2422,7 @@ class _$PlayerScrobbleResponseCopyWithImpl<$Res>
 /// Create a copy of PlayerScrobbleResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? ok = null,Object? conflict = null,Object? sessionId = freezed,Object? action = null,Object? mediaType = null,Object? progress = null,Object? watchedAt = freezed,Object? expiresAt = freezed,Object? response = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(PlayerScrobbleResponse(
 ok: null == ok ? _self.ok : ok // ignore: cast_nullable_to_non_nullable
 as bool,conflict: null == conflict ? _self.conflict : conflict // ignore: cast_nullable_to_non_nullable
 as bool,sessionId: freezed == sessionId ? _self.sessionId : sessionId // ignore: cast_nullable_to_non_nullable
@@ -2511,7 +2573,7 @@ return $default(_that.ok,_that.conflict,_that.sessionId,_that.action,_that.media
 @JsonSerializable()
 
 class _PlayerScrobbleResponse implements PlayerScrobbleResponse {
-  const _PlayerScrobbleResponse({required this.ok, required this.conflict, this.sessionId, required this.action, required this.mediaType, required this.progress, this.watchedAt, this.expiresAt, final  Map<String, dynamic>? response}): _response = response;
+  const _PlayerScrobbleResponse({required this.ok, required this.conflict, this.sessionId, required this.action, required this.mediaType, required this.progress, this.watchedAt, this.expiresAt,  Map<String, dynamic>? response}): _response = response;
   factory _PlayerScrobbleResponse.fromJson(Map<String, dynamic> json) => _$PlayerScrobbleResponseFromJson(json);
 
 @override final  bool ok;
@@ -2545,16 +2607,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerScrobbleResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.conflict, conflict) || other.conflict == conflict)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.action, action) || other.action == action)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.watchedAt, watchedAt) || other.watchedAt == watchedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&const DeepCollectionEquality().equals(other._response, _response));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerScrobbleResponse&&(identical(other.ok, ok) || other.ok == ok)&&(identical(other.conflict, conflict) || other.conflict == conflict)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.action, action) || other.action == action)&&(identical(other.mediaType, mediaType) || other.mediaType == mediaType)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.watchedAt, watchedAt) || other.watchedAt == watchedAt)&&(identical(other.expiresAt, expiresAt) || other.expiresAt == expiresAt)&&const DeepCollectionEquality().equals(other.response, _response));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,ok,conflict,sessionId,action,mediaType,progress,watchedAt,expiresAt,const DeepCollectionEquality().hash(_response));
+int get hashCode {
+    return Object.hash(runtimeType,ok,conflict,sessionId,action,mediaType,progress,watchedAt,expiresAt,const DeepCollectionEquality().hash(_response));
+}
 
 @override
 String toString() {
-  return 'PlayerScrobbleResponse(ok: $ok, conflict: $conflict, sessionId: $sessionId, action: $action, mediaType: $mediaType, progress: $progress, watchedAt: $watchedAt, expiresAt: $expiresAt, response: $response)';
+    return 'PlayerScrobbleResponse(ok: $ok, conflict: $conflict, sessionId: $sessionId, action: $action, mediaType: $mediaType, progress: $progress, watchedAt: $watchedAt, expiresAt: $expiresAt, response: $response)';
 }
 
 

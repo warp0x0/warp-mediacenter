@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'detail.dart';
@@ -9,6 +9,7 @@ part of 'detail.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $MediaCreditsCopyWith<MediaCredits> get copyWith => _$MediaCreditsCopyWithImpl<M
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaCredits&&const DeepCollectionEquality().equals(other.cast, cast)&&const DeepCollectionEquality().equals(other.crew, crew));
+  final _this = this as MediaCredits;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MediaCredits&&const DeepCollectionEquality().equals(other.cast, _this.cast)&&const DeepCollectionEquality().equals(other.crew, _this.crew));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(cast),const DeepCollectionEquality().hash(crew));
+int get hashCode {
+  final _this = this as MediaCredits;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.cast),const DeepCollectionEquality().hash(_this.crew));
+}
 
 @override
 String toString() {
-  return 'MediaCredits(cast: $cast, crew: $crew)';
+  final _this = this as MediaCredits;
+  return 'MediaCredits(cast: ${_this.cast}, crew: ${_this.crew})';
 }
 
 
@@ -66,7 +72,7 @@ class _$MediaCreditsCopyWithImpl<$Res>
 /// Create a copy of MediaCredits
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? cast = null,Object? crew = null,}) {
-  return _then(_self.copyWith(
+  return _then(MediaCredits(
 cast: null == cast ? _self.cast : cast // ignore: cast_nullable_to_non_nullable
 as List<CastMember>,crew: null == crew ? _self.crew : crew // ignore: cast_nullable_to_non_nullable
 as List<dynamic>,
@@ -210,7 +216,7 @@ return $default(_that.cast,_that.crew);case _:
 @JsonSerializable()
 
 class _MediaCredits implements MediaCredits {
-  const _MediaCredits({final  List<CastMember> cast = const [], final  List<dynamic> crew = const []}): _cast = cast,_crew = crew;
+  const _MediaCredits({ List<CastMember> cast = const [],  List<dynamic> crew = const []}): _cast = cast,_crew = crew;
   factory _MediaCredits.fromJson(Map<String, dynamic> json) => _$MediaCreditsFromJson(json);
 
  final  List<CastMember> _cast;
@@ -241,16 +247,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaCredits&&const DeepCollectionEquality().equals(other._cast, _cast)&&const DeepCollectionEquality().equals(other._crew, _crew));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MediaCredits&&const DeepCollectionEquality().equals(other.cast, _cast)&&const DeepCollectionEquality().equals(other.crew, _crew));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_cast),const DeepCollectionEquality().hash(_crew));
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_cast),const DeepCollectionEquality().hash(_crew));
+}
 
 @override
 String toString() {
-  return 'MediaCredits(cast: $cast, crew: $crew)';
+    return 'MediaCredits(cast: $cast, crew: $crew)';
 }
 
 
@@ -306,16 +314,21 @@ $EpisodeDetailCopyWith<EpisodeDetail> get copyWith => _$EpisodeDetailCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeNumber, episodeNumber) || other.episodeNumber == episodeNumber)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.stillFrame, stillFrame) || other.stillFrame == stillFrame)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage));
+  final _this = this as EpisodeDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EpisodeDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.seasonNumber, _this.seasonNumber) || other.seasonNumber == _this.seasonNumber)&&(identical(other.episodeNumber, _this.episodeNumber) || other.episodeNumber == _this.episodeNumber)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.airDate, _this.airDate) || other.airDate == _this.airDate)&&(identical(other.runtimeMinutes, _this.runtimeMinutes) || other.runtimeMinutes == _this.runtimeMinutes)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.stillFrame, _this.stillFrame) || other.stillFrame == _this.stillFrame)&&(identical(other.voteAverage, _this.voteAverage) || other.voteAverage == _this.voteAverage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,seasonNumber,episodeNumber,overview,airDate,runtimeMinutes,poster,stillFrame,voteAverage);
+int get hashCode {
+  final _this = this as EpisodeDetail;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.seasonNumber,_this.episodeNumber,_this.overview,_this.airDate,_this.runtimeMinutes,_this.poster,_this.stillFrame,_this.voteAverage);
+}
 
 @override
 String toString() {
-  return 'EpisodeDetail(id: $id, title: $title, seasonNumber: $seasonNumber, episodeNumber: $episodeNumber, overview: $overview, airDate: $airDate, runtimeMinutes: $runtimeMinutes, poster: $poster, stillFrame: $stillFrame, voteAverage: $voteAverage)';
+  final _this = this as EpisodeDetail;
+  return 'EpisodeDetail(id: ${_this.id}, title: ${_this.title}, seasonNumber: ${_this.seasonNumber}, episodeNumber: ${_this.episodeNumber}, overview: ${_this.overview}, airDate: ${_this.airDate}, runtimeMinutes: ${_this.runtimeMinutes}, poster: ${_this.poster}, stillFrame: ${_this.stillFrame}, voteAverage: ${_this.voteAverage})';
 }
 
 
@@ -344,7 +357,7 @@ class _$EpisodeDetailCopyWithImpl<$Res>
 /// Create a copy of EpisodeDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? seasonNumber = freezed,Object? episodeNumber = freezed,Object? overview = freezed,Object? airDate = freezed,Object? runtimeMinutes = freezed,Object? poster = freezed,Object? stillFrame = freezed,Object? voteAverage = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(EpisodeDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,seasonNumber: freezed == seasonNumber ? _self.seasonNumber : seasonNumber // ignore: cast_nullable_to_non_nullable
@@ -547,16 +560,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeNumber, episodeNumber) || other.episodeNumber == episodeNumber)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.stillFrame, stillFrame) || other.stillFrame == stillFrame)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EpisodeDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeNumber, episodeNumber) || other.episodeNumber == episodeNumber)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.airDate, airDate) || other.airDate == airDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.stillFrame, stillFrame) || other.stillFrame == stillFrame)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,seasonNumber,episodeNumber,overview,airDate,runtimeMinutes,poster,stillFrame,voteAverage);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,seasonNumber,episodeNumber,overview,airDate,runtimeMinutes,poster,stillFrame,voteAverage);
+}
 
 @override
 String toString() {
-  return 'EpisodeDetail(id: $id, title: $title, seasonNumber: $seasonNumber, episodeNumber: $episodeNumber, overview: $overview, airDate: $airDate, runtimeMinutes: $runtimeMinutes, poster: $poster, stillFrame: $stillFrame, voteAverage: $voteAverage)';
+    return 'EpisodeDetail(id: $id, title: $title, seasonNumber: $seasonNumber, episodeNumber: $episodeNumber, overview: $overview, airDate: $airDate, runtimeMinutes: $runtimeMinutes, poster: $poster, stillFrame: $stillFrame, voteAverage: $voteAverage)';
 }
 
 
@@ -644,16 +659,21 @@ $SeasonDetailCopyWith<SeasonDetail> get copyWith => _$SeasonDetailCopyWithImpl<S
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SeasonDetail&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeCount, episodeCount) || other.episodeCount == episodeCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&const DeepCollectionEquality().equals(other.episodes, episodes));
+  final _this = this as SeasonDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SeasonDetail&&(identical(other.seasonNumber, _this.seasonNumber) || other.seasonNumber == _this.seasonNumber)&&(identical(other.episodeCount, _this.episodeCount) || other.episodeCount == _this.episodeCount)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&const DeepCollectionEquality().equals(other.episodes, _this.episodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,seasonNumber,episodeCount,title,overview,poster,const DeepCollectionEquality().hash(episodes));
+int get hashCode {
+  final _this = this as SeasonDetail;
+  return Object.hash(runtimeType,_this.seasonNumber,_this.episodeCount,_this.title,_this.overview,_this.poster,const DeepCollectionEquality().hash(_this.episodes));
+}
 
 @override
 String toString() {
-  return 'SeasonDetail(seasonNumber: $seasonNumber, episodeCount: $episodeCount, title: $title, overview: $overview, poster: $poster, episodes: $episodes)';
+  final _this = this as SeasonDetail;
+  return 'SeasonDetail(seasonNumber: ${_this.seasonNumber}, episodeCount: ${_this.episodeCount}, title: ${_this.title}, overview: ${_this.overview}, poster: ${_this.poster}, episodes: ${_this.episodes})';
 }
 
 
@@ -682,7 +702,7 @@ class _$SeasonDetailCopyWithImpl<$Res>
 /// Create a copy of SeasonDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? seasonNumber = null,Object? episodeCount = freezed,Object? title = freezed,Object? overview = freezed,Object? poster = freezed,Object? episodes = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(SeasonDetail(
 seasonNumber: null == seasonNumber ? _self.seasonNumber : seasonNumber // ignore: cast_nullable_to_non_nullable
 as int,episodeCount: freezed == episodeCount ? _self.episodeCount : episodeCount // ignore: cast_nullable_to_non_nullable
 as int?,title: freezed == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
@@ -842,7 +862,7 @@ return $default(_that.seasonNumber,_that.episodeCount,_that.title,_that.overview
 @JsonSerializable()
 
 class _SeasonDetail implements SeasonDetail {
-  const _SeasonDetail({required this.seasonNumber, this.episodeCount, this.title, this.overview, this.poster, final  List<EpisodeDetail>? episodes}): _episodes = episodes;
+  const _SeasonDetail({required this.seasonNumber, this.episodeCount, this.title, this.overview, this.poster,  List<EpisodeDetail>? episodes}): _episodes = episodes;
   factory _SeasonDetail.fromJson(Map<String, dynamic> json) => _$SeasonDetailFromJson(json);
 
 @override final  int seasonNumber;
@@ -873,16 +893,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SeasonDetail&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeCount, episodeCount) || other.episodeCount == episodeCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&const DeepCollectionEquality().equals(other._episodes, _episodes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SeasonDetail&&(identical(other.seasonNumber, seasonNumber) || other.seasonNumber == seasonNumber)&&(identical(other.episodeCount, episodeCount) || other.episodeCount == episodeCount)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&const DeepCollectionEquality().equals(other.episodes, _episodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,seasonNumber,episodeCount,title,overview,poster,const DeepCollectionEquality().hash(_episodes));
+int get hashCode {
+    return Object.hash(runtimeType,seasonNumber,episodeCount,title,overview,poster,const DeepCollectionEquality().hash(_episodes));
+}
 
 @override
 String toString() {
-  return 'SeasonDetail(seasonNumber: $seasonNumber, episodeCount: $episodeCount, title: $title, overview: $overview, poster: $poster, episodes: $episodes)';
+    return 'SeasonDetail(seasonNumber: $seasonNumber, episodeCount: $episodeCount, title: $title, overview: $overview, poster: $poster, episodes: $episodes)';
 }
 
 
@@ -954,16 +976,21 @@ $MovieCollectionSummaryCopyWith<MovieCollectionSummary> get copyWith => _$MovieC
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovieCollectionSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath));
+  final _this = this as MovieCollectionSummary;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovieCollectionSummary&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.posterPath, _this.posterPath) || other.posterPath == _this.posterPath)&&(identical(other.backdropPath, _this.backdropPath) || other.backdropPath == _this.backdropPath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,posterPath,backdropPath);
+int get hashCode {
+  final _this = this as MovieCollectionSummary;
+  return Object.hash(runtimeType,_this.id,_this.name,_this.posterPath,_this.backdropPath);
+}
 
 @override
 String toString() {
-  return 'MovieCollectionSummary(id: $id, name: $name, posterPath: $posterPath, backdropPath: $backdropPath)';
+  final _this = this as MovieCollectionSummary;
+  return 'MovieCollectionSummary(id: ${_this.id}, name: ${_this.name}, posterPath: ${_this.posterPath}, backdropPath: ${_this.backdropPath})';
 }
 
 
@@ -992,7 +1019,7 @@ class _$MovieCollectionSummaryCopyWithImpl<$Res>
 /// Create a copy of MovieCollectionSummary
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? posterPath = freezed,Object? backdropPath = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(MovieCollectionSummary(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,posterPath: freezed == posterPath ? _self.posterPath : posterPath // ignore: cast_nullable_to_non_nullable
@@ -1159,16 +1186,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovieCollectionSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovieCollectionSummary&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.posterPath, posterPath) || other.posterPath == posterPath)&&(identical(other.backdropPath, backdropPath) || other.backdropPath == backdropPath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,name,posterPath,backdropPath);
+int get hashCode {
+    return Object.hash(runtimeType,id,name,posterPath,backdropPath);
+}
 
 @override
 String toString() {
-  return 'MovieCollectionSummary(id: $id, name: $name, posterPath: $posterPath, backdropPath: $backdropPath)';
+    return 'MovieCollectionSummary(id: $id, name: $name, posterPath: $posterPath, backdropPath: $backdropPath)';
 }
 
 
@@ -1226,16 +1255,21 @@ $MovieDetailCopyWith<MovieDetail> get copyWith => _$MovieDetailCopyWithImpl<Movi
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovieDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.genres, genres)&&(identical(other.releaseDate, releaseDate) || other.releaseDate == releaseDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.tagline, tagline) || other.tagline == tagline)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other.trailers, trailers)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.belongsToCollection, belongsToCollection) || other.belongsToCollection == belongsToCollection));
+  final _this = this as MovieDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MovieDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.backdrop, _this.backdrop) || other.backdrop == _this.backdrop)&&const DeepCollectionEquality().equals(other.genres, _this.genres)&&(identical(other.releaseDate, _this.releaseDate) || other.releaseDate == _this.releaseDate)&&(identical(other.runtimeMinutes, _this.runtimeMinutes) || other.runtimeMinutes == _this.runtimeMinutes)&&(identical(other.tagline, _this.tagline) || other.tagline == _this.tagline)&&(identical(other.voteAverage, _this.voteAverage) || other.voteAverage == _this.voteAverage)&&(identical(other.voteCount, _this.voteCount) || other.voteCount == _this.voteCount)&&(identical(other.credits, _this.credits) || other.credits == _this.credits)&&const DeepCollectionEquality().equals(other.trailers, _this.trailers)&&(identical(other.imdbId, _this.imdbId) || other.imdbId == _this.imdbId)&&(identical(other.belongsToCollection, _this.belongsToCollection) || other.belongsToCollection == _this.belongsToCollection));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(genres),releaseDate,runtimeMinutes,tagline,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(trailers),imdbId,belongsToCollection);
+int get hashCode {
+  final _this = this as MovieDetail;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.overview,_this.poster,_this.backdrop,const DeepCollectionEquality().hash(_this.genres),_this.releaseDate,_this.runtimeMinutes,_this.tagline,_this.voteAverage,_this.voteCount,_this.credits,const DeepCollectionEquality().hash(_this.trailers),_this.imdbId,_this.belongsToCollection);
+}
 
 @override
 String toString() {
-  return 'MovieDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, releaseDate: $releaseDate, runtimeMinutes: $runtimeMinutes, tagline: $tagline, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, imdbId: $imdbId, belongsToCollection: $belongsToCollection)';
+  final _this = this as MovieDetail;
+  return 'MovieDetail(id: ${_this.id}, title: ${_this.title}, overview: ${_this.overview}, poster: ${_this.poster}, backdrop: ${_this.backdrop}, genres: ${_this.genres}, releaseDate: ${_this.releaseDate}, runtimeMinutes: ${_this.runtimeMinutes}, tagline: ${_this.tagline}, voteAverage: ${_this.voteAverage}, voteCount: ${_this.voteCount}, credits: ${_this.credits}, trailers: ${_this.trailers}, imdbId: ${_this.imdbId}, belongsToCollection: ${_this.belongsToCollection})';
 }
 
 
@@ -1264,7 +1298,7 @@ class _$MovieDetailCopyWithImpl<$Res>
 /// Create a copy of MovieDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? overview = freezed,Object? poster = freezed,Object? backdrop = freezed,Object? genres = null,Object? releaseDate = freezed,Object? runtimeMinutes = freezed,Object? tagline = freezed,Object? voteAverage = freezed,Object? voteCount = freezed,Object? credits = null,Object? trailers = null,Object? imdbId = freezed,Object? belongsToCollection = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(MovieDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,overview: freezed == overview ? _self.overview : overview // ignore: cast_nullable_to_non_nullable
@@ -1466,7 +1500,7 @@ return $default(_that.id,_that.title,_that.overview,_that.poster,_that.backdrop,
 @JsonSerializable()
 
 class _MovieDetail implements MovieDetail {
-  const _MovieDetail({required this.id, required this.title, this.overview, this.poster, this.backdrop, final  List<String> genres = const [], this.releaseDate, this.runtimeMinutes, this.tagline, this.voteAverage, this.voteCount, required this.credits, final  List<Trailer> trailers = const [], this.imdbId, this.belongsToCollection}): _genres = genres,_trailers = trailers;
+  const _MovieDetail({required this.id, required this.title, this.overview, this.poster, this.backdrop,  List<String> genres = const [], this.releaseDate, this.runtimeMinutes, this.tagline, this.voteAverage, this.voteCount, required this.credits,  List<Trailer> trailers = const [], this.imdbId, this.belongsToCollection}): _genres = genres,_trailers = trailers;
   factory _MovieDetail.fromJson(Map<String, dynamic> json) => _$MovieDetailFromJson(json);
 
 @override final  String id;
@@ -1510,16 +1544,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovieDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other._genres, _genres)&&(identical(other.releaseDate, releaseDate) || other.releaseDate == releaseDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.tagline, tagline) || other.tagline == tagline)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other._trailers, _trailers)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.belongsToCollection, belongsToCollection) || other.belongsToCollection == belongsToCollection));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MovieDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.genres, _genres)&&(identical(other.releaseDate, releaseDate) || other.releaseDate == releaseDate)&&(identical(other.runtimeMinutes, runtimeMinutes) || other.runtimeMinutes == runtimeMinutes)&&(identical(other.tagline, tagline) || other.tagline == tagline)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other.trailers, _trailers)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.belongsToCollection, belongsToCollection) || other.belongsToCollection == belongsToCollection));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(_genres),releaseDate,runtimeMinutes,tagline,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(_trailers),imdbId,belongsToCollection);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(_genres),releaseDate,runtimeMinutes,tagline,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(_trailers),imdbId,belongsToCollection);
+}
 
 @override
 String toString() {
-  return 'MovieDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, releaseDate: $releaseDate, runtimeMinutes: $runtimeMinutes, tagline: $tagline, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, imdbId: $imdbId, belongsToCollection: $belongsToCollection)';
+    return 'MovieDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, releaseDate: $releaseDate, runtimeMinutes: $runtimeMinutes, tagline: $tagline, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, imdbId: $imdbId, belongsToCollection: $belongsToCollection)';
 }
 
 
@@ -1633,16 +1669,21 @@ $ShowDetailCopyWith<ShowDetail> get copyWith => _$ShowDetailCopyWithImpl<ShowDet
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.genres, genres)&&(identical(other.firstAirDate, firstAirDate) || other.firstAirDate == firstAirDate)&&(identical(other.lastAirDate, lastAirDate) || other.lastAirDate == lastAirDate)&&(identical(other.numberOfSeasons, numberOfSeasons) || other.numberOfSeasons == numberOfSeasons)&&(identical(other.numberOfEpisodes, numberOfEpisodes) || other.numberOfEpisodes == numberOfEpisodes)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other.trailers, trailers)&&const DeepCollectionEquality().equals(other.seasons, seasons)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId));
+  final _this = this as ShowDetail;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowDetail&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.overview, _this.overview) || other.overview == _this.overview)&&(identical(other.poster, _this.poster) || other.poster == _this.poster)&&(identical(other.backdrop, _this.backdrop) || other.backdrop == _this.backdrop)&&const DeepCollectionEquality().equals(other.genres, _this.genres)&&(identical(other.firstAirDate, _this.firstAirDate) || other.firstAirDate == _this.firstAirDate)&&(identical(other.lastAirDate, _this.lastAirDate) || other.lastAirDate == _this.lastAirDate)&&(identical(other.numberOfSeasons, _this.numberOfSeasons) || other.numberOfSeasons == _this.numberOfSeasons)&&(identical(other.numberOfEpisodes, _this.numberOfEpisodes) || other.numberOfEpisodes == _this.numberOfEpisodes)&&(identical(other.voteAverage, _this.voteAverage) || other.voteAverage == _this.voteAverage)&&(identical(other.voteCount, _this.voteCount) || other.voteCount == _this.voteCount)&&(identical(other.credits, _this.credits) || other.credits == _this.credits)&&const DeepCollectionEquality().equals(other.trailers, _this.trailers)&&const DeepCollectionEquality().equals(other.seasons, _this.seasons)&&(identical(other.imdbId, _this.imdbId) || other.imdbId == _this.imdbId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(genres),firstAirDate,lastAirDate,numberOfSeasons,numberOfEpisodes,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(trailers),const DeepCollectionEquality().hash(seasons),imdbId);
+int get hashCode {
+  final _this = this as ShowDetail;
+  return Object.hash(runtimeType,_this.id,_this.title,_this.overview,_this.poster,_this.backdrop,const DeepCollectionEquality().hash(_this.genres),_this.firstAirDate,_this.lastAirDate,_this.numberOfSeasons,_this.numberOfEpisodes,_this.voteAverage,_this.voteCount,_this.credits,const DeepCollectionEquality().hash(_this.trailers),const DeepCollectionEquality().hash(_this.seasons),_this.imdbId);
+}
 
 @override
 String toString() {
-  return 'ShowDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, firstAirDate: $firstAirDate, lastAirDate: $lastAirDate, numberOfSeasons: $numberOfSeasons, numberOfEpisodes: $numberOfEpisodes, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, seasons: $seasons, imdbId: $imdbId)';
+  final _this = this as ShowDetail;
+  return 'ShowDetail(id: ${_this.id}, title: ${_this.title}, overview: ${_this.overview}, poster: ${_this.poster}, backdrop: ${_this.backdrop}, genres: ${_this.genres}, firstAirDate: ${_this.firstAirDate}, lastAirDate: ${_this.lastAirDate}, numberOfSeasons: ${_this.numberOfSeasons}, numberOfEpisodes: ${_this.numberOfEpisodes}, voteAverage: ${_this.voteAverage}, voteCount: ${_this.voteCount}, credits: ${_this.credits}, trailers: ${_this.trailers}, seasons: ${_this.seasons}, imdbId: ${_this.imdbId})';
 }
 
 
@@ -1671,7 +1712,7 @@ class _$ShowDetailCopyWithImpl<$Res>
 /// Create a copy of ShowDetail
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? title = null,Object? overview = freezed,Object? poster = freezed,Object? backdrop = freezed,Object? genres = null,Object? firstAirDate = freezed,Object? lastAirDate = freezed,Object? numberOfSeasons = freezed,Object? numberOfEpisodes = freezed,Object? voteAverage = freezed,Object? voteCount = freezed,Object? credits = null,Object? trailers = null,Object? seasons = null,Object? imdbId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ShowDetail(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,overview: freezed == overview ? _self.overview : overview // ignore: cast_nullable_to_non_nullable
@@ -1862,7 +1903,7 @@ return $default(_that.id,_that.title,_that.overview,_that.poster,_that.backdrop,
 @JsonSerializable()
 
 class _ShowDetail implements ShowDetail {
-  const _ShowDetail({required this.id, required this.title, this.overview, this.poster, this.backdrop, final  List<String> genres = const [], this.firstAirDate, this.lastAirDate, this.numberOfSeasons, this.numberOfEpisodes, this.voteAverage, this.voteCount, required this.credits, final  List<Trailer> trailers = const [], final  List<SeasonDetail> seasons = const [], this.imdbId}): _genres = genres,_trailers = trailers,_seasons = seasons;
+  const _ShowDetail({required this.id, required this.title, this.overview, this.poster, this.backdrop,  List<String> genres = const [], this.firstAirDate, this.lastAirDate, this.numberOfSeasons, this.numberOfEpisodes, this.voteAverage, this.voteCount, required this.credits,  List<Trailer> trailers = const [],  List<SeasonDetail> seasons = const [], this.imdbId}): _genres = genres,_trailers = trailers,_seasons = seasons;
   factory _ShowDetail.fromJson(Map<String, dynamic> json) => _$ShowDetailFromJson(json);
 
 @override final  String id;
@@ -1913,16 +1954,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other._genres, _genres)&&(identical(other.firstAirDate, firstAirDate) || other.firstAirDate == firstAirDate)&&(identical(other.lastAirDate, lastAirDate) || other.lastAirDate == lastAirDate)&&(identical(other.numberOfSeasons, numberOfSeasons) || other.numberOfSeasons == numberOfSeasons)&&(identical(other.numberOfEpisodes, numberOfEpisodes) || other.numberOfEpisodes == numberOfEpisodes)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other._trailers, _trailers)&&const DeepCollectionEquality().equals(other._seasons, _seasons)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowDetail&&(identical(other.id, id) || other.id == id)&&(identical(other.title, title) || other.title == title)&&(identical(other.overview, overview) || other.overview == overview)&&(identical(other.poster, poster) || other.poster == poster)&&(identical(other.backdrop, backdrop) || other.backdrop == backdrop)&&const DeepCollectionEquality().equals(other.genres, _genres)&&(identical(other.firstAirDate, firstAirDate) || other.firstAirDate == firstAirDate)&&(identical(other.lastAirDate, lastAirDate) || other.lastAirDate == lastAirDate)&&(identical(other.numberOfSeasons, numberOfSeasons) || other.numberOfSeasons == numberOfSeasons)&&(identical(other.numberOfEpisodes, numberOfEpisodes) || other.numberOfEpisodes == numberOfEpisodes)&&(identical(other.voteAverage, voteAverage) || other.voteAverage == voteAverage)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount)&&(identical(other.credits, credits) || other.credits == credits)&&const DeepCollectionEquality().equals(other.trailers, _trailers)&&const DeepCollectionEquality().equals(other.seasons, _seasons)&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(_genres),firstAirDate,lastAirDate,numberOfSeasons,numberOfEpisodes,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(_trailers),const DeepCollectionEquality().hash(_seasons),imdbId);
+int get hashCode {
+    return Object.hash(runtimeType,id,title,overview,poster,backdrop,const DeepCollectionEquality().hash(_genres),firstAirDate,lastAirDate,numberOfSeasons,numberOfEpisodes,voteAverage,voteCount,credits,const DeepCollectionEquality().hash(_trailers),const DeepCollectionEquality().hash(_seasons),imdbId);
+}
 
 @override
 String toString() {
-  return 'ShowDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, firstAirDate: $firstAirDate, lastAirDate: $lastAirDate, numberOfSeasons: $numberOfSeasons, numberOfEpisodes: $numberOfEpisodes, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, seasons: $seasons, imdbId: $imdbId)';
+    return 'ShowDetail(id: $id, title: $title, overview: $overview, poster: $poster, backdrop: $backdrop, genres: $genres, firstAirDate: $firstAirDate, lastAirDate: $lastAirDate, numberOfSeasons: $numberOfSeasons, numberOfEpisodes: $numberOfEpisodes, voteAverage: $voteAverage, voteCount: $voteCount, credits: $credits, trailers: $trailers, seasons: $seasons, imdbId: $imdbId)';
 }
 
 
@@ -2025,16 +2068,21 @@ $ImdbRatingResponseCopyWith<ImdbRatingResponse> get copyWith => _$ImdbRatingResp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImdbRatingResponse&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount));
+  final _this = this as ImdbRatingResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ImdbRatingResponse&&(identical(other.imdbId, _this.imdbId) || other.imdbId == _this.imdbId)&&(identical(other.rating, _this.rating) || other.rating == _this.rating)&&(identical(other.voteCount, _this.voteCount) || other.voteCount == _this.voteCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imdbId,rating,voteCount);
+int get hashCode {
+  final _this = this as ImdbRatingResponse;
+  return Object.hash(runtimeType,_this.imdbId,_this.rating,_this.voteCount);
+}
 
 @override
 String toString() {
-  return 'ImdbRatingResponse(imdbId: $imdbId, rating: $rating, voteCount: $voteCount)';
+  final _this = this as ImdbRatingResponse;
+  return 'ImdbRatingResponse(imdbId: ${_this.imdbId}, rating: ${_this.rating}, voteCount: ${_this.voteCount})';
 }
 
 
@@ -2063,7 +2111,7 @@ class _$ImdbRatingResponseCopyWithImpl<$Res>
 /// Create a copy of ImdbRatingResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? imdbId = null,Object? rating = freezed,Object? voteCount = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ImdbRatingResponse(
 imdbId: null == imdbId ? _self.imdbId : imdbId // ignore: cast_nullable_to_non_nullable
 as String,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
 as double?,voteCount: freezed == voteCount ? _self.voteCount : voteCount // ignore: cast_nullable_to_non_nullable
@@ -2228,16 +2276,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImdbRatingResponse&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImdbRatingResponse&&(identical(other.imdbId, imdbId) || other.imdbId == imdbId)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.voteCount, voteCount) || other.voteCount == voteCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,imdbId,rating,voteCount);
+int get hashCode {
+    return Object.hash(runtimeType,imdbId,rating,voteCount);
+}
 
 @override
 String toString() {
-  return 'ImdbRatingResponse(imdbId: $imdbId, rating: $rating, voteCount: $voteCount)';
+    return 'ImdbRatingResponse(imdbId: $imdbId, rating: $rating, voteCount: $voteCount)';
 }
 
 
@@ -2294,16 +2344,21 @@ $ShowSeasonsResponseCopyWith<ShowSeasonsResponse> get copyWith => _$ShowSeasonsR
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowSeasonsResponse&&(identical(other.showId, showId) || other.showId == showId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonsCount, seasonsCount) || other.seasonsCount == seasonsCount)&&const DeepCollectionEquality().equals(other.seasons, seasons));
+  final _this = this as ShowSeasonsResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowSeasonsResponse&&(identical(other.showId, _this.showId) || other.showId == _this.showId)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.seasonsCount, _this.seasonsCount) || other.seasonsCount == _this.seasonsCount)&&const DeepCollectionEquality().equals(other.seasons, _this.seasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showId,title,seasonsCount,const DeepCollectionEquality().hash(seasons));
+int get hashCode {
+  final _this = this as ShowSeasonsResponse;
+  return Object.hash(runtimeType,_this.showId,_this.title,_this.seasonsCount,const DeepCollectionEquality().hash(_this.seasons));
+}
 
 @override
 String toString() {
-  return 'ShowSeasonsResponse(showId: $showId, title: $title, seasonsCount: $seasonsCount, seasons: $seasons)';
+  final _this = this as ShowSeasonsResponse;
+  return 'ShowSeasonsResponse(showId: ${_this.showId}, title: ${_this.title}, seasonsCount: ${_this.seasonsCount}, seasons: ${_this.seasons})';
 }
 
 
@@ -2332,7 +2387,7 @@ class _$ShowSeasonsResponseCopyWithImpl<$Res>
 /// Create a copy of ShowSeasonsResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? showId = null,Object? title = null,Object? seasonsCount = null,Object? seasons = null,}) {
-  return _then(_self.copyWith(
+  return _then(ShowSeasonsResponse(
 showId: null == showId ? _self.showId : showId // ignore: cast_nullable_to_non_nullable
 as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,seasonsCount: null == seasonsCount ? _self.seasonsCount : seasonsCount // ignore: cast_nullable_to_non_nullable
@@ -2478,7 +2533,7 @@ return $default(_that.showId,_that.title,_that.seasonsCount,_that.seasons);case 
 @JsonSerializable()
 
 class _ShowSeasonsResponse implements ShowSeasonsResponse {
-  const _ShowSeasonsResponse({required this.showId, required this.title, required this.seasonsCount, required final  List<SeasonDetail> seasons}): _seasons = seasons;
+  const _ShowSeasonsResponse({required this.showId, required this.title, required this.seasonsCount, required  List<SeasonDetail> seasons}): _seasons = seasons;
   factory _ShowSeasonsResponse.fromJson(Map<String, dynamic> json) => _$ShowSeasonsResponseFromJson(json);
 
 @override final  String showId;
@@ -2505,16 +2560,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowSeasonsResponse&&(identical(other.showId, showId) || other.showId == showId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonsCount, seasonsCount) || other.seasonsCount == seasonsCount)&&const DeepCollectionEquality().equals(other._seasons, _seasons));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowSeasonsResponse&&(identical(other.showId, showId) || other.showId == showId)&&(identical(other.title, title) || other.title == title)&&(identical(other.seasonsCount, seasonsCount) || other.seasonsCount == seasonsCount)&&const DeepCollectionEquality().equals(other.seasons, _seasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showId,title,seasonsCount,const DeepCollectionEquality().hash(_seasons));
+int get hashCode {
+    return Object.hash(runtimeType,showId,title,seasonsCount,const DeepCollectionEquality().hash(_seasons));
+}
 
 @override
 String toString() {
-  return 'ShowSeasonsResponse(showId: $showId, title: $title, seasonsCount: $seasonsCount, seasons: $seasons)';
+    return 'ShowSeasonsResponse(showId: $showId, title: $title, seasonsCount: $seasonsCount, seasons: $seasons)';
 }
 
 
@@ -2572,16 +2629,21 @@ $ShowProgressEpisodeCopyWith<ShowProgressEpisode> get copyWith => _$ShowProgress
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressEpisode&&(identical(other.number, number) || other.number == number)&&(identical(other.completed, completed) || other.completed == completed)&&(identical(other.scrobbleProgress, scrobbleProgress) || other.scrobbleProgress == scrobbleProgress)&&(identical(other.playbackId, playbackId) || other.playbackId == playbackId));
+  final _this = this as ShowProgressEpisode;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressEpisode&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.completed, _this.completed) || other.completed == _this.completed)&&(identical(other.scrobbleProgress, _this.scrobbleProgress) || other.scrobbleProgress == _this.scrobbleProgress)&&(identical(other.playbackId, _this.playbackId) || other.playbackId == _this.playbackId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,completed,scrobbleProgress,playbackId);
+int get hashCode {
+  final _this = this as ShowProgressEpisode;
+  return Object.hash(runtimeType,_this.number,_this.completed,_this.scrobbleProgress,_this.playbackId);
+}
 
 @override
 String toString() {
-  return 'ShowProgressEpisode(number: $number, completed: $completed, scrobbleProgress: $scrobbleProgress, playbackId: $playbackId)';
+  final _this = this as ShowProgressEpisode;
+  return 'ShowProgressEpisode(number: ${_this.number}, completed: ${_this.completed}, scrobbleProgress: ${_this.scrobbleProgress}, playbackId: ${_this.playbackId})';
 }
 
 
@@ -2610,7 +2672,7 @@ class _$ShowProgressEpisodeCopyWithImpl<$Res>
 /// Create a copy of ShowProgressEpisode
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? completed = null,Object? scrobbleProgress = freezed,Object? playbackId = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ShowProgressEpisode(
 number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,completed: null == completed ? _self.completed : completed // ignore: cast_nullable_to_non_nullable
 as bool,scrobbleProgress: freezed == scrobbleProgress ? _self.scrobbleProgress : scrobbleProgress // ignore: cast_nullable_to_non_nullable
@@ -2777,16 +2839,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressEpisode&&(identical(other.number, number) || other.number == number)&&(identical(other.completed, completed) || other.completed == completed)&&(identical(other.scrobbleProgress, scrobbleProgress) || other.scrobbleProgress == scrobbleProgress)&&(identical(other.playbackId, playbackId) || other.playbackId == playbackId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressEpisode&&(identical(other.number, number) || other.number == number)&&(identical(other.completed, completed) || other.completed == completed)&&(identical(other.scrobbleProgress, scrobbleProgress) || other.scrobbleProgress == scrobbleProgress)&&(identical(other.playbackId, playbackId) || other.playbackId == playbackId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,completed,scrobbleProgress,playbackId);
+int get hashCode {
+    return Object.hash(runtimeType,number,completed,scrobbleProgress,playbackId);
+}
 
 @override
 String toString() {
-  return 'ShowProgressEpisode(number: $number, completed: $completed, scrobbleProgress: $scrobbleProgress, playbackId: $playbackId)';
+    return 'ShowProgressEpisode(number: $number, completed: $completed, scrobbleProgress: $scrobbleProgress, playbackId: $playbackId)';
 }
 
 
@@ -2844,16 +2908,21 @@ $ShowProgressSeasonCopyWith<ShowProgressSeason> get copyWith => _$ShowProgressSe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressSeason&&(identical(other.number, number) || other.number == number)&&const DeepCollectionEquality().equals(other.episodes, episodes));
+  final _this = this as ShowProgressSeason;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressSeason&&(identical(other.number, _this.number) || other.number == _this.number)&&const DeepCollectionEquality().equals(other.episodes, _this.episodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,const DeepCollectionEquality().hash(episodes));
+int get hashCode {
+  final _this = this as ShowProgressSeason;
+  return Object.hash(runtimeType,_this.number,const DeepCollectionEquality().hash(_this.episodes));
+}
 
 @override
 String toString() {
-  return 'ShowProgressSeason(number: $number, episodes: $episodes)';
+  final _this = this as ShowProgressSeason;
+  return 'ShowProgressSeason(number: ${_this.number}, episodes: ${_this.episodes})';
 }
 
 
@@ -2882,7 +2951,7 @@ class _$ShowProgressSeasonCopyWithImpl<$Res>
 /// Create a copy of ShowProgressSeason
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? number = null,Object? episodes = null,}) {
-  return _then(_self.copyWith(
+  return _then(ShowProgressSeason(
 number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,episodes: null == episodes ? _self.episodes : episodes // ignore: cast_nullable_to_non_nullable
 as List<ShowProgressEpisode>,
@@ -3026,7 +3095,7 @@ return $default(_that.number,_that.episodes);case _:
 @JsonSerializable()
 
 class _ShowProgressSeason implements ShowProgressSeason {
-  const _ShowProgressSeason({required this.number, final  List<ShowProgressEpisode> episodes = const []}): _episodes = episodes;
+  const _ShowProgressSeason({required this.number,  List<ShowProgressEpisode> episodes = const []}): _episodes = episodes;
   factory _ShowProgressSeason.fromJson(Map<String, dynamic> json) => _$ShowProgressSeasonFromJson(json);
 
 @override final  int number;
@@ -3051,16 +3120,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressSeason&&(identical(other.number, number) || other.number == number)&&const DeepCollectionEquality().equals(other._episodes, _episodes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressSeason&&(identical(other.number, number) || other.number == number)&&const DeepCollectionEquality().equals(other.episodes, _episodes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,number,const DeepCollectionEquality().hash(_episodes));
+int get hashCode {
+    return Object.hash(runtimeType,number,const DeepCollectionEquality().hash(_episodes));
+}
 
 @override
 String toString() {
-  return 'ShowProgressSeason(number: $number, episodes: $episodes)';
+    return 'ShowProgressSeason(number: $number, episodes: $episodes)';
 }
 
 
@@ -3116,16 +3187,21 @@ $ShowProgressResponseCopyWith<ShowProgressResponse> get copyWith => _$ShowProgre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressResponse&&(identical(other.aired, aired) || other.aired == aired)&&(identical(other.completed, completed) || other.completed == completed)&&const DeepCollectionEquality().equals(other.seasons, seasons));
+  final _this = this as ShowProgressResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShowProgressResponse&&(identical(other.aired, _this.aired) || other.aired == _this.aired)&&(identical(other.completed, _this.completed) || other.completed == _this.completed)&&const DeepCollectionEquality().equals(other.seasons, _this.seasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,aired,completed,const DeepCollectionEquality().hash(seasons));
+int get hashCode {
+  final _this = this as ShowProgressResponse;
+  return Object.hash(runtimeType,_this.aired,_this.completed,const DeepCollectionEquality().hash(_this.seasons));
+}
 
 @override
 String toString() {
-  return 'ShowProgressResponse(aired: $aired, completed: $completed, seasons: $seasons)';
+  final _this = this as ShowProgressResponse;
+  return 'ShowProgressResponse(aired: ${_this.aired}, completed: ${_this.completed}, seasons: ${_this.seasons})';
 }
 
 
@@ -3154,7 +3230,7 @@ class _$ShowProgressResponseCopyWithImpl<$Res>
 /// Create a copy of ShowProgressResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? aired = freezed,Object? completed = freezed,Object? seasons = null,}) {
-  return _then(_self.copyWith(
+  return _then(ShowProgressResponse(
 aired: freezed == aired ? _self.aired : aired // ignore: cast_nullable_to_non_nullable
 as int?,completed: freezed == completed ? _self.completed : completed // ignore: cast_nullable_to_non_nullable
 as int?,seasons: null == seasons ? _self.seasons : seasons // ignore: cast_nullable_to_non_nullable
@@ -3299,7 +3375,7 @@ return $default(_that.aired,_that.completed,_that.seasons);case _:
 @JsonSerializable()
 
 class _ShowProgressResponse implements ShowProgressResponse {
-  const _ShowProgressResponse({this.aired, this.completed, final  List<ShowProgressSeason> seasons = const []}): _seasons = seasons;
+  const _ShowProgressResponse({this.aired, this.completed,  List<ShowProgressSeason> seasons = const []}): _seasons = seasons;
   factory _ShowProgressResponse.fromJson(Map<String, dynamic> json) => _$ShowProgressResponseFromJson(json);
 
 @override final  int? aired;
@@ -3325,16 +3401,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressResponse&&(identical(other.aired, aired) || other.aired == aired)&&(identical(other.completed, completed) || other.completed == completed)&&const DeepCollectionEquality().equals(other._seasons, _seasons));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShowProgressResponse&&(identical(other.aired, aired) || other.aired == aired)&&(identical(other.completed, completed) || other.completed == completed)&&const DeepCollectionEquality().equals(other.seasons, _seasons));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,aired,completed,const DeepCollectionEquality().hash(_seasons));
+int get hashCode {
+    return Object.hash(runtimeType,aired,completed,const DeepCollectionEquality().hash(_seasons));
+}
 
 @override
 String toString() {
-  return 'ShowProgressResponse(aired: $aired, completed: $completed, seasons: $seasons)';
+    return 'ShowProgressResponse(aired: $aired, completed: $completed, seasons: $seasons)';
 }
 
 
@@ -3391,16 +3469,21 @@ $WatchProviderCopyWith<WatchProvider> get copyWith => _$WatchProviderCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchProvider&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.providerName, providerName) || other.providerName == providerName)&&(identical(other.logoPath, logoPath) || other.logoPath == logoPath));
+  final _this = this as WatchProvider;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchProvider&&(identical(other.providerId, _this.providerId) || other.providerId == _this.providerId)&&(identical(other.providerName, _this.providerName) || other.providerName == _this.providerName)&&(identical(other.logoPath, _this.logoPath) || other.logoPath == _this.logoPath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,providerId,providerName,logoPath);
+int get hashCode {
+  final _this = this as WatchProvider;
+  return Object.hash(runtimeType,_this.providerId,_this.providerName,_this.logoPath);
+}
 
 @override
 String toString() {
-  return 'WatchProvider(providerId: $providerId, providerName: $providerName, logoPath: $logoPath)';
+  final _this = this as WatchProvider;
+  return 'WatchProvider(providerId: ${_this.providerId}, providerName: ${_this.providerName}, logoPath: ${_this.logoPath})';
 }
 
 
@@ -3429,7 +3512,7 @@ class _$WatchProviderCopyWithImpl<$Res>
 /// Create a copy of WatchProvider
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? providerId = freezed,Object? providerName = null,Object? logoPath = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(WatchProvider(
 providerId: freezed == providerId ? _self.providerId : providerId // ignore: cast_nullable_to_non_nullable
 as int?,providerName: null == providerName ? _self.providerName : providerName // ignore: cast_nullable_to_non_nullable
 as String,logoPath: freezed == logoPath ? _self.logoPath : logoPath // ignore: cast_nullable_to_non_nullable
@@ -3594,16 +3677,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WatchProvider&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.providerName, providerName) || other.providerName == providerName)&&(identical(other.logoPath, logoPath) || other.logoPath == logoPath));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WatchProvider&&(identical(other.providerId, providerId) || other.providerId == providerId)&&(identical(other.providerName, providerName) || other.providerName == providerName)&&(identical(other.logoPath, logoPath) || other.logoPath == logoPath));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,providerId,providerName,logoPath);
+int get hashCode {
+    return Object.hash(runtimeType,providerId,providerName,logoPath);
+}
 
 @override
 String toString() {
-  return 'WatchProvider(providerId: $providerId, providerName: $providerName, logoPath: $logoPath)';
+    return 'WatchProvider(providerId: $providerId, providerName: $providerName, logoPath: $logoPath)';
 }
 
 
@@ -3660,16 +3745,21 @@ $WatchProvidersResponseCopyWith<WatchProvidersResponse> get copyWith => _$WatchP
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchProvidersResponse&&(identical(other.movieId, movieId) || other.movieId == movieId)&&const DeepCollectionEquality().equals(other.streaming, streaming)&&const DeepCollectionEquality().equals(other.rent, rent)&&const DeepCollectionEquality().equals(other.buy, buy));
+  final _this = this as WatchProvidersResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchProvidersResponse&&(identical(other.movieId, _this.movieId) || other.movieId == _this.movieId)&&const DeepCollectionEquality().equals(other.streaming, _this.streaming)&&const DeepCollectionEquality().equals(other.rent, _this.rent)&&const DeepCollectionEquality().equals(other.buy, _this.buy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,movieId,const DeepCollectionEquality().hash(streaming),const DeepCollectionEquality().hash(rent),const DeepCollectionEquality().hash(buy));
+int get hashCode {
+  final _this = this as WatchProvidersResponse;
+  return Object.hash(runtimeType,_this.movieId,const DeepCollectionEquality().hash(_this.streaming),const DeepCollectionEquality().hash(_this.rent),const DeepCollectionEquality().hash(_this.buy));
+}
 
 @override
 String toString() {
-  return 'WatchProvidersResponse(movieId: $movieId, streaming: $streaming, rent: $rent, buy: $buy)';
+  final _this = this as WatchProvidersResponse;
+  return 'WatchProvidersResponse(movieId: ${_this.movieId}, streaming: ${_this.streaming}, rent: ${_this.rent}, buy: ${_this.buy})';
 }
 
 
@@ -3698,7 +3788,7 @@ class _$WatchProvidersResponseCopyWithImpl<$Res>
 /// Create a copy of WatchProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? movieId = null,Object? streaming = null,Object? rent = null,Object? buy = null,}) {
-  return _then(_self.copyWith(
+  return _then(WatchProvidersResponse(
 movieId: null == movieId ? _self.movieId : movieId // ignore: cast_nullable_to_non_nullable
 as String,streaming: null == streaming ? _self.streaming : streaming // ignore: cast_nullable_to_non_nullable
 as List<WatchProvider>,rent: null == rent ? _self.rent : rent // ignore: cast_nullable_to_non_nullable
@@ -3844,7 +3934,7 @@ return $default(_that.movieId,_that.streaming,_that.rent,_that.buy);case _:
 @JsonSerializable()
 
 class _WatchProvidersResponse implements WatchProvidersResponse {
-  const _WatchProvidersResponse({required this.movieId, final  List<WatchProvider> streaming = const [], final  List<WatchProvider> rent = const [], final  List<WatchProvider> buy = const []}): _streaming = streaming,_rent = rent,_buy = buy;
+  const _WatchProvidersResponse({required this.movieId,  List<WatchProvider> streaming = const [],  List<WatchProvider> rent = const [],  List<WatchProvider> buy = const []}): _streaming = streaming,_rent = rent,_buy = buy;
   factory _WatchProvidersResponse.fromJson(Map<String, dynamic> json) => _$WatchProvidersResponseFromJson(json);
 
 @override final  String movieId;
@@ -3883,16 +3973,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _WatchProvidersResponse&&(identical(other.movieId, movieId) || other.movieId == movieId)&&const DeepCollectionEquality().equals(other._streaming, _streaming)&&const DeepCollectionEquality().equals(other._rent, _rent)&&const DeepCollectionEquality().equals(other._buy, _buy));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _WatchProvidersResponse&&(identical(other.movieId, movieId) || other.movieId == movieId)&&const DeepCollectionEquality().equals(other.streaming, _streaming)&&const DeepCollectionEquality().equals(other.rent, _rent)&&const DeepCollectionEquality().equals(other.buy, _buy));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,movieId,const DeepCollectionEquality().hash(_streaming),const DeepCollectionEquality().hash(_rent),const DeepCollectionEquality().hash(_buy));
+int get hashCode {
+    return Object.hash(runtimeType,movieId,const DeepCollectionEquality().hash(_streaming),const DeepCollectionEquality().hash(_rent),const DeepCollectionEquality().hash(_buy));
+}
 
 @override
 String toString() {
-  return 'WatchProvidersResponse(movieId: $movieId, streaming: $streaming, rent: $rent, buy: $buy)';
+    return 'WatchProvidersResponse(movieId: $movieId, streaming: $streaming, rent: $rent, buy: $buy)';
 }
 
 

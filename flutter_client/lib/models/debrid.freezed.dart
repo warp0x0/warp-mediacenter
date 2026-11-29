@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'debrid.dart';
@@ -9,6 +9,7 @@ part of 'debrid.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $DebridAccountInfoCopyWith<DebridAccountInfo> get copyWith => _$DebridAccountInf
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridAccountInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.points, points) || other.points == points)&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.type, type) || other.type == type)&&(identical(other.premium, premium) || other.premium == premium)&&(identical(other.expiration, expiration) || other.expiration == expiration));
+  final _this = this as DebridAccountInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridAccountInfo&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.username, _this.username) || other.username == _this.username)&&(identical(other.email, _this.email) || other.email == _this.email)&&(identical(other.points, _this.points) || other.points == _this.points)&&(identical(other.locale, _this.locale) || other.locale == _this.locale)&&(identical(other.avatar, _this.avatar) || other.avatar == _this.avatar)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.premium, _this.premium) || other.premium == _this.premium)&&(identical(other.expiration, _this.expiration) || other.expiration == _this.expiration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,email,points,locale,avatar,type,premium,expiration);
+int get hashCode {
+  final _this = this as DebridAccountInfo;
+  return Object.hash(runtimeType,_this.id,_this.username,_this.email,_this.points,_this.locale,_this.avatar,_this.type,_this.premium,_this.expiration);
+}
 
 @override
 String toString() {
-  return 'DebridAccountInfo(id: $id, username: $username, email: $email, points: $points, locale: $locale, avatar: $avatar, type: $type, premium: $premium, expiration: $expiration)';
+  final _this = this as DebridAccountInfo;
+  return 'DebridAccountInfo(id: ${_this.id}, username: ${_this.username}, email: ${_this.email}, points: ${_this.points}, locale: ${_this.locale}, avatar: ${_this.avatar}, type: ${_this.type}, premium: ${_this.premium}, expiration: ${_this.expiration})';
 }
 
 
@@ -66,7 +72,7 @@ class _$DebridAccountInfoCopyWithImpl<$Res>
 /// Create a copy of DebridAccountInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? username = null,Object? email = null,Object? points = null,Object? locale = null,Object? avatar = null,Object? type = null,Object? premium = null,Object? expiration = null,}) {
-  return _then(_self.copyWith(
+  return _then(DebridAccountInfo(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -243,16 +249,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridAccountInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.points, points) || other.points == points)&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.type, type) || other.type == type)&&(identical(other.premium, premium) || other.premium == premium)&&(identical(other.expiration, expiration) || other.expiration == expiration));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridAccountInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.username, username) || other.username == username)&&(identical(other.email, email) || other.email == email)&&(identical(other.points, points) || other.points == points)&&(identical(other.locale, locale) || other.locale == locale)&&(identical(other.avatar, avatar) || other.avatar == avatar)&&(identical(other.type, type) || other.type == type)&&(identical(other.premium, premium) || other.premium == premium)&&(identical(other.expiration, expiration) || other.expiration == expiration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,username,email,points,locale,avatar,type,premium,expiration);
+int get hashCode {
+    return Object.hash(runtimeType,id,username,email,points,locale,avatar,type,premium,expiration);
+}
 
 @override
 String toString() {
-  return 'DebridAccountInfo(id: $id, username: $username, email: $email, points: $points, locale: $locale, avatar: $avatar, type: $type, premium: $premium, expiration: $expiration)';
+    return 'DebridAccountInfo(id: $id, username: $username, email: $email, points: $points, locale: $locale, avatar: $avatar, type: $type, premium: $premium, expiration: $expiration)';
 }
 
 
@@ -315,16 +323,21 @@ $DebridTorrentFileCopyWith<DebridTorrentFile> get copyWith => _$DebridTorrentFil
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridTorrentFile&&(identical(other.id, id) || other.id == id)&&(identical(other.path, path) || other.path == path)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.selected, selected) || other.selected == selected));
+  final _this = this as DebridTorrentFile;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridTorrentFile&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.path, _this.path) || other.path == _this.path)&&(identical(other.bytes, _this.bytes) || other.bytes == _this.bytes)&&(identical(other.selected, _this.selected) || other.selected == _this.selected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,path,bytes,selected);
+int get hashCode {
+  final _this = this as DebridTorrentFile;
+  return Object.hash(runtimeType,_this.id,_this.path,_this.bytes,_this.selected);
+}
 
 @override
 String toString() {
-  return 'DebridTorrentFile(id: $id, path: $path, bytes: $bytes, selected: $selected)';
+  final _this = this as DebridTorrentFile;
+  return 'DebridTorrentFile(id: ${_this.id}, path: ${_this.path}, bytes: ${_this.bytes}, selected: ${_this.selected})';
 }
 
 
@@ -353,7 +366,7 @@ class _$DebridTorrentFileCopyWithImpl<$Res>
 /// Create a copy of DebridTorrentFile
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? path = null,Object? bytes = null,Object? selected = null,}) {
-  return _then(_self.copyWith(
+  return _then(DebridTorrentFile(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable
 as String,bytes: null == bytes ? _self.bytes : bytes // ignore: cast_nullable_to_non_nullable
@@ -520,16 +533,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridTorrentFile&&(identical(other.id, id) || other.id == id)&&(identical(other.path, path) || other.path == path)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.selected, selected) || other.selected == selected));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridTorrentFile&&(identical(other.id, id) || other.id == id)&&(identical(other.path, path) || other.path == path)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.selected, selected) || other.selected == selected));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,path,bytes,selected);
+int get hashCode {
+    return Object.hash(runtimeType,id,path,bytes,selected);
+}
 
 @override
 String toString() {
-  return 'DebridTorrentFile(id: $id, path: $path, bytes: $bytes, selected: $selected)';
+    return 'DebridTorrentFile(id: $id, path: $path, bytes: $bytes, selected: $selected)';
 }
 
 
@@ -587,16 +602,21 @@ $DebridTorrentInfoCopyWith<DebridTorrentInfo> get copyWith => _$DebridTorrentInf
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridTorrentInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.filename, filename) || other.filename == filename)&&(identical(other.originalFilename, originalFilename) || other.originalFilename == originalFilename)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.originalBytes, originalBytes) || other.originalBytes == originalBytes)&&(identical(other.host, host) || other.host == host)&&(identical(other.split, split) || other.split == split)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&(identical(other.added, added) || other.added == added)&&const DeepCollectionEquality().equals(other.files, files)&&const DeepCollectionEquality().equals(other.links, links)&&(identical(other.ended, ended) || other.ended == ended)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders));
+  final _this = this as DebridTorrentInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridTorrentInfo&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.filename, _this.filename) || other.filename == _this.filename)&&(identical(other.originalFilename, _this.originalFilename) || other.originalFilename == _this.originalFilename)&&(identical(other.hash, _this.hash) || other.hash == _this.hash)&&(identical(other.bytes, _this.bytes) || other.bytes == _this.bytes)&&(identical(other.originalBytes, _this.originalBytes) || other.originalBytes == _this.originalBytes)&&(identical(other.host, _this.host) || other.host == _this.host)&&(identical(other.split, _this.split) || other.split == _this.split)&&(identical(other.progress, _this.progress) || other.progress == _this.progress)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.added, _this.added) || other.added == _this.added)&&const DeepCollectionEquality().equals(other.files, _this.files)&&const DeepCollectionEquality().equals(other.links, _this.links)&&(identical(other.ended, _this.ended) || other.ended == _this.ended)&&(identical(other.speed, _this.speed) || other.speed == _this.speed)&&(identical(other.seeders, _this.seeders) || other.seeders == _this.seeders));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,filename,originalFilename,hash,bytes,originalBytes,host,split,progress,status,added,const DeepCollectionEquality().hash(files),const DeepCollectionEquality().hash(links),ended,speed,seeders);
+int get hashCode {
+  final _this = this as DebridTorrentInfo;
+  return Object.hash(runtimeType,_this.id,_this.filename,_this.originalFilename,_this.hash,_this.bytes,_this.originalBytes,_this.host,_this.split,_this.progress,_this.status,_this.added,const DeepCollectionEquality().hash(_this.files),const DeepCollectionEquality().hash(_this.links),_this.ended,_this.speed,_this.seeders);
+}
 
 @override
 String toString() {
-  return 'DebridTorrentInfo(id: $id, filename: $filename, originalFilename: $originalFilename, hash: $hash, bytes: $bytes, originalBytes: $originalBytes, host: $host, split: $split, progress: $progress, status: $status, added: $added, files: $files, links: $links, ended: $ended, speed: $speed, seeders: $seeders)';
+  final _this = this as DebridTorrentInfo;
+  return 'DebridTorrentInfo(id: ${_this.id}, filename: ${_this.filename}, originalFilename: ${_this.originalFilename}, hash: ${_this.hash}, bytes: ${_this.bytes}, originalBytes: ${_this.originalBytes}, host: ${_this.host}, split: ${_this.split}, progress: ${_this.progress}, status: ${_this.status}, added: ${_this.added}, files: ${_this.files}, links: ${_this.links}, ended: ${_this.ended}, speed: ${_this.speed}, seeders: ${_this.seeders})';
 }
 
 
@@ -625,7 +645,7 @@ class _$DebridTorrentInfoCopyWithImpl<$Res>
 /// Create a copy of DebridTorrentInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? filename = null,Object? originalFilename = null,Object? hash = null,Object? bytes = null,Object? originalBytes = null,Object? host = null,Object? split = null,Object? progress = null,Object? status = null,Object? added = null,Object? files = null,Object? links = null,Object? ended = freezed,Object? speed = freezed,Object? seeders = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DebridTorrentInfo(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,filename: null == filename ? _self.filename : filename // ignore: cast_nullable_to_non_nullable
 as String,originalFilename: null == originalFilename ? _self.originalFilename : originalFilename // ignore: cast_nullable_to_non_nullable
@@ -783,7 +803,7 @@ return $default(_that.id,_that.filename,_that.originalFilename,_that.hash,_that.
 @JsonSerializable()
 
 class _DebridTorrentInfo implements DebridTorrentInfo {
-  const _DebridTorrentInfo({required this.id, required this.filename, required this.originalFilename, required this.hash, required this.bytes, required this.originalBytes, required this.host, required this.split, required this.progress, required this.status, required this.added, required final  List<DebridTorrentFile> files, required final  List<String> links, this.ended, this.speed, this.seeders}): _files = files,_links = links;
+  const _DebridTorrentInfo({required this.id, required this.filename, required this.originalFilename, required this.hash, required this.bytes, required this.originalBytes, required this.host, required this.split, required this.progress, required this.status, required this.added, required  List<DebridTorrentFile> files, required  List<String> links, this.ended, this.speed, this.seeders}): _files = files,_links = links;
   factory _DebridTorrentInfo.fromJson(Map<String, dynamic> json) => _$DebridTorrentInfoFromJson(json);
 
 @override final  String id;
@@ -828,16 +848,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridTorrentInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.filename, filename) || other.filename == filename)&&(identical(other.originalFilename, originalFilename) || other.originalFilename == originalFilename)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.originalBytes, originalBytes) || other.originalBytes == originalBytes)&&(identical(other.host, host) || other.host == host)&&(identical(other.split, split) || other.split == split)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&(identical(other.added, added) || other.added == added)&&const DeepCollectionEquality().equals(other._files, _files)&&const DeepCollectionEquality().equals(other._links, _links)&&(identical(other.ended, ended) || other.ended == ended)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridTorrentInfo&&(identical(other.id, id) || other.id == id)&&(identical(other.filename, filename) || other.filename == filename)&&(identical(other.originalFilename, originalFilename) || other.originalFilename == originalFilename)&&(identical(other.hash, hash) || other.hash == hash)&&(identical(other.bytes, bytes) || other.bytes == bytes)&&(identical(other.originalBytes, originalBytes) || other.originalBytes == originalBytes)&&(identical(other.host, host) || other.host == host)&&(identical(other.split, split) || other.split == split)&&(identical(other.progress, progress) || other.progress == progress)&&(identical(other.status, status) || other.status == status)&&(identical(other.added, added) || other.added == added)&&const DeepCollectionEquality().equals(other.files, _files)&&const DeepCollectionEquality().equals(other.links, _links)&&(identical(other.ended, ended) || other.ended == ended)&&(identical(other.speed, speed) || other.speed == speed)&&(identical(other.seeders, seeders) || other.seeders == seeders));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,filename,originalFilename,hash,bytes,originalBytes,host,split,progress,status,added,const DeepCollectionEquality().hash(_files),const DeepCollectionEquality().hash(_links),ended,speed,seeders);
+int get hashCode {
+    return Object.hash(runtimeType,id,filename,originalFilename,hash,bytes,originalBytes,host,split,progress,status,added,const DeepCollectionEquality().hash(_files),const DeepCollectionEquality().hash(_links),ended,speed,seeders);
+}
 
 @override
 String toString() {
-  return 'DebridTorrentInfo(id: $id, filename: $filename, originalFilename: $originalFilename, hash: $hash, bytes: $bytes, originalBytes: $originalBytes, host: $host, split: $split, progress: $progress, status: $status, added: $added, files: $files, links: $links, ended: $ended, speed: $speed, seeders: $seeders)';
+    return 'DebridTorrentInfo(id: $id, filename: $filename, originalFilename: $originalFilename, hash: $hash, bytes: $bytes, originalBytes: $originalBytes, host: $host, split: $split, progress: $progress, status: $status, added: $added, files: $files, links: $links, ended: $ended, speed: $speed, seeders: $seeders)';
 }
 
 
@@ -907,16 +929,21 @@ $DebridStreamResponseCopyWith<DebridStreamResponse> get copyWith => _$DebridStre
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridStreamResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.fileId, fileId) || other.fileId == fileId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.streamUrl, streamUrl) || other.streamUrl == streamUrl));
+  final _this = this as DebridStreamResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DebridStreamResponse&&(identical(other.torrentId, _this.torrentId) || other.torrentId == _this.torrentId)&&(identical(other.fileId, _this.fileId) || other.fileId == _this.fileId)&&(identical(other.fileName, _this.fileName) || other.fileName == _this.fileName)&&(identical(other.streamUrl, _this.streamUrl) || other.streamUrl == _this.streamUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,fileId,fileName,streamUrl);
+int get hashCode {
+  final _this = this as DebridStreamResponse;
+  return Object.hash(runtimeType,_this.torrentId,_this.fileId,_this.fileName,_this.streamUrl);
+}
 
 @override
 String toString() {
-  return 'DebridStreamResponse(torrentId: $torrentId, fileId: $fileId, fileName: $fileName, streamUrl: $streamUrl)';
+  final _this = this as DebridStreamResponse;
+  return 'DebridStreamResponse(torrentId: ${_this.torrentId}, fileId: ${_this.fileId}, fileName: ${_this.fileName}, streamUrl: ${_this.streamUrl})';
 }
 
 
@@ -945,7 +972,7 @@ class _$DebridStreamResponseCopyWithImpl<$Res>
 /// Create a copy of DebridStreamResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? torrentId = null,Object? fileId = null,Object? fileName = null,Object? streamUrl = null,}) {
-  return _then(_self.copyWith(
+  return _then(DebridStreamResponse(
 torrentId: null == torrentId ? _self.torrentId : torrentId // ignore: cast_nullable_to_non_nullable
 as String,fileId: null == fileId ? _self.fileId : fileId // ignore: cast_nullable_to_non_nullable
 as int,fileName: null == fileName ? _self.fileName : fileName // ignore: cast_nullable_to_non_nullable
@@ -1112,16 +1139,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridStreamResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.fileId, fileId) || other.fileId == fileId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.streamUrl, streamUrl) || other.streamUrl == streamUrl));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DebridStreamResponse&&(identical(other.torrentId, torrentId) || other.torrentId == torrentId)&&(identical(other.fileId, fileId) || other.fileId == fileId)&&(identical(other.fileName, fileName) || other.fileName == fileName)&&(identical(other.streamUrl, streamUrl) || other.streamUrl == streamUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,torrentId,fileId,fileName,streamUrl);
+int get hashCode {
+    return Object.hash(runtimeType,torrentId,fileId,fileName,streamUrl);
+}
 
 @override
 String toString() {
-  return 'DebridStreamResponse(torrentId: $torrentId, fileId: $fileId, fileName: $fileName, streamUrl: $streamUrl)';
+    return 'DebridStreamResponse(torrentId: $torrentId, fileId: $fileId, fileName: $fileName, streamUrl: $streamUrl)';
 }
 
 

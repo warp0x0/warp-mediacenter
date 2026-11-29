@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'health.dart';
@@ -9,6 +9,7 @@ part of 'health.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -28,16 +29,21 @@ $DatabaseHealthCopyWith<DatabaseHealth> get copyWith => _$DatabaseHealthCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is DatabaseHealth&&(identical(other.status, status) || other.status == status)&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.message, message) || other.message == message));
+  final _this = this as DatabaseHealth;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is DatabaseHealth&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.message, _this.message) || other.message == _this.message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,schemaVersion,message);
+int get hashCode {
+  final _this = this as DatabaseHealth;
+  return Object.hash(runtimeType,_this.status,_this.schemaVersion,_this.message);
+}
 
 @override
 String toString() {
-  return 'DatabaseHealth(status: $status, schemaVersion: $schemaVersion, message: $message)';
+  final _this = this as DatabaseHealth;
+  return 'DatabaseHealth(status: ${_this.status}, schemaVersion: ${_this.schemaVersion}, message: ${_this.message})';
 }
 
 
@@ -66,7 +72,7 @@ class _$DatabaseHealthCopyWithImpl<$Res>
 /// Create a copy of DatabaseHealth
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? schemaVersion = freezed,Object? message = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(DatabaseHealth(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,schemaVersion: freezed == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int?,message: freezed == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
@@ -231,16 +237,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DatabaseHealth&&(identical(other.status, status) || other.status == status)&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _DatabaseHealth&&(identical(other.status, status) || other.status == status)&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.message, message) || other.message == message));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,schemaVersion,message);
+int get hashCode {
+    return Object.hash(runtimeType,status,schemaVersion,message);
+}
 
 @override
 String toString() {
-  return 'DatabaseHealth(status: $status, schemaVersion: $schemaVersion, message: $message)';
+    return 'DatabaseHealth(status: $status, schemaVersion: $schemaVersion, message: $message)';
 }
 
 
@@ -297,16 +305,21 @@ $HealthSubsystemsCopyWith<HealthSubsystems> get copyWith => _$HealthSubsystemsCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthSubsystems&&(identical(other.database, database) || other.database == database)&&const DeepCollectionEquality().equals(other.services, services));
+  final _this = this as HealthSubsystems;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthSubsystems&&(identical(other.database, _this.database) || other.database == _this.database)&&const DeepCollectionEquality().equals(other.services, _this.services));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,database,const DeepCollectionEquality().hash(services));
+int get hashCode {
+  final _this = this as HealthSubsystems;
+  return Object.hash(runtimeType,_this.database,const DeepCollectionEquality().hash(_this.services));
+}
 
 @override
 String toString() {
-  return 'HealthSubsystems(database: $database, services: $services)';
+  final _this = this as HealthSubsystems;
+  return 'HealthSubsystems(database: ${_this.database}, services: ${_this.services})';
 }
 
 
@@ -335,7 +348,7 @@ class _$HealthSubsystemsCopyWithImpl<$Res>
 /// Create a copy of HealthSubsystems
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? database = null,Object? services = null,}) {
-  return _then(_self.copyWith(
+  return _then(HealthSubsystems(
 database: null == database ? _self.database : database // ignore: cast_nullable_to_non_nullable
 as DatabaseHealth,services: null == services ? _self.services : services // ignore: cast_nullable_to_non_nullable
 as Map<String, dynamic>,
@@ -488,7 +501,7 @@ return $default(_that.database,_that.services);case _:
 @JsonSerializable()
 
 class _HealthSubsystems implements HealthSubsystems {
-  const _HealthSubsystems({required this.database, final  Map<String, dynamic> services = const {}}): _services = services;
+  const _HealthSubsystems({required this.database,  Map<String, dynamic> services = const {}}): _services = services;
   factory _HealthSubsystems.fromJson(Map<String, dynamic> json) => _$HealthSubsystemsFromJson(json);
 
 @override final  DatabaseHealth database;
@@ -513,16 +526,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthSubsystems&&(identical(other.database, database) || other.database == database)&&const DeepCollectionEquality().equals(other._services, _services));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthSubsystems&&(identical(other.database, database) || other.database == database)&&const DeepCollectionEquality().equals(other.services, _services));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,database,const DeepCollectionEquality().hash(_services));
+int get hashCode {
+    return Object.hash(runtimeType,database,const DeepCollectionEquality().hash(_services));
+}
 
 @override
 String toString() {
-  return 'HealthSubsystems(database: $database, services: $services)';
+    return 'HealthSubsystems(database: $database, services: $services)';
 }
 
 
@@ -587,16 +602,21 @@ $HealthResponseCopyWith<HealthResponse> get copyWith => _$HealthResponseCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.service, service) || other.service == service)&&(identical(other.subsystems, subsystems) || other.subsystems == subsystems));
+  final _this = this as HealthResponse;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is HealthResponse&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.service, _this.service) || other.service == _this.service)&&(identical(other.subsystems, _this.subsystems) || other.subsystems == _this.subsystems));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,service,subsystems);
+int get hashCode {
+  final _this = this as HealthResponse;
+  return Object.hash(runtimeType,_this.status,_this.service,_this.subsystems);
+}
 
 @override
 String toString() {
-  return 'HealthResponse(status: $status, service: $service, subsystems: $subsystems)';
+  final _this = this as HealthResponse;
+  return 'HealthResponse(status: ${_this.status}, service: ${_this.service}, subsystems: ${_this.subsystems})';
 }
 
 
@@ -625,7 +645,7 @@ class _$HealthResponseCopyWithImpl<$Res>
 /// Create a copy of HealthResponse
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? service = null,Object? subsystems = null,}) {
-  return _then(_self.copyWith(
+  return _then(HealthResponse(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as String,service: null == service ? _self.service : service // ignore: cast_nullable_to_non_nullable
 as String,subsystems: null == subsystems ? _self.subsystems : subsystems // ignore: cast_nullable_to_non_nullable
@@ -799,16 +819,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.service, service) || other.service == service)&&(identical(other.subsystems, subsystems) || other.subsystems == subsystems));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _HealthResponse&&(identical(other.status, status) || other.status == status)&&(identical(other.service, service) || other.service == service)&&(identical(other.subsystems, subsystems) || other.subsystems == subsystems));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,status,service,subsystems);
+int get hashCode {
+    return Object.hash(runtimeType,status,service,subsystems);
+}
 
 @override
 String toString() {
-  return 'HealthResponse(status: $status, service: $service, subsystems: $subsystems)';
+    return 'HealthResponse(status: $status, service: $service, subsystems: $subsystems)';
 }
 
 
