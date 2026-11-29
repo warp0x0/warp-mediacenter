@@ -10,6 +10,7 @@ from warp_mediacenter.backend.plugins.contracts.catalog import (
 from warp_mediacenter.backend.plugins.contracts.common import (
     CATEGORY_CATALOG,
     CATEGORY_PROVIDER,
+    CATEGORY_RESOLVER,
     CATEGORY_SKIN,
     CATEGORY_TRACKER,
     ERROR_HTTP_STATUS,
@@ -27,10 +28,16 @@ from warp_mediacenter.backend.plugins.contracts.common import (
     response_data,
 )
 from warp_mediacenter.backend.plugins.contracts.lifecycle import LifecycleAction
+from warp_mediacenter.backend.plugins.contracts.resolver import (
+    JobState,
+    ResolverAction,
+    ResolverCapability,
+)
 
 __all__ = [
     "CATEGORY_CATALOG",
     "CATEGORY_PROVIDER",
+    "CATEGORY_RESOLVER",
     "CATEGORY_SKIN",
     "CATEGORY_TRACKER",
     "ERROR_HTTP_STATUS",
@@ -40,10 +47,13 @@ __all__ = [
     "CatalogListDef",
     "CatalogPage",
     "ErrorCode",
+    "JobState",
     "LifecycleAction",
     "MediaRef",
     "PLUGIN_CATEGORIES",
     "PluginCategory",
+    "ResolverAction",
+    "ResolverCapability",
     "err",
     "error_code",
     "get_category",

@@ -13,10 +13,9 @@ from warp_mediacenter.backend.information_handlers.torrent_models import (
     TorrentResult,
     TorrentSearchResponse,
 )
-from warp_mediacenter.backend.player.debrid.client import RealDebridClient
 from warp_mediacenter.config.settings.torrent import (
     TorrentSettings,
-    get_torrent_debrid_settings,
+    get_torrent_settings,
 )
 
 log = get_logger(__name__)
@@ -35,38 +34,6 @@ _TV_PATTERN_RE = re.compile(
     r"|\bMini[\s._-]Series\b",       # Mini-Series
     re.IGNORECASE,
 )
-
-# Real Debrid blocked/problematic tags (May 2026 French FNEF law compliance)
-# Sources: RD community reports, FNEF notices, public tracker announcements
-#
-# "WEB" source family — all three forms must be blocked:
-#   WEB-DL / WEBDL / WEB.DL       → explicit download rip
-#   WEBRip / WEB-Rip / WEB.Rip    → re-encoded web download
-#   WEB <codec>  (no DL/Rip)      → standalone WEB source tag, e.g.
-#                                    "1080p WEB H264-GROUP", "720p WEB x265"
-#                                    This is the form the old filter MISSED.
-_RD_BLOCKED_PATTERNS: List[re.Pattern] = [
-    # WEB-DL variants
-    re.compile(r"\bWEB[-.]?DL\b", re.IGNORECASE),
-    # WEBRip variants
-    re.compile(r"\bWEB[-.]?Rip\b", re.IGNORECASE),
-    # Standalone WEB source tag followed by a video codec.
-    # Matches: "WEB H264", "WEB-H264", "WEB.H265", "WEB x265", "WEB HEVC", etc.
-    # Uses a word-boundary after the codec so "WEB H264-GROUP" also matches.
-    re.compile(r"\bWEB[\s._-]+(?:H26[45]|x26[45]|HEVC|AVC)\b", re.IGNORECASE),
-    # Release groups blocked by RD
-    re.compile(r"\bYTS\b", re.IGNORECASE),
-    re.compile(r"\[?RARBG\]?", re.IGNORECASE),
-    re.compile(r"\[?EZTV\]?", re.IGNORECASE),
-    re.compile(r"\[?RARTV\]?", re.IGNORECASE),
-    # Streaming-platform origin tags blocked by RD
-    re.compile(r"\bAMZN\b", re.IGNORECASE),   # Amazon
-    re.compile(r"\bNF\b", re.IGNORECASE),     # Netflix
-    re.compile(r"\bCR\b", re.IGNORECASE),     # Crunchyroll
-    re.compile(r"\bDSNP\b", re.IGNORECASE),   # Disney+
-    re.compile(r"\bATVP\b", re.IGNORECASE),   # Apple TV+
-    re.compile(r"\bHMAX\b", re.IGNORECASE),   # HBO Max / Max
-]
 
 # ── Non-video content filters ─────────────────────────────────────────────────
 # Executable / installer file extensions embedded in the torrent name
@@ -174,16 +141,12 @@ def _fuzzy_score(torrent_name: str, query: str) -> float:
 
 
 class TorrentSearchService:
-    """Searches torrents via Torrent-API-Py, checks RealDebrid cache availability,
-    filters, ranks, and returns structured results."""
+    """Searches torrents via Torrent-API-Py, filters, ranks, and returns
+    structured results.  Screening against the active resolver happens in the
+    route, per request, so cached results never carry one resolver's verdict."""
 
-    def __init__(
-        self,
-        settings: Optional[TorrentSettings] = None,
-        debrid_client: Optional[RealDebridClient] = None,
-    ) -> None:
-        self._settings = settings or get_torrent_debrid_settings().torrent
-        self._debrid_client = debrid_client
+    def __init__(self, settings: Optional[TorrentSettings] = None) -> None:
+        self._settings = settings or get_torrent_settings()
 
     def search(
         self,
@@ -194,7 +157,7 @@ class TorrentSearchService:
         year: Optional[int] = None,
         limit: Optional[int] = None,
     ) -> TorrentSearchResponse:
-        """Search for torrents and return ranked results split by cache status.
+        """Search for torrents and return ranked results.
 
         Args:
             query: Base search term (title)
@@ -205,7 +168,7 @@ class TorrentSearchService:
             limit: Max results per site (0 = site default)
 
         Returns:
-            TorrentSearchResponse with cached and uncached results.
+            TorrentSearchResponse with the ranked results.
         """
         search_query = self._build_query(query, media_type, season, episode, year)
 
@@ -255,13 +218,8 @@ class TorrentSearchService:
         base   = self._filter_by_fuzzy_match(base, query, year)
         base   = self._filter_by_media_type(base, media_type)
 
-        # unfiltered = pre-RD-exclusion (broader); filtered = after RD exclusions
-        unfiltered_results = self._sort_results(base)
-        filtered_results   = self._sort_results(self._filter_rd_exclusions(base))
-
         response = TorrentSearchResponse(
-            filtered=filtered_results,
-            unfiltered=unfiltered_results,
+            results=self._sort_results(base),
             query=search_query,
             media_type=media_type,
         )
@@ -271,8 +229,7 @@ class TorrentSearchService:
         log.info(
             "torrent_search_complete",
             query=search_query,
-            filtered=len(filtered_results),
-            unfiltered=len(unfiltered_results),
+            results=len(response.results),
         )
         return response
 
@@ -321,11 +278,10 @@ class TorrentSearchService:
     def _rebuild_response(self, cached_json: str, media_type: str) -> TorrentSearchResponse:
         """Rebuild TorrentSearchResponse from cached JSON."""
         data = json.loads(cached_json)
-        filtered   = [self._dict_to_result(t) for t in data.get("filtered", [])]
-        unfiltered = [self._dict_to_result(t) for t in data.get("unfiltered", [])]
+        # Rows written before resolver screening moved out carry "unfiltered".
+        raw = data.get("results") or data.get("unfiltered") or []
         return TorrentSearchResponse(
-            filtered=filtered,
-            unfiltered=unfiltered,
+            results=[self._dict_to_result(t) for t in raw],
             query=data.get("query", ""),
             media_type=media_type,
         )
@@ -342,7 +298,6 @@ class TorrentSearchService:
             size_bytes=int(d.get("size_bytes", 0)),
             source_site=d.get("source_site", ""),
             quality=d.get("quality", "unknown"),
-            is_cached=bool(d.get("is_cached", False)),
             uploader=d.get("uploader", ""),
             date=d.get("date", ""),
             match_score=float(d.get("match_score", 0.0)),
@@ -506,22 +461,6 @@ class TorrentSearchService:
         log.debug("non_video_filter", before=len(results), after=len(kept))
         return kept
 
-    @staticmethod
-    def _filter_rd_exclusions(results: List[TorrentResult]) -> List[TorrentResult]:
-        """Remove torrents that match Real Debrid blocked tags/groups.
-
-        RD started blocking a broad set of web-sourced and streaming-platform
-        releases under French FNEF law pressure (May 2026).  Keeping these in
-        the results would lead to add-to-debrid failures at play time.
-        """
-        kept: List[TorrentResult] = []
-        for r in results:
-            blocked = any(pat.search(r.name) for pat in _RD_BLOCKED_PATTERNS)
-            if not blocked:
-                kept.append(r)
-        log.debug("rd_exclusion_filter", before=len(results), after=len(kept))
-        return kept
-
     # ------------------------------------------------------------------
     # Sorting
     # ------------------------------------------------------------------
@@ -543,32 +482,3 @@ class TorrentSearchService:
 
         return sorted(results, key=_sort_key)
 
-    def _check_cache_availability(self, hashes: List[str]) -> tuple:
-        """Check which hashes are cached on RealDebrid.
-
-        Returns a (cached_set, check_ok) tuple. check_ok is False
-        if the API call failed (e.g., auth error), meaning results
-        should not be cached.
-        """
-        if not self._debrid_client or not hashes:
-            return set(), False
-
-        log.info("cache_check_start", hash_count=len(hashes))
-
-        try:
-            norm_hashes = [h.upper().strip() for h in hashes]
-            availability = self._debrid_client.get_instant_availability(norm_hashes)
-            log.info("cache_check_response", entries=len(availability) if isinstance(availability, dict) else type(availability).__name__)
-            cached: set = set()
-            for h in hashes:
-                h_norm = h.upper().strip()
-                entry = availability.get(h_norm)
-                if entry and isinstance(entry, dict):
-                    rd_info = entry.get("rd")
-                    if rd_info:
-                        cached.add(h)
-            log.info("cache_check_result", cached=len(cached), total=len(hashes))
-            return cached, True
-        except Exception as exc:
-            log.warning("cache_check_failed", error=str(exc)[:200])
-            return set(), False

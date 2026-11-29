@@ -17,8 +17,6 @@ from warp_mediacenter.backend.information_handlers.trakt_manager import (
     TraktManager,
 )
 from warp_mediacenter.backend.information_handlers.torrent_search import TorrentSearchService
-from warp_mediacenter.backend.player.debrid.client import RealDebridClient
-from warp_mediacenter.backend.player.debrid.oauth import RealDebridOAuthError
 from warp_mediacenter.backend.persistence import (
     connection as db_connection,
     has_local_source,
@@ -159,66 +157,8 @@ def _handle_tmdb_catalog(args: argparse.Namespace) -> None:
 
 
 # ------------------------------------------------------------------
-# RealDebrid / Torrent CLI handlers
+# Torrent CLI handlers
 # ------------------------------------------------------------------
-
-def _handle_debrid_auth(_: argparse.Namespace) -> None:
-    """Start RealDebrid OAuth2 device flow."""
-    client = RealDebridClient()
-    try:
-        info = client.start_device_auth()
-    except RealDebridOAuthError as exc:
-        exit_with_error(f"OAuth error: {exc}")
-        return
-    except Exception as exc:
-        exit_with_error(str(exc))
-        return
-
-    print(f"\nRealDebrid Device Authorization")
-    print(f"{'=' * 40}")
-    print(f"  URL:   {info['verification_url']}")
-    print(f"  Code:  {info['user_code']}")
-    print(f"  Expires in: {info['expires_in']} seconds")
-    print(f"\nOpen the URL in your browser and enter the code.")
-    print(f"Then run: media debrid complete <device_code>\n")
-    print_json(info)
-
-
-def _handle_debrid_complete(args: argparse.Namespace) -> None:
-    """Complete RealDebrid OAuth2 flow with device code."""
-    client = RealDebridClient()
-    try:
-        token = client.complete_device_auth(args.device_code)
-    except RealDebridOAuthError as exc:
-        exit_with_error(f"OAuth error: {exc}")
-        return
-    except Exception as exc:
-        exit_with_error(str(exc))
-        return
-
-    print("RealDebrid authentication successful!")
-    print_json(token)
-
-
-def _handle_debrid_status(_: argparse.Namespace) -> None:
-    """Show RealDebrid account info."""
-    client = RealDebridClient()
-    try:
-        user = client.get_user()
-    except RealDebridOAuthError as exc:
-        exit_with_error(f"Authentication required. Run: media debrid auth\nError: {exc}")
-        return
-    except Exception as exc:
-        exit_with_error(str(exc))
-        return
-
-    print_json(user)
-
-
-def _handle_torrent_auth(args: argparse.Namespace) -> None:
-    """Alias for debrid auth."""
-    _handle_debrid_auth(args)
-
 
 def _handle_torrent_search(args: argparse.Namespace) -> None:
     """Search for torrents via Torrent-API-Py."""
@@ -238,78 +178,13 @@ def _handle_torrent_search(args: argparse.Namespace) -> None:
 
     output = results.to_dict()
     print(f"\nQuery: {results.query}")
-    print(f"Total results: {results.total_results}")
-    print(f"Cached (instant): {len(results.cached)}")
-    print(f"Uncached (needs download): {len(results.uncached)}")
-    print(f"\n--- Cached Results ---")
-    for i, t in enumerate(results.cached, 1):
-        print(f"  {i}. [{t.quality}] {t.name}")
-        print(f"     Seeders: {t.seeders} | Size: {t.size} | Source: {t.source_site}")
-        print(f"     Match: {t.match_score:.2f} | Hash: {t.hash}")
-    print(f"\n--- Uncached Results ---")
-    for i, t in enumerate(results.uncached, 1):
+    print(f"Results: {len(results.results)}")
+    for i, t in enumerate(results.results, 1):
         print(f"  {i}. [{t.quality}] {t.name}")
         print(f"     Seeders: {t.seeders} | Size: {t.size} | Source: {t.source_site}")
         print(f"     Match: {t.match_score:.2f} | Hash: {t.hash}")
     print()
     print_json(output)
-
-
-def _handle_torrent_status(_: argparse.Namespace) -> None:
-    """Show active RealDebrid torrents."""
-    client = RealDebridClient()
-    try:
-        torrents = client.list_torrents(limit=20)
-    except RealDebridOAuthError as exc:
-        exit_with_error(f"Authentication required. Run: media debrid auth\nError: {exc}")
-        return
-    except Exception as exc:
-        exit_with_error(str(exc))
-        return
-
-    if not torrents:
-        print("No active torrents.")
-        return
-
-    print(f"\nActive Torrents ({len(torrents)}):")
-    print(f"{'=' * 80}")
-    for t in torrents:
-        status = t.get("status", "unknown")
-        progress = t.get("progress", 0)
-        filename = t.get("filename", "unknown")
-        speed = t.get("speed", 0)
-        seeders = t.get("seeders", 0)
-        print(f"  [{status}] {progress}% - {filename}")
-        if speed:
-            print(f"    Speed: {speed / 1024 / 1024:.1f} MB/s | Seeders: {seeders}")
-    print()
-
-
-def _handle_torrent_cache_check(args: argparse.Namespace) -> None:
-    """Check instant availability for torrent hashes."""
-    debrid = RealDebridClient()
-    hashes = args.hashes.split(",") if args.hashes else []
-    if not hashes:
-        exit_with_error("Provide comma-separated torrent hashes to check.")
-        return
-
-    try:
-        availability = debrid.get_instant_availability(hashes)
-    except Exception as exc:
-        exit_with_error(f"Cache check failed: {exc}")
-        return
-
-    cached = [h for h in hashes if h in availability and availability[h].get("rd")]
-    uncached = [h for h in hashes if h not in availability or not availability[h].get("rd")]
-
-    print(f"\nCache Check Results:")
-    print(f"  Cached: {len(cached)}/{len(hashes)}")
-    for h in cached:
-        print(f"    [CACHED] {h}")
-    for h in uncached:
-        print(f"    [UNCACHED] {h}")
-    print()
-    print_json(availability)
 
 
 def _handle_scrobble_status(_: argparse.Namespace) -> None:
@@ -836,13 +711,10 @@ def _build_parser() -> argparse.ArgumentParser:
     trakt_search_cmd.add_argument("--year", type=int, help="Restrict search to a given year.")
     trakt_search_cmd.set_defaults(func=_handle_search_trakt)
 
-    # Torrent / RealDebrid ------------------------------------------------
-    torrent_parser = build_subparser(subparsers, "torrent", help="Search torrents and stream via RealDebrid.")
+    # Torrent ---------------------------------------------------------------
+    torrent_parser = build_subparser(subparsers, "torrent", help="Search torrents via Torrent-API-Py.")
     torrent_sub = torrent_parser.add_subparsers(dest="torrent_command")
     require_subcommand(torrent_sub)
-
-    torrent_auth_cmd = build_subparser(torrent_sub, "auth", help="Start RealDebrid OAuth2 device flow.")
-    torrent_auth_cmd.set_defaults(func=_handle_torrent_auth)
 
     torrent_search_cmd = build_subparser(torrent_sub, "search", help="Search for torrents by title.")
     torrent_search_cmd.add_argument("query", help="Title to search for.")
@@ -853,27 +725,6 @@ def _build_parser() -> argparse.ArgumentParser:
     torrent_search_cmd.add_argument("--limit", type=int, default=20, help="Max results per site.")
     torrent_search_cmd.set_defaults(func=_handle_torrent_search)
 
-    torrent_status_cmd = build_subparser(torrent_sub, "status", help="Show active RealDebrid torrents.")
-    torrent_status_cmd.set_defaults(func=_handle_torrent_status)
-
-    torrent_cache_cmd = build_subparser(torrent_sub, "cache-check", help="Check instant availability for torrent hashes.")
-    torrent_cache_cmd.add_argument("hashes", help="Comma-separated torrent info hashes.")
-    torrent_cache_cmd.set_defaults(func=_handle_torrent_cache_check)
-
-    # Debrid (alias) ------------------------------------------------------
-    debrid_parser = build_subparser(subparsers, "debrid", help="RealDebrid account and auth management.")
-    debrid_sub = debrid_parser.add_subparsers(dest="debrid_command")
-    require_subcommand(debrid_sub)
-
-    debrid_auth_cmd = build_subparser(debrid_sub, "auth", help="Start RealDebrid OAuth2 device flow.")
-    debrid_auth_cmd.set_defaults(func=_handle_debrid_auth)
-
-    debrid_complete_cmd = build_subparser(debrid_sub, "complete", help="Complete OAuth flow with device code.")
-    debrid_complete_cmd.add_argument("device_code", help="Device code from auth step.")
-    debrid_complete_cmd.set_defaults(func=_handle_debrid_complete)
-
-    debrid_status_cmd = build_subparser(debrid_sub, "status", help="Show RealDebrid account info.")
-    debrid_status_cmd.set_defaults(func=_handle_debrid_status)
 
     # Scrobble ------------------------------------------------------------
     scrobble_parser = build_subparser(subparsers, "scrobble", help="Trakt scrobble management and testing.")

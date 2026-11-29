@@ -9,7 +9,7 @@ import anyio.to_thread
 from fastapi import FastAPI
 
 from warp_mediacenter.backend.common.logging import get_logger
-from warp_mediacenter.backend.api.routes import torrent, stream, images, scrobble, library, player, subtitles, trakt, debrid, settings, collections, files, plugins
+from warp_mediacenter.backend.api.routes import torrent, stream, images, scrobble, library, player, subtitles, trakt, settings, collections, files, plugins
 from warp_mediacenter.backend.api.routes.discovery import search_router, catalog_router
 from warp_mediacenter.backend.api.middleware import (
     setup_cors,
@@ -83,7 +83,6 @@ def create_app(
     app.include_router(player.router, prefix="/api/v1/player", tags=["player"])
     app.include_router(subtitles.router, prefix="/api/v1/subtitles", tags=["subtitles"])
     app.include_router(trakt.router, prefix="/api/v1/trakt", tags=["trakt"])
-    app.include_router(debrid.router, prefix="/api/v1/debrid", tags=["debrid"])
     app.include_router(settings.router, prefix="/api/v1/settings", tags=["settings"])
     app.include_router(collections.router, prefix="/api/v1/collections", tags=["collections"])
     app.include_router(files.router, prefix="/api/v1/files", tags=["files"])
@@ -119,10 +118,8 @@ def _build_health_response() -> Dict[str, Any]:
     # Container services
     container = get_container()
     services = {}
-    if container.torrent_orchestrator is not None:
-        services["torrent_orchestrator"] = "ok"
-    if container.debrid_client is not None:
-        services["debrid_client"] = "ok"
+    if container.torrent_search_service is not None:
+        services["torrent_search"] = "ok"
     if container.preload_session_manager is not None:
         services["preload_session_manager"] = "ok"
     if container.subtitle_service is not None:
@@ -156,6 +153,9 @@ def _build_health_response() -> Dict[str, Any]:
                 plugins["catalog"] = catalog_service.health()
             except Exception as exc:  # noqa: BLE001
                 plugins["catalog"] = {"status": "error", "message": str(exc)}
+        resolver_service = getattr(container, "resolver_service", None)
+        if resolver_service is not None:
+            plugins["resolver"] = resolver_service.health()
         status["subsystems"]["plugins"] = plugins
 
     return status

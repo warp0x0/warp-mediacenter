@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import '../../api/api_client.dart';
 import '../../models/torrent.dart';
 import '../../models/preload.dart';
-import '../../models/debrid.dart';
 import '../../player/external_video_player.dart';
 import '../../theme/warp_tokens.dart';
 import '../shared/dpad_controls.dart';
@@ -19,13 +18,13 @@ import '../../navigation/after_frame.dart';
 // ─────────────────────────────────────────────────────────────────────────────
 // TorrentDialog — search → resolve → poll → stream → preload → navigate
 //
-// API flow (matches Tauri exactly):
-//   1. POST /api/v1/torrent/search  → filtered + unfiltered lists
-//   2. POST /api/v1/torrent/resolve (media_type + magnet) → torrent_id
-//   3. Poll GET /api/v1/torrent/status/{id} until 'downloaded'|'finished'
-//   4. GET /api/v1/debrid/torrent/{id} → file list, pick best video file
-//   5. GET /api/v1/debrid/stream/{id}/{file.id} → stream_url
-//   6. POST /api/v1/player/preload/session → playback_url → push /playback
+// API flow — resolving goes through whichever resolver plugin is enabled:
+//   1. POST /api/v1/torrent/search  → filtered + unfiltered lists + resolver
+//   2. POST /api/v1/torrent/resolve (media_type + magnet) → job_id
+//   3. Poll GET /api/v1/torrent/status/{job_id} until state == 'ready'
+//   4. GET /api/v1/torrent/stream/{job_id} → stream_url (backend picks the
+//      largest video file and refuses archives)
+//   5. POST /api/v1/player/preload/session → playback_url → push /playback
 // ─────────────────────────────────────────────────────────────────────────────
 
 enum _BannerKind { info, progress, success, error }
@@ -87,7 +86,9 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
   List<FocusNode> _resultFocusNodes = [];
 
   List<TorrentResult> _results = [];
-  Set<String> _rdSafeHashes = {};
+  Set<String> _safeHashes = {};
+  // Display name of the enabled resolver plugin; null when none is enabled.
+  String? _resolverName;
   bool _searching = false;
   bool _resolving = false;
   bool _hasSearched = false;
@@ -96,34 +97,9 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
   String?
   _preloadSessionId; // set while preload polling is active (used by cancel)
 
-  // Local confirm overlay (RD-blocked path)
+  // Local confirm overlay (resolver-blocked path)
   TorrentResult? _localConfirmResult;
   _LocalConfirmReason? _localConfirmReason;
-
-  static const _videoExts = {
-    '.mkv',
-    '.mp4',
-    '.avi',
-    '.m2ts',
-    '.ts',
-    '.mov',
-    '.wmv',
-    '.m4v',
-    '.iso',
-    '.vob',
-    '.mpg',
-    '.mpeg',
-  };
-  static const _archiveExts = {
-    '.rar',
-    '.zip',
-    '.7z',
-    '.gz',
-    '.tar',
-    '.001',
-    '.r01',
-    '.r00',
-  };
 
   @override
   void initState() {
@@ -358,7 +334,7 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
       _searching = true;
       _hasSearched = true;
       _results = [];
-      _rdSafeHashes = {};
+      _safeHashes = {};
       _banner = null;
     });
 
@@ -384,7 +360,8 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
       if (!mounted) return;
       setState(() {
         _results = unfiltered;
-        _rdSafeHashes = safeHashes;
+        _safeHashes = safeHashes;
+        _resolverName = resp.resolver?.name;
         if (unfiltered.isEmpty) {
           _banner = const _BannerState(
             _BannerKind.info,
@@ -394,7 +371,11 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
           final parts = [
             '${unfiltered.length} source${unfiltered.length != 1 ? 's' : ''} found',
           ];
-          final sub = blockedCount > 0 ? '$blockedCount RD-blocked' : null;
+          final sub = resp.resolver == null
+              ? 'No resolver plugin enabled — local download only'
+              : blockedCount > 0
+              ? '$blockedCount blocked by ${resp.resolver!.name}'
+              : null;
           _banner = _BannerState(_BannerKind.info, parts[0], subtext: sub);
         }
       });
@@ -418,7 +399,7 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
     }
   }
 
-  // ── Resolve (RD path) ────────────────────────────────────────────────────────
+  // ── Resolve (resolver path) ────────────────────────────────────────────────────────
 
   Future<void> _pickTorrent(TorrentResult result) async {
     _cancelled = false;
@@ -449,14 +430,14 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
       if (_cancelled) return;
 
       final resolve = TorrentResolveResponse.fromJson(resolveRaw);
-      final streamUrl = await _waitForStream(resolve.torrentId);
+      final streamUrl = await _waitForStream(resolve.jobId);
       if (_cancelled || streamUrl == null) return;
 
       await _startPreload(streamUrl, selectedSourceTitle: result.name);
     } catch (e) {
       if (_cancelled) return;
       final msg = _msg(e);
-      if (_isRealDebridBlockedError(e)) {
+      if (_isBlockedError(e)) {
         _showLocalConfirm(result, _LocalConfirmReason.runtimeBlocked);
       } else {
         setState(
@@ -472,26 +453,27 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
     }
   }
 
-  // ── Wait for RD download ─────────────────────────────────────────────────────
+  // ── Wait for the resolver ────────────────────────────────────────────────────
 
-  Future<String?> _waitForStream(String torrentId) async {
+  String get _resolverLabel => _resolverName ?? 'resolver';
+
+  Future<String?> _waitForStream(String jobId) async {
     for (var i = 0; i < 20; i++) {
       if (_cancelled) return null;
 
       final statusRaw = await _client.get<Map<String, dynamic>>(
-        '/api/v1/torrent/status/$torrentId',
+        '/api/v1/torrent/status/$jobId',
       );
       if (_cancelled) return null;
 
-      // Parse manually — backend omits speed/seeders/etc. in some states,
-      // so TorrentStatus.fromJson would crash on the non-null num casts.
-      final rdStatus = statusRaw['status'] as String? ?? 'unknown';
+      // Parse manually — progress fields are absent in some states.
+      final state = statusRaw['state'] as String? ?? 'unknown';
       final progress = (statusRaw['progress'] as num?)?.toDouble() ?? 0.0;
       final speed = (statusRaw['speed'] as num?)?.toDouble() ?? 0.0;
       final seeders = (statusRaw['seeders'] as num?)?.toInt() ?? 0;
       final message = statusRaw['message'] as String? ?? '';
 
-      final parts = <String>['Status: $rdStatus'];
+      final parts = <String>['Status: $state'];
       if (progress > 0) parts.add('${progress.toStringAsFixed(0)}%');
       if (speed > 0) {
         parts.add('${(speed / 1024 / 1024).toStringAsFixed(1)} MB/s');
@@ -502,68 +484,27 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
       setState(
         () => _banner = _BannerState(
           _BannerKind.progress,
-          'Caching on Real-Debrid…',
+          'Caching on $_resolverLabel…',
           subtext: parts.join('  ·  '),
         ),
       );
 
-      if (rdStatus == 'downloaded' || rdStatus == 'finished') {
-        // Get file list and pick the best video file
-        final infoRaw = await _client.get<Map<String, dynamic>>(
-          '/api/v1/debrid/torrent/$torrentId',
-        );
-        if (_cancelled) return null;
-
-        final info = DebridTorrentInfo.fromJson(infoRaw);
-        final selectedFiles = info.files.where((f) => f.selected == 1).toList();
-
-        String fileExt(DebridTorrentFile f) {
-          final dot = f.path.lastIndexOf('.');
-          return dot >= 0 ? f.path.substring(dot).toLowerCase() : '';
-        }
-
-        final videoFiles =
-            selectedFiles.where((f) => _videoExts.contains(fileExt(f))).toList()
-              ..sort((a, b) => b.bytes.compareTo(a.bytes));
-
-        final file = videoFiles.isNotEmpty
-            ? videoFiles.first
-            : (selectedFiles.isNotEmpty
-                  ? selectedFiles.first
-                  : info.files.firstOrNull);
-        if (file == null) return null;
-
+      if (state == 'ready') {
         final streamRaw = await _client.get<Map<String, dynamic>>(
-          '/api/v1/debrid/stream/$torrentId/${file.id}',
+          '/api/v1/torrent/stream/$jobId',
         );
         if (_cancelled) return null;
-
-        final streamResp = DebridStreamResponse.fromJson(streamRaw);
-        final ext =
-            streamResp.streamUrl
-                .split('?')[0]
-                .split('.')
-                .lastOrNull
-                ?.toLowerCase() ??
-            '';
-        if (_archiveExts.contains('.$ext')) {
-          throw Exception(
-            'This release is packaged as a RAR/ZIP archive and cannot be streamed. Try a different source.',
-          );
-        }
-        return streamResp.streamUrl;
+        return TorrentStreamResponse.fromJson(streamRaw).streamUrl;
       }
 
-      if (['error', 'dead', 'unknown'].contains(rdStatus)) {
-        throw Exception(
-          message.isNotEmpty ? message : 'Torrent status: $rdStatus',
-        );
+      if (state == 'failed' || state == 'unknown') {
+        throw Exception(message.isNotEmpty ? message : 'Torrent status: $state');
       }
 
       await Future.delayed(const Duration(seconds: 3));
     }
     throw Exception(
-      'Timed out waiting for Real-Debrid — torrent may be slow or unavailable.',
+      'Timed out waiting for $_resolverLabel — torrent may be slow or unavailable.',
     );
   }
 
@@ -665,7 +606,7 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
 
   // ── Shared preload polling ─────────────────────────────────────────────────────
   // Polls GET /api/v1/player/preload/session/{id}/status every 1s.
-  // CDN/RD:    fires when percent >= 20 OR download_complete
+  // CDN:       fires when percent >= 20 OR download_complete
   // libtorrent: fires only when download_complete (needs full file on disk)
 
   Future<void> _pollPreload(
@@ -798,14 +739,14 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
 
       pollCount++;
       // Libtorrent downloads the full file — no fixed timeout; the user cancels
-      // via the Cancel button if they want to abort. Only the CDN/RD path gets a
+      // via the Cancel button if they want to abort. Only the CDN path gets a
       // 2-minute cap and then falls through to direct playback.
       if (!detectedLocalTorrent && pollCount >= 120) break;
 
       await Future.delayed(const Duration(seconds: 1));
     }
 
-    // Timeout (RD/CDN path only) — fall through to direct playback
+    // Timeout (CDN path only) — fall through to direct playback
     if (!mounted) return;
     setState(() => _preloadSessionId = null);
     _navigateToPlayback(
@@ -881,16 +822,9 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
     return null;
   }
 
-  bool _isRealDebridBlockedError(Object e) {
-    final apiError = _apiError(e);
-    final msg = _msg(e).toLowerCase();
-    return apiError?.statusCode == 422 ||
-        msg.contains('infringing') ||
-        msg.contains('copyright') ||
-        msg.contains('dmca') ||
-        msg.contains('legal restriction') ||
-        msg.contains('unavailable for legal');
-  }
+  /// The resolver refused this torrent (legal/copyright block) — the backend
+  /// tags that with `content_blocked`; offer a local download instead.
+  bool _isBlockedError(Object e) => _apiError(e)?.code == 'content_blocked';
 
   // ── Build ────────────────────────────────────────────────────────────────────
 
@@ -1403,10 +1337,10 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
             itemCount: _results.length,
             itemBuilder: (_, i) {
               final result = _results[i];
-              final isBlocked = !_rdSafeHashes.contains(result.hash);
+              final isBlocked = !_safeHashes.contains(result.hash);
               return _ResultRow(
                 result: result,
-                isRdBlocked: isBlocked,
+                isBlocked: isBlocked,
                 isBusy: _isBusy,
                 focusNode: i < _resultFocusNodes.length
                     ? _resultFocusNodes[i]
@@ -1483,8 +1417,8 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
                         children: [
                           Text(
                             reason == _LocalConfirmReason.runtimeBlocked
-                                ? 'Rejected by Real-Debrid'
-                                : 'Blocked by Real-Debrid',
+                                ? 'Rejected by $_resolverLabel'
+                                : 'Blocked by $_resolverLabel',
                             style: const TextStyle(
                               color: Colors.white,
                               fontSize: 14,
@@ -1494,8 +1428,8 @@ class _TorrentDialogState extends ConsumerState<TorrentDialog>
                           const SizedBox(height: 6),
                           Text(
                             reason == _LocalConfirmReason.runtimeBlocked
-                                ? 'Real-Debrid rejected this torrent due to copyright or legal restrictions. Download locally via libtorrent instead?'
-                                : 'This source is filtered by Real-Debrid and will fail if sent through it. Download locally via libtorrent instead?',
+                                ? '$_resolverLabel rejected this torrent due to copyright or legal restrictions. Download locally via libtorrent instead?'
+                                : '$_resolverLabel refuses this kind of release, so it would fail if sent through it. Download locally via libtorrent instead?',
                             style: TextStyle(
                               color: Colors.white.withAlpha(127),
                               fontSize: 12,
@@ -1657,7 +1591,7 @@ class _TorrentScrollRail extends StatelessWidget {
 
 class _ResultRow extends StatefulWidget {
   final TorrentResult result;
-  final bool isRdBlocked;
+  final bool isBlocked;
   final bool isBusy;
   final VoidCallback onTap;
   final DpadDirectionCallback onDirection;
@@ -1666,7 +1600,7 @@ class _ResultRow extends StatefulWidget {
 
   const _ResultRow({
     required this.result,
-    required this.isRdBlocked,
+    required this.isBlocked,
     required this.isBusy,
     required this.onTap,
     required this.onDirection,
@@ -1777,9 +1711,9 @@ class _ResultRowState extends State<_ResultRow> {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      if (widget.isRdBlocked) ...[
+                      if (widget.isBlocked) ...[
                         _Pill(
-                          label: 'RD Blocked',
+                          label: 'Blocked',
                           bg: const Color(0x1FF59E0B),
                           fg: const Color(0xFFFBBF24),
                           border: const Color(0x40F59E0B),

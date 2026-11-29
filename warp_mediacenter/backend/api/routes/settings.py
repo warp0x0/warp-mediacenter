@@ -93,8 +93,6 @@ def get_all_settings() -> Dict[str, Any]:
         "tmdb_api_key",
         "trakt_client_id",
         "trakt_client_secret",
-        "realdebrid_client_id",
-        "realdebrid_client_secret",
         "torrent_api_url",
         "torrent_api_key",
         "library_scan_paths",
@@ -340,31 +338,13 @@ def provider_status() -> Dict[str, Any]:
         trakt_status["authenticated"] = False
         trakt_status["api_key_configured"] = False
 
-    # RealDebrid status
-    debrid_status = {"status": "ok"}
-    try:
-        container = get_container()
-        if container.debrid_client:
-            debrid_status["authenticated"] = container.debrid_client._settings.has_valid_token
-            debrid_status["api_key_configured"] = bool(
-                container.debrid_client._settings.access_token
-                or container.debrid_client._settings.refresh_token
-            )
-        else:
-            debrid_status["authenticated"] = False
-            debrid_status["api_key_configured"] = False
-    except Exception:
-        debrid_status["status"] = "error"
-        debrid_status["authenticated"] = False
-        debrid_status["api_key_configured"] = False
-
     # Torrent API status
     torrent_status = {"status": "ok"}
     try:
-        from warp_mediacenter.config.settings.torrent import get_torrent_debrid_settings
-        settings = get_torrent_debrid_settings()
-        torrent_status["url"] = settings.torrent.api_base_url
-        torrent_status["api_key_configured"] = bool(settings.torrent.api_key)
+        from warp_mediacenter.config.settings.torrent import get_torrent_settings
+        settings = get_torrent_settings()
+        torrent_status["url"] = settings.api_base_url
+        torrent_status["api_key_configured"] = bool(settings.api_key)
     except Exception:
         torrent_status["status"] = "error"
         torrent_status["api_key_configured"] = False
@@ -388,7 +368,6 @@ def provider_status() -> Dict[str, Any]:
     return {
         "tmdb": tmdb_status,
         "trakt": trakt_status,
-        "realdebrid": debrid_status,
         "torrent_api": torrent_status,
         "tracker": tracker_status,
     }

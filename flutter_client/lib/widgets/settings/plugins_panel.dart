@@ -224,6 +224,7 @@ class _PluginsPanelState extends ConsumerState<PluginsPanel> {
 IconData _categoryIcon(String id) => switch (id) {
   'tracker' => Icons.sync_outlined,
   'provider' => Icons.bolt_outlined,
+  'resolver' => Icons.cloud_download_outlined,
   'catalog' => Icons.grid_view_outlined,
   'skin' => Icons.palette_outlined,
   _ => Icons.extension_outlined,

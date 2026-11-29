@@ -1156,7 +1156,7 @@ as String?,
 /// @nodoc
 mixin _$ProvidersResponse {
 
- ProviderStatus get tmdb; ProviderStatus get trakt; ProviderStatus get realdebrid; ProviderStatus get torrentApi;
+ ProviderStatus get tmdb; ProviderStatus get trakt; ProviderStatus get torrentApi;
 /// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1170,20 +1170,20 @@ $ProvidersResponseCopyWith<ProvidersResponse> get copyWith => _$ProvidersRespons
 @override
 bool operator ==(Object other) {
   final _this = this as ProvidersResponse;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProvidersResponse&&(identical(other.tmdb, _this.tmdb) || other.tmdb == _this.tmdb)&&(identical(other.trakt, _this.trakt) || other.trakt == _this.trakt)&&(identical(other.realdebrid, _this.realdebrid) || other.realdebrid == _this.realdebrid)&&(identical(other.torrentApi, _this.torrentApi) || other.torrentApi == _this.torrentApi));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProvidersResponse&&(identical(other.tmdb, _this.tmdb) || other.tmdb == _this.tmdb)&&(identical(other.trakt, _this.trakt) || other.trakt == _this.trakt)&&(identical(other.torrentApi, _this.torrentApi) || other.torrentApi == _this.torrentApi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ProvidersResponse;
-  return Object.hash(runtimeType,_this.tmdb,_this.trakt,_this.realdebrid,_this.torrentApi);
+  return Object.hash(runtimeType,_this.tmdb,_this.trakt,_this.torrentApi);
 }
 
 @override
 String toString() {
   final _this = this as ProvidersResponse;
-  return 'ProvidersResponse(tmdb: ${_this.tmdb}, trakt: ${_this.trakt}, realdebrid: ${_this.realdebrid}, torrentApi: ${_this.torrentApi})';
+  return 'ProvidersResponse(tmdb: ${_this.tmdb}, trakt: ${_this.trakt}, torrentApi: ${_this.torrentApi})';
 }
 
 
@@ -1194,11 +1194,11 @@ abstract mixin class $ProvidersResponseCopyWith<$Res>  {
   factory $ProvidersResponseCopyWith(ProvidersResponse value, $Res Function(ProvidersResponse) _then) = _$ProvidersResponseCopyWithImpl;
 @useResult
 $Res call({
- ProviderStatus tmdb, ProviderStatus trakt, ProviderStatus realdebrid, ProviderStatus torrentApi
+ ProviderStatus tmdb, ProviderStatus trakt, ProviderStatus torrentApi
 });
 
 
-$ProviderStatusCopyWith<$Res> get tmdb;$ProviderStatusCopyWith<$Res> get trakt;$ProviderStatusCopyWith<$Res> get realdebrid;$ProviderStatusCopyWith<$Res> get torrentApi;
+$ProviderStatusCopyWith<$Res> get tmdb;$ProviderStatusCopyWith<$Res> get trakt;$ProviderStatusCopyWith<$Res> get torrentApi;
 
 }
 /// @nodoc
@@ -1211,11 +1211,10 @@ class _$ProvidersResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tmdb = null,Object? trakt = null,Object? realdebrid = null,Object? torrentApi = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tmdb = null,Object? trakt = null,Object? torrentApi = null,}) {
   return _then(ProvidersResponse(
 tmdb: null == tmdb ? _self.tmdb : tmdb // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,trakt: null == trakt ? _self.trakt : trakt // ignore: cast_nullable_to_non_nullable
-as ProviderStatus,realdebrid: null == realdebrid ? _self.realdebrid : realdebrid // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,torrentApi: null == torrentApi ? _self.torrentApi : torrentApi // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,
   ));
@@ -1237,15 +1236,6 @@ $ProviderStatusCopyWith<$Res> get trakt {
   
   return $ProviderStatusCopyWith<$Res>(_self.trakt, (value) {
     return _then(_self.copyWith(trakt: value));
-  });
-}/// Create a copy of ProvidersResponse
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ProviderStatusCopyWith<$Res> get realdebrid {
-  
-  return $ProviderStatusCopyWith<$Res>(_self.realdebrid, (value) {
-    return _then(_self.copyWith(realdebrid: value));
   });
 }/// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
@@ -1338,10 +1328,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus realdebrid,  ProviderStatus torrentApi)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus torrentApi)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProvidersResponse() when $default != null:
-return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _:
+return $default(_that.tmdb,_that.trakt,_that.torrentApi);case _:
   return orElse();
 
 }
@@ -1359,10 +1349,10 @@ return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus realdebrid,  ProviderStatus torrentApi)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus torrentApi)  $default,) {final _that = this;
 switch (_that) {
 case _ProvidersResponse():
-return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _:
+return $default(_that.tmdb,_that.trakt,_that.torrentApi);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1379,10 +1369,10 @@ return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus realdebrid,  ProviderStatus torrentApi)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ProviderStatus tmdb,  ProviderStatus trakt,  ProviderStatus torrentApi)?  $default,) {final _that = this;
 switch (_that) {
 case _ProvidersResponse() when $default != null:
-return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _:
+return $default(_that.tmdb,_that.trakt,_that.torrentApi);case _:
   return null;
 
 }
@@ -1394,12 +1384,11 @@ return $default(_that.tmdb,_that.trakt,_that.realdebrid,_that.torrentApi);case _
 @JsonSerializable()
 
 class _ProvidersResponse implements ProvidersResponse {
-  const _ProvidersResponse({required this.tmdb, required this.trakt, required this.realdebrid, required this.torrentApi});
+  const _ProvidersResponse({required this.tmdb, required this.trakt, required this.torrentApi});
   factory _ProvidersResponse.fromJson(Map<String, dynamic> json) => _$ProvidersResponseFromJson(json);
 
 @override final  ProviderStatus tmdb;
 @override final  ProviderStatus trakt;
-@override final  ProviderStatus realdebrid;
 @override final  ProviderStatus torrentApi;
 
 /// Create a copy of ProvidersResponse
@@ -1415,18 +1404,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProvidersResponse&&(identical(other.tmdb, tmdb) || other.tmdb == tmdb)&&(identical(other.trakt, trakt) || other.trakt == trakt)&&(identical(other.realdebrid, realdebrid) || other.realdebrid == realdebrid)&&(identical(other.torrentApi, torrentApi) || other.torrentApi == torrentApi));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProvidersResponse&&(identical(other.tmdb, tmdb) || other.tmdb == tmdb)&&(identical(other.trakt, trakt) || other.trakt == trakt)&&(identical(other.torrentApi, torrentApi) || other.torrentApi == torrentApi));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,tmdb,trakt,realdebrid,torrentApi);
+    return Object.hash(runtimeType,tmdb,trakt,torrentApi);
 }
 
 @override
 String toString() {
-    return 'ProvidersResponse(tmdb: $tmdb, trakt: $trakt, realdebrid: $realdebrid, torrentApi: $torrentApi)';
+    return 'ProvidersResponse(tmdb: $tmdb, trakt: $trakt, torrentApi: $torrentApi)';
 }
 
 
@@ -1437,11 +1426,11 @@ abstract mixin class _$ProvidersResponseCopyWith<$Res> implements $ProvidersResp
   factory _$ProvidersResponseCopyWith(_ProvidersResponse value, $Res Function(_ProvidersResponse) _then) = __$ProvidersResponseCopyWithImpl;
 @override @useResult
 $Res call({
- ProviderStatus tmdb, ProviderStatus trakt, ProviderStatus realdebrid, ProviderStatus torrentApi
+ ProviderStatus tmdb, ProviderStatus trakt, ProviderStatus torrentApi
 });
 
 
-@override $ProviderStatusCopyWith<$Res> get tmdb;@override $ProviderStatusCopyWith<$Res> get trakt;@override $ProviderStatusCopyWith<$Res> get realdebrid;@override $ProviderStatusCopyWith<$Res> get torrentApi;
+@override $ProviderStatusCopyWith<$Res> get tmdb;@override $ProviderStatusCopyWith<$Res> get trakt;@override $ProviderStatusCopyWith<$Res> get torrentApi;
 
 }
 /// @nodoc
@@ -1454,11 +1443,10 @@ class __$ProvidersResponseCopyWithImpl<$Res>
 
 /// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tmdb = null,Object? trakt = null,Object? realdebrid = null,Object? torrentApi = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tmdb = null,Object? trakt = null,Object? torrentApi = null,}) {
   return _then(_ProvidersResponse(
 tmdb: null == tmdb ? _self.tmdb : tmdb // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,trakt: null == trakt ? _self.trakt : trakt // ignore: cast_nullable_to_non_nullable
-as ProviderStatus,realdebrid: null == realdebrid ? _self.realdebrid : realdebrid // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,torrentApi: null == torrentApi ? _self.torrentApi : torrentApi // ignore: cast_nullable_to_non_nullable
 as ProviderStatus,
   ));
@@ -1481,15 +1469,6 @@ $ProviderStatusCopyWith<$Res> get trakt {
   
   return $ProviderStatusCopyWith<$Res>(_self.trakt, (value) {
     return _then(_self.copyWith(trakt: value));
-  });
-}/// Create a copy of ProvidersResponse
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ProviderStatusCopyWith<$Res> get realdebrid {
-  
-  return $ProviderStatusCopyWith<$Res>(_self.realdebrid, (value) {
-    return _then(_self.copyWith(realdebrid: value));
   });
 }/// Create a copy of ProvidersResponse
 /// with the given fields replaced by the non-null parameter values.

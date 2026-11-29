@@ -30,7 +30,8 @@
 - Use `InformationProviders` (`warp_mediacenter/backend/information_handlers/providers.py`) as the TMDb/Trakt/public-archives facade; Trakt can be unavailable while other providers still work.
 - Normalized media types/models live in `warp_mediacenter/backend/information_handlers/models.py`; avoid returning raw provider payloads from new API surfaces unless an existing route already does.
 - Playback is client-owned. Backend player routes should stay limited to preload sessions, loopback stream proxying, subtitle search/download/file serving, and scrobble endpoints.
-- Torrent search depends on RealDebrid and/or Torrent-API-Py. Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate Torrent-API-Py; code does not read `TORRENT_API_EXECUTABLE`.
+- Torrent search depends on Torrent-API-Py. Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate it; code does not read `TORRENT_API_EXECUTABLE`.
+- Debrid services are **resolver plugins only** (exclusive `resolver` category, `docs/plugins/resolver.md`); the base app must stay free of any specific debrid service's code, names or credentials. Routes: `/api/v1/torrent/{search,resolve,status,stream}` via `ResolverService`.
 - Plugins require a `plugin.json`; entrypoints must be `module:function` (`warp_mediacenter/backend/plugins/manifest.py`).
 
 ## Flutter Notes

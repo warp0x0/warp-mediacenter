@@ -18,10 +18,6 @@ class ServiceContainer:
     instead of using module-level globals.
     """
 
-    # Torrent / Debrid
-    torrent_orchestrator: Any = None
-    debrid_client: Any = None
-
     # Playback/session support
     preload_session_manager: Any = None
     subtitle_service: Any = None
@@ -38,6 +34,7 @@ class ServiceContainer:
     plugin_manager: Any = None
     tracker_service: Any = None
     catalog_service: Any = None
+    resolver_service: Any = None
 
     # Custom services by name
     _extras: Dict[str, Any] = field(default_factory=dict)
@@ -83,8 +80,6 @@ def set_container(container: ServiceContainer) -> None:
 
 def init_container(
     *,
-    torrent_orchestrator: Any = None,
-    debrid_client: Any = None,
     preload_session_manager: Any = None,
     subtitle_service: Any = None,
     trakt_manager: Any = None,
@@ -94,13 +89,12 @@ def init_container(
     plugin_manager: Any = None,
     tracker_service: Any = None,
     catalog_service: Any = None,
+    resolver_service: Any = None,
     **extras: Any,
 ) -> ServiceContainer:
     """Create and register the global service container with all services."""
     global _container
     _container = ServiceContainer(
-        torrent_orchestrator=torrent_orchestrator,
-        debrid_client=debrid_client,
         preload_session_manager=preload_session_manager,
         subtitle_service=subtitle_service,
         trakt_manager=trakt_manager,
@@ -110,6 +104,7 @@ def init_container(
         plugin_manager=plugin_manager,
         tracker_service=tracker_service,
         catalog_service=catalog_service,
+        resolver_service=resolver_service,
         _extras=extras,
     )
     log.info("service_container_initialized")

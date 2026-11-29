@@ -27,8 +27,6 @@ import '../widgets/shared/tv_modal_chrome_scale.dart';
 const _kTmdbApiKey = 'tmdb_api_key';
 const _kTraktClientId = 'trakt_client_id';
 const _kTraktClientSecret = 'trakt_client_secret';
-const _kDebridClientId = 'realdebrid_client_id';
-const _kDebridClientSecret = 'realdebrid_client_secret';
 const _kTorrentApiUrl = 'torrent_api_url';
 const _kTorrentApiKey = 'torrent_api_key';
 
@@ -137,7 +135,7 @@ const _builtinSections = [
     'auth',
     Icons.shield_outlined,
     'Authentication',
-    'Trakt & Real Debrid accounts',
+    'Trakt account',
     builtin: _SettingsSection.auth,
   ),
   _SectionMeta(
@@ -211,6 +209,8 @@ IconData _pluginIcon(String? name) => switch (name) {
   'explore_outlined' => Icons.explore_outlined,
   'local_movies_outlined' => Icons.local_movies_outlined,
   'list_alt_outlined' => Icons.list_alt_outlined,
+  // Resolver plugins
+  'cloud_download_outlined' => Icons.cloud_download_outlined,
   _ => Icons.extension_outlined,
 };
 
@@ -363,7 +363,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
   ];
   FocusNode get _scrollRailFocusNode => _pool.of('scrollRail');
   FocusNode get _traktFocusNode => _pool.of('auth:trakt');
-  FocusNode get _debridFocusNode => _pool.of('auth:debrid');
   FocusNode get _connectionFieldFocusNode => _pool.of('connection:field');
   FocusNode get _connectionWrapperFocusNode => _pool.of('connection:wrapper');
   FocusNode get _connectionTestFocusNode => _pool.of('connection:test');
@@ -379,8 +378,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
     (label: 'API Key', settingKey: _kTmdbApiKey, obscure: true),
     (label: 'Client ID', settingKey: _kTraktClientId, obscure: true),
     (label: 'Client Secret', settingKey: _kTraktClientSecret, obscure: true),
-    (label: 'Client ID', settingKey: _kDebridClientId, obscure: true),
-    (label: 'Client Secret', settingKey: _kDebridClientSecret, obscure: true),
     (label: 'API URL', settingKey: _kTorrentApiUrl, obscure: false),
     (label: 'API Key', settingKey: _kTorrentApiKey, obscure: true),
   ];
@@ -490,7 +487,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
 
       case _SectionKind.builtin:
         return switch (section.builtin) {
-          _SettingsSection.auth => ['auth:trakt', 'auth:debrid'],
+          _SettingsSection.auth => ['auth:trakt'],
           _SettingsSection.apiKeys => [
             for (final spec in _apiKeySpecs) ...[
               'apikey:${spec.settingKey}:wrapper',
@@ -930,7 +927,6 @@ class _SettingsPageState extends ConsumerState<SettingsPage>
           _SettingsSection.auth => _AuthSectionPanel(
             t: t,
             traktFocusNode: _traktFocusNode,
-            debridFocusNode: _debridFocusNode,
             onFocusSidebar: _focusSidebar,
             onFocusRail: _focusScrollRail,
           ),
@@ -1880,30 +1876,6 @@ class _ApiKeysPanel extends ConsumerWidget {
           ],
         ),
         _KeyGroup(
-          title: 'Real-Debrid',
-          t: t,
-          fields: [
-            _ApiKeyField(
-              label: 'Client ID',
-              settingKey: _kDebridClientId,
-              t: t,
-              focusNodes: focusNodes[3],
-              onFieldDirection: (d) => _fieldDirection(context, 3, true, d),
-              onVisibilityDirection: (d) => _visibilityDirection(context, 3, d),
-              onSaveDirection: (d) => _saveDirection(context, 3, true, d),
-            ),
-            _ApiKeyField(
-              label: 'Client Secret',
-              settingKey: _kDebridClientSecret,
-              t: t,
-              focusNodes: focusNodes[4],
-              onFieldDirection: (d) => _fieldDirection(context, 4, true, d),
-              onVisibilityDirection: (d) => _visibilityDirection(context, 4, d),
-              onSaveDirection: (d) => _saveDirection(context, 4, true, d),
-            ),
-          ],
-        ),
-        _KeyGroup(
           title: 'Torrent API',
           t: t,
           fields: [
@@ -1911,19 +1883,19 @@ class _ApiKeysPanel extends ConsumerWidget {
               label: 'API URL',
               settingKey: _kTorrentApiUrl,
               t: t,
-              focusNodes: focusNodes[5],
+              focusNodes: focusNodes[3],
               obscure: false,
-              onFieldDirection: (d) => _fieldDirection(context, 5, false, d),
-              onSaveDirection: (d) => _saveDirection(context, 5, false, d),
+              onFieldDirection: (d) => _fieldDirection(context, 3, false, d),
+              onSaveDirection: (d) => _saveDirection(context, 3, false, d),
             ),
             _ApiKeyField(
               label: 'API Key',
               settingKey: _kTorrentApiKey,
               t: t,
-              focusNodes: focusNodes[6],
-              onFieldDirection: (d) => _fieldDirection(context, 6, true, d),
-              onVisibilityDirection: (d) => _visibilityDirection(context, 6, d),
-              onSaveDirection: (d) => _saveDirection(context, 6, true, d),
+              focusNodes: focusNodes[4],
+              onFieldDirection: (d) => _fieldDirection(context, 4, true, d),
+              onVisibilityDirection: (d) => _visibilityDirection(context, 4, d),
+              onSaveDirection: (d) => _saveDirection(context, 4, true, d),
             ),
           ],
         ),
@@ -2134,7 +2106,7 @@ class _ApiKeyFieldState extends ConsumerState<_ApiKeyField> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Providers Panel — shows status of TMDB, Trakt, RealDebrid, TorrentAPI
+// Providers Panel — shows status of TMDB, Trakt, TorrentAPI
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _ProvidersPanel extends ConsumerWidget {
@@ -2162,7 +2134,6 @@ class _ProvidersPanel extends ConsumerWidget {
           const SizedBox(height: 16),
           _ProviderRow(name: 'TMDB', status: resp.tmdb, t: t),
           _ProviderRow(name: 'Trakt.tv', status: resp.trakt, t: t),
-          _ProviderRow(name: 'Real-Debrid', status: resp.realdebrid, t: t),
           _ProviderRow(name: 'Torrent API', status: resp.torrentApi, t: t),
         ],
       ),
@@ -2391,182 +2362,18 @@ class _TraktPanelState extends ConsumerState<_TraktPanel> {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// RealDebrid Panel — device flow (start → complete)
-// ─────────────────────────────────────────────────────────────────────────────
-
-class _DebridPanel extends ConsumerStatefulWidget {
-  final WarpTokens t;
-  final FocusNode focusNode;
-  final DpadDirectionCallback onDirection;
-  const _DebridPanel({
-    required this.t,
-    required this.focusNode,
-    required this.onDirection,
-  });
-
-  @override
-  ConsumerState<_DebridPanel> createState() => _DebridPanelState();
-}
-
-class _DebridPanelState extends ConsumerState<_DebridPanel> {
-  bool _starting = false;
-  Map<String, dynamic>? _flowData; // raw start response
-  Timer? _pollTimer;
-  String? _error;
-  bool _authed = false;
-
-  @override
-  void dispose() {
-    _pollTimer?.cancel();
-    super.dispose();
-  }
-
-  Future<void> _startFlow() async {
-    setState(() {
-      _starting = true;
-      _error = null;
-      _flowData = null;
-    });
-    try {
-      final client = ref.read(apiClientProvider);
-      final raw = await client.post<Map<String, dynamic>>(
-        '/api/v1/debrid/auth/start',
-        body: {},
-      );
-      setState(() {
-        _flowData = raw;
-        _starting = false;
-      });
-      // Poll completion
-      final interval = (raw['interval'] as num?)?.toInt() ?? 5;
-      _pollTimer = Timer.periodic(
-        Duration(seconds: interval),
-        (_) => _pollStatus(),
-      );
-    } catch (e) {
-      setState(() {
-        _error = e.toString();
-        _starting = false;
-      });
-    }
-  }
-
-  Future<void> _pollStatus() async {
-    try {
-      final client = ref.read(apiClientProvider);
-      final raw = await client.get<Map<String, dynamic>>(
-        '/api/v1/debrid/auth/status',
-      );
-      final status = AuthStatus.fromJson(raw);
-      if (status.authenticated) {
-        _pollTimer?.cancel();
-        setState(() {
-          _authed = true;
-          _flowData = null;
-        });
-        ref.invalidate(debridAuthStatusProvider);
-        ref.invalidate(debridAccountProvider);
-      }
-    } catch (_) {}
-  }
-
-  Future<void> _disconnect() async {
-    try {
-      final client = ref.read(apiClientProvider);
-      await client.post<void>('/api/v1/debrid/auth/clear', body: {});
-      ref.invalidate(debridAuthStatusProvider);
-      ref.invalidate(debridAccountProvider);
-      setState(() {
-        _authed = false;
-        _flowData = null;
-      });
-    } catch (_) {}
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = widget.t;
-    final authAsync = ref.watch(debridAuthStatusProvider);
-    final accountAsync = ref.watch(debridAccountProvider);
-
-    return authAsync.when(
-      loading: () => const Center(
-        child: CircularProgressIndicator(
-          color: Color(0xFF0DB2E2),
-          strokeWidth: 2,
-        ),
-      ),
-      error: (e, _) => Text(
-        '$e',
-        style: TextStyle(color: Colors.redAccent, fontSize: t.fontBody),
-      ),
-      data: (status) {
-        final isAuthed = _authed || status.authenticated;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            _SectionTitle('Real-Debrid', t),
-            const SizedBox(height: 8),
-            Text(
-              'Link your Real-Debrid account to unlock cached torrent streaming.',
-              style: TextStyle(color: Colors.white54, fontSize: t.fontSubtitle),
-            ),
-            const SizedBox(height: 24),
-            if (isAuthed) ...[
-              _ConnectedBox(
-                provider: 'Real-Debrid',
-                detail: accountAsync.asData?.value != null
-                    ? '${accountAsync.asData!.value!.username} • Premium until ${accountAsync.asData!.value!.expiration}'
-                    : null,
-                onDisconnect: _disconnect,
-                t: t,
-                focusNode: widget.focusNode,
-                onDirection: widget.onDirection,
-              ),
-            ] else if (_flowData != null)
-              _DebridFlowBox(data: _flowData!, t: t)
-            else ...[
-              if (_error != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Text(
-                    _error!,
-                    style: const TextStyle(
-                      color: Colors.redAccent,
-                      fontSize: 13,
-                    ),
-                  ),
-                ),
-              _ActionButton(
-                label: _starting ? 'Connecting…' : 'Connect Real-Debrid',
-                icon: Icons.download_outlined,
-                onTap: _starting ? null : _startFlow,
-                t: t,
-                focusNode: widget.focusNode,
-                onDirection: widget.onDirection,
-              ),
-            ],
-          ],
-        );
-      },
-    );
-  }
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Auth Section Panel — combines Trakt + Debrid (mirrors Tauri's auth section)
+// Auth Section Panel — built-in Trakt account (resolver/tracker plugins sign
+// in from their own plugin settings pages)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _AuthSectionPanel extends StatelessWidget {
   final WarpTokens t;
   final FocusNode traktFocusNode;
-  final FocusNode debridFocusNode;
   final bool Function([_SectionMeta? section]) onFocusSidebar;
   final bool Function() onFocusRail;
   const _AuthSectionPanel({
     required this.t,
     required this.traktFocusNode,
-    required this.debridFocusNode,
     required this.onFocusSidebar,
     required this.onFocusRail,
   });
@@ -2574,44 +2381,19 @@ class _AuthSectionPanel extends StatelessWidget {
   bool _traktDirection(BuildContext context, TraversalDirection direction) {
     if (direction == TraversalDirection.left) return onFocusSidebar();
     if (direction == TraversalDirection.right) return onFocusRail();
-    if (direction == TraversalDirection.down) {
-      _focusSettingsNode(context, debridFocusNode);
+    if (direction == TraversalDirection.up ||
+        direction == TraversalDirection.down) {
       return true;
     }
-    if (direction == TraversalDirection.up) return true;
-    return false;
-  }
-
-  bool _debridDirection(BuildContext context, TraversalDirection direction) {
-    if (direction == TraversalDirection.left) return onFocusSidebar();
-    if (direction == TraversalDirection.right) return onFocusRail();
-    if (direction == TraversalDirection.up) {
-      _focusSettingsNode(context, traktFocusNode);
-      return true;
-    }
-    if (direction == TraversalDirection.down) return true;
     return false;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _TraktPanel(
-          t: t,
-          focusNode: traktFocusNode,
-          onDirection: (d) => _traktDirection(context, d),
-        ),
-        const SizedBox(height: 24),
-        Divider(color: Colors.white.withAlpha(18), height: 1),
-        const SizedBox(height: 24),
-        _DebridPanel(
-          t: t,
-          focusNode: debridFocusNode,
-          onDirection: (d) => _debridDirection(context, d),
-        ),
-      ],
+    return _TraktPanel(
+      t: t,
+      focusNode: traktFocusNode,
+      onDirection: (d) => _traktDirection(context, d),
     );
   }
 }
@@ -4437,10 +4219,14 @@ class _GeneralPanel extends StatelessWidget {
               const SizedBox(height: 16),
               _InfoRow(label: 'Version', value: 'v1.0.0', t: t),
               _InfoRow(label: 'Backend', value: 'FastAPI + Python', t: t),
-              _InfoRow(label: 'Video', value: 'libmpv via media_kit', t: t),
+              _InfoRow(
+                label: 'Video',
+                value: 'Media3 (Android) · libmpv (desktop)',
+                t: t,
+              ),
               _InfoRow(
                 label: 'Auth',
-                value: 'Device flow (Trakt + RealDebrid)',
+                value: 'Device flow (Trakt + plugins)',
                 t: t,
               ),
             ],
@@ -4596,91 +4382,6 @@ class _DeviceFlowBox extends StatelessWidget {
             ),
             child: Text(
               flow.userCode,
-              style: const TextStyle(
-                color: Color(0xFF0DB2E2),
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 4,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              const SizedBox(
-                width: 2,
-                height: 2,
-                child: CircularProgressIndicator(
-                  strokeWidth: 1.5,
-                  color: Color(0xFF0DB2E2),
-                ),
-              ),
-              const SizedBox(width: 10),
-              Text(
-                'Waiting for authorisation…',
-                style: TextStyle(
-                  color: Colors.white38,
-                  fontSize: t.fontSubtitle,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _DebridFlowBox extends StatelessWidget {
-  final Map<String, dynamic> data;
-  final WarpTokens t;
-
-  const _DebridFlowBox({required this.data, required this.t});
-
-  @override
-  Widget build(BuildContext context) {
-    final verUrl = data['verification_url'] as String? ?? '';
-    final code =
-        data['user_code'] as String? ?? data['device_code'] as String? ?? '';
-
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white.withAlpha(8),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withAlpha(20)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Connect your Real-Debrid account:',
-            style: TextStyle(color: Colors.white70, fontSize: t.fontBody),
-          ),
-          const SizedBox(height: 14),
-          Text(
-            '1. Visit:',
-            style: TextStyle(color: Colors.white38, fontSize: t.fontSubtitle),
-          ),
-          const SizedBox(height: 4),
-          SelectableText(
-            verUrl,
-            style: const TextStyle(color: Color(0xFF0DB2E2), fontSize: 14),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            '2. Enter code:',
-            style: TextStyle(color: Colors.white38, fontSize: t.fontSubtitle),
-          ),
-          const SizedBox(height: 4),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0DB2E2).withAlpha(20),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              code,
               style: const TextStyle(
                 color: Color(0xFF0DB2E2),
                 fontSize: 22,

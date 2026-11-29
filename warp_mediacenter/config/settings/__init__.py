@@ -10,10 +10,8 @@ __all__ = [
     "InstalledPlugin",
     "LibraryMediaKind",
     "LibraryPaths",
-    "RealDebridSettings",
     "ResourceProfile",
     "Settings",
-    "TorrentDebridSettings",
     "TorrentSettings",
     "core",
     "library",
@@ -43,7 +41,7 @@ __all__ = [
     "get_settings",
     "get_tmdb_image_config",
     "get_tokens_dir",
-    "get_torrent_debrid_settings",
+    "get_torrent_settings",
     "get_trakt_keys",
     "get_user_settings_path",
     "iter_pipeline_public_domain_sources",
@@ -56,7 +54,6 @@ __all__ = [
     "remove_installed_plugin",
     "save_library_index",
     "update_library_path",
-    "update_realdebrid_settings",
     "update_torrent_settings",
 ]
 
@@ -114,12 +111,9 @@ _MODULE_EXPORTS = {
         "load_proxy_settings",
     },
     "torrent": {
-        "RealDebridSettings",
-        "TorrentDebridSettings",
-        "TorrentSettings",
-        "get_torrent_debrid_settings",
-        "update_realdebrid_settings",
-        "update_torrent_settings",
+                "TorrentSettings",
+        "get_torrent_settings",
+            "update_torrent_settings",
     },
 }
 
@@ -164,11 +158,8 @@ if TYPE_CHECKING:  # pragma: no cover - only for static analysis
         load_proxy_settings,
     )
     from .torrent import (
-        RealDebridSettings,
-        TorrentDebridSettings,
         TorrentSettings,
-        get_torrent_debrid_settings,
-        update_realdebrid_settings,
+        get_torrent_settings,
         update_torrent_settings,
     )
 

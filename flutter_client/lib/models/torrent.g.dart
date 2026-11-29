@@ -41,7 +41,6 @@ _TorrentResult _$TorrentResultFromJson(Map<String, dynamic> json) =>
       sizeBytes: (json['size_bytes'] as num).toInt(),
       sourceSite: json['source_site'] as String,
       quality: json['quality'] as String,
-      isCached: json['is_cached'] as bool,
       matchScore: (json['match_score'] as num).toDouble(),
       uploader: json['uploader'] as String,
       date: json['date'] as String,
@@ -58,7 +57,6 @@ Map<String, dynamic> _$TorrentResultToJson(_TorrentResult instance) =>
       'size_bytes': instance.sizeBytes,
       'source_site': instance.sourceSite,
       'quality': instance.quality,
-      'is_cached': instance.isCached,
       'match_score': instance.matchScore,
       'uploader': instance.uploader,
       'date': instance.date,
@@ -75,6 +73,9 @@ _TorrentSearchResponse _$TorrentSearchResponseFromJson(
       .toList(),
   query: json['query'] as String,
   mediaType: json['media_type'] as String,
+  resolver: json['resolver'] == null
+      ? null
+      : ResolverInfo.fromJson(json['resolver'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$TorrentSearchResponseToJson(
@@ -84,56 +85,38 @@ Map<String, dynamic> _$TorrentSearchResponseToJson(
   'unfiltered': instance.unfiltered.map((e) => e.toJson()).toList(),
   'query': instance.query,
   'media_type': instance.mediaType,
+  'resolver': instance.resolver?.toJson(),
 };
 
-_TorrentStatus _$TorrentStatusFromJson(Map<String, dynamic> json) =>
-    _TorrentStatus(
-      torrentId: json['torrent_id'] as String,
-      name: json['name'] as String,
-      status: json['status'] as String,
-      progress: (json['progress'] as num).toDouble(),
-      speed: (json['speed'] as num).toDouble(),
-      seeders: (json['seeders'] as num).toInt(),
-      linksCount: (json['links_count'] as num).toInt(),
-      title: json['title'] as String,
-      mediaType: json['media_type'] as String,
-      season: (json['season'] as num?)?.toInt(),
-      episode: (json['episode'] as num?)?.toInt(),
-      elapsedSeconds: (json['elapsed_seconds'] as num).toDouble(),
-      message: json['message'] as String,
-    );
+_ResolverInfo _$ResolverInfoFromJson(Map<String, dynamic> json) =>
+    _ResolverInfo(id: json['id'] as String, name: json['name'] as String);
 
-Map<String, dynamic> _$TorrentStatusToJson(_TorrentStatus instance) =>
-    <String, dynamic>{
-      'torrent_id': instance.torrentId,
-      'name': instance.name,
-      'status': instance.status,
-      'progress': instance.progress,
-      'speed': instance.speed,
-      'seeders': instance.seeders,
-      'links_count': instance.linksCount,
-      'title': instance.title,
-      'media_type': instance.mediaType,
-      'season': instance.season,
-      'episode': instance.episode,
-      'elapsed_seconds': instance.elapsedSeconds,
-      'message': instance.message,
-    };
+Map<String, dynamic> _$ResolverInfoToJson(_ResolverInfo instance) =>
+    <String, dynamic>{'id': instance.id, 'name': instance.name};
 
 _TorrentResolveResponse _$TorrentResolveResponseFromJson(
   Map<String, dynamic> json,
 ) => _TorrentResolveResponse(
-  torrentId: json['torrent_id'] as String,
-  status: json['status'] as String,
-  selectedFile: json['selected_file'] as String?,
-  message: json['message'] as String,
+  jobId: json['job_id'] as String,
+  state: json['state'] as String,
 );
 
 Map<String, dynamic> _$TorrentResolveResponseToJson(
   _TorrentResolveResponse instance,
+) => <String, dynamic>{'job_id': instance.jobId, 'state': instance.state};
+
+_TorrentStreamResponse _$TorrentStreamResponseFromJson(
+  Map<String, dynamic> json,
+) => _TorrentStreamResponse(
+  jobId: json['job_id'] as String,
+  streamUrl: json['stream_url'] as String,
+  fileName: json['file_name'] as String?,
+);
+
+Map<String, dynamic> _$TorrentStreamResponseToJson(
+  _TorrentStreamResponse instance,
 ) => <String, dynamic>{
-  'torrent_id': instance.torrentId,
-  'status': instance.status,
-  'selected_file': instance.selectedFile,
-  'message': instance.message,
+  'job_id': instance.jobId,
+  'stream_url': instance.streamUrl,
+  'file_name': instance.fileName,
 };

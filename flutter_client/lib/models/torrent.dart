@@ -31,7 +31,6 @@ abstract class TorrentResult with _$TorrentResult {
     required int sizeBytes,
     required String sourceSite,
     required String quality,
-    required bool isCached,
     required double matchScore,
     required String uploader,
     required String date,
@@ -48,6 +47,8 @@ abstract class TorrentSearchResponse with _$TorrentSearchResponse {
     required List<TorrentResult> unfiltered,
     required String query,
     required String mediaType,
+    // The active resolver plugin, or null when none is enabled.
+    ResolverInfo? resolver,
   }) = _TorrentSearchResponse;
 
   factory TorrentSearchResponse.fromJson(Map<String, dynamic> json) =>
@@ -55,36 +56,33 @@ abstract class TorrentSearchResponse with _$TorrentSearchResponse {
 }
 
 @freezed
-abstract class TorrentStatus with _$TorrentStatus {
-  const factory TorrentStatus({
-    required String torrentId,
-    required String name,
-    required String status,
-    required double progress,
-    required double speed,
-    required int seeders,
-    required int linksCount,
-    required String title,
-    required String mediaType,
-    int? season,
-    int? episode,
-    required double elapsedSeconds,
-    required String message,
-  }) = _TorrentStatus;
+abstract class ResolverInfo with _$ResolverInfo {
+  const factory ResolverInfo({required String id, required String name}) =
+      _ResolverInfo;
 
-  factory TorrentStatus.fromJson(Map<String, dynamic> json) =>
-      _$TorrentStatusFromJson(json);
+  factory ResolverInfo.fromJson(Map<String, dynamic> json) =>
+      _$ResolverInfoFromJson(json);
 }
 
 @freezed
 abstract class TorrentResolveResponse with _$TorrentResolveResponse {
   const factory TorrentResolveResponse({
-    required String torrentId,
-    required String status,
-    String? selectedFile,
-    required String message,
+    required String jobId,
+    required String state,
   }) = _TorrentResolveResponse;
 
   factory TorrentResolveResponse.fromJson(Map<String, dynamic> json) =>
       _$TorrentResolveResponseFromJson(json);
+}
+
+@freezed
+abstract class TorrentStreamResponse with _$TorrentStreamResponse {
+  const factory TorrentStreamResponse({
+    required String jobId,
+    required String streamUrl,
+    String? fileName,
+  }) = _TorrentStreamResponse;
+
+  factory TorrentStreamResponse.fromJson(Map<String, dynamic> json) =>
+      _$TorrentStreamResponseFromJson(json);
 }

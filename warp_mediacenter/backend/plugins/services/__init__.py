@@ -4,8 +4,8 @@ One service per plugin category.  Routes talk to these, never to
 ``PluginManager`` directly, so "which plugin is active, and what happens when
 none is" is decided in exactly one place per category.
 
-``tracker`` and ``catalog`` exist today; ``provider`` and ``skin`` follow the same
-shape when their passes land.
+``tracker``, ``catalog`` and ``resolver`` exist today; ``provider`` and ``skin``
+follow the same shape when their passes land.
 
 The two differ in one structural way worth knowing before reading either.
 ``tracker`` is an *exclusive* category: one plugin is active, and the facade
@@ -22,6 +22,10 @@ from warp_mediacenter.backend.plugins.services.catalog_cache import (
 )
 from warp_mediacenter.backend.plugins.services.catalog_service import CatalogService
 from warp_mediacenter.backend.plugins.services.legacy_trakt import LegacyTraktTracker
+from warp_mediacenter.backend.plugins.services.resolver_service import (
+    ResolverError,
+    ResolverService,
+)
 from warp_mediacenter.backend.plugins.services.tracker_cache import TrackerCache
 from warp_mediacenter.backend.plugins.services.tracker_service import (
     MODE_LEGACY,
@@ -38,6 +42,8 @@ __all__ = [
     "CatalogPoolCache",
     "CatalogService",
     "LegacyTraktTracker",
+    "ResolverError",
+    "ResolverService",
     "TrackerCache",
     "TrackerService",
 ]

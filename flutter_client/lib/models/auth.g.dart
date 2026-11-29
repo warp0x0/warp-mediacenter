@@ -91,9 +91,6 @@ _ProvidersResponse _$ProvidersResponseFromJson(Map<String, dynamic> json) =>
     _ProvidersResponse(
       tmdb: ProviderStatus.fromJson(json['tmdb'] as Map<String, dynamic>),
       trakt: ProviderStatus.fromJson(json['trakt'] as Map<String, dynamic>),
-      realdebrid: ProviderStatus.fromJson(
-        json['realdebrid'] as Map<String, dynamic>,
-      ),
       torrentApi: ProviderStatus.fromJson(
         json['torrent_api'] as Map<String, dynamic>,
       ),
@@ -103,7 +100,6 @@ Map<String, dynamic> _$ProvidersResponseToJson(_ProvidersResponse instance) =>
     <String, dynamic>{
       'tmdb': instance.tmdb.toJson(),
       'trakt': instance.trakt.toJson(),
-      'realdebrid': instance.realdebrid.toJson(),
       'torrent_api': instance.torrentApi.toJson(),
     };
 

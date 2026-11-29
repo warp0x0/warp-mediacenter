@@ -143,7 +143,11 @@ class ApiError implements Exception {
   final int statusCode;
   final String message;
 
-  const ApiError(this.statusCode, this.message);
+  /// Machine-readable reason when the backend sends `detail: {code, message}`
+  /// (e.g. `content_blocked`, `subscription_required`, `not_configured`).
+  final String? code;
+
+  const ApiError(this.statusCode, this.message, {this.code});
 
   @override
   String toString() => 'ApiError($statusCode): $message';
@@ -207,13 +211,13 @@ class _ErrorInterceptor extends Interceptor {
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final response = err.response;
     if (response != null) {
-      final detail = _extractDetail(response.data);
+      final (message, code) = _extractDetail(response.data);
       handler.reject(
         DioException(
           requestOptions: err.requestOptions,
           response: response,
           type: err.type,
-          error: ApiError(response.statusCode ?? 0, detail),
+          error: ApiError(response.statusCode ?? 0, message, code: code),
         ),
       );
     } else {
@@ -221,10 +225,19 @@ class _ErrorInterceptor extends Interceptor {
     }
   }
 
-  String _extractDetail(dynamic data) {
-    if (data is Map) return data['detail']?.toString() ?? 'Unknown error';
-    if (data is String) return data;
-    return 'Unknown error';
+  (String, String?) _extractDetail(dynamic data) {
+    if (data is Map) {
+      final detail = data['detail'];
+      if (detail is Map) {
+        return (
+          detail['message']?.toString() ?? 'Unknown error',
+          detail['code']?.toString(),
+        );
+      }
+      return (detail?.toString() ?? 'Unknown error', null);
+    }
+    if (data is String) return (data, null);
+    return ('Unknown error', null);
   }
 }
 

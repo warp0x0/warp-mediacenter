@@ -181,6 +181,13 @@ def _raise_for_envelope(result: Dict[str, Any], *, default_status: int = 502) ->
     )
 
 
+def _category_action(record: PluginRecord, suffix: str) -> str:
+    """Custom-auth and account actions are namespaced by the plugin's category
+    (``tracker.auth.start``, ``resolver.auth.start``, ...)."""
+
+    return f"{record.category}.{suffix}"
+
+
 def _auth_state(record: PluginRecord) -> Dict[str, Any]:
     """Auth status for a plugin, whoever owns the flow."""
 
@@ -189,7 +196,7 @@ def _auth_state(record: PluginRecord) -> Dict[str, Any]:
         return {"required": False, "connected": True}
 
     if manifest.auth.is_custom:
-        result = _manager().execute(record.plugin_id, "tracker.auth.status")
+        result = _manager().execute(record.plugin_id, _category_action(record, "auth.status"))
         if not is_ok(result):
             return {"required": True, "connected": False, "status": error_code(result)}
         return {"required": True, **response_data(result)}
@@ -580,7 +587,7 @@ def auth_start(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     authenticator = _authenticator(record)
     if authenticator is None:
-        result = _manager().execute(plugin_id, "tracker.auth.start")
+        result = _manager().execute(plugin_id, _category_action(record, "auth.start"))
         _raise_for_envelope(result)
         return response_data(result)
 
@@ -610,7 +617,7 @@ def auth_poll(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     authenticator = _authenticator(record)
     if authenticator is None:
-        result = _manager().execute(plugin_id, "tracker.auth.poll")
+        result = _manager().execute(plugin_id, _category_action(record, "auth.poll"))
         _raise_for_envelope(result)
         return response_data(result)
     return authenticator.status()
@@ -621,7 +628,7 @@ def auth_clear(plugin_id: str) -> Dict[str, Any]:
     record = _require(plugin_id)
     authenticator = _authenticator(record)
     if authenticator is None:
-        result = _manager().execute(plugin_id, "tracker.auth.clear")
+        result = _manager().execute(plugin_id, _category_action(record, "auth.clear"))
         _raise_for_envelope(result)
         return response_data(result)
 
@@ -631,8 +638,8 @@ def auth_clear(plugin_id: str) -> Dict[str, Any]:
 
 @router.get("/{plugin_id}/account")
 def plugin_account(plugin_id: str) -> Dict[str, Any]:
-    _require(plugin_id)
-    result = _manager().execute(plugin_id, "tracker.account")
+    record = _require(plugin_id)
+    result = _manager().execute(plugin_id, _category_action(record, "account"))
     _raise_for_envelope(result)
     return response_data(result)
 

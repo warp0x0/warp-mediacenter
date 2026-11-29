@@ -17,21 +17,21 @@ from typing import Optional
 from warp_mediacenter.backend.common.logging import get_logger, init_logging
 from warp_mediacenter.backend.api.app import create_app
 from warp_mediacenter.backend.api.middleware import init_container, ServiceContainer
-from warp_mediacenter.backend.api.routes.torrent import set_orchestrator
 from warp_mediacenter.backend.api.routes.scrobble import set_trakt_manager as set_scrobble_trakt
 from warp_mediacenter.backend.api.routes.subtitles import set_subtitle_service
 from warp_mediacenter.backend.api.routes.trakt import set_trakt_manager as set_trakt_route
-from warp_mediacenter.backend.api.routes.debrid import set_debrid_client
 from warp_mediacenter.backend.information_handlers.providers import InformationProviders
 from warp_mediacenter.backend.information_handlers.trakt_manager import TraktManager
 from warp_mediacenter.backend.information_handlers.torrent_search import TorrentSearchService
-from warp_mediacenter.backend.player.debrid.client import RealDebridClient
 from warp_mediacenter.backend.player.preload_session_manager import PreloadSessionManager
 from warp_mediacenter.backend.player.subtitles.service import SubtitleService
-from warp_mediacenter.backend.player.torrent_stream import TorrentStreamOrchestrator
 from warp_mediacenter.backend.plugins import PluginManager, PluginRegistry
 from warp_mediacenter.backend.plugins.host import PluginHost
-from warp_mediacenter.backend.plugins.services import CatalogService, TrackerService
+from warp_mediacenter.backend.plugins.services import (
+    CatalogService,
+    ResolverService,
+    TrackerService,
+)
 from warp_mediacenter.config.settings import get_settings
 
 log = get_logger(__name__)
@@ -56,12 +56,8 @@ def _init_services() -> ServiceContainer:
     except Exception as exc:
         log.warning("trakt_manager_failed: %s", exc)
 
-    # RealDebrid client
-    debrid_client = RealDebridClient()
-    log.info("realdebrid_client_initialized")
-
     # Torrent search service
-    torrent_search = TorrentSearchService(debrid_client=debrid_client)
+    torrent_search = TorrentSearchService()
     log.info("torrent_search_service_initialized")
 
     # Subtitle service
@@ -70,13 +66,6 @@ def _init_services() -> ServiceContainer:
 
     # Buffered preload session manager for thin-client/Tauri flow
     preload_session_manager = PreloadSessionManager()
-
-    # Torrent stream orchestrator
-    torrent_orchestrator = TorrentStreamOrchestrator(
-        search_service=torrent_search,
-        debrid_client=debrid_client,
-    )
-    log.info("torrent_orchestrator_initialized")
 
     # Plugin system.  The tracker facade falls back to the built-in Trakt
     # integration whenever no tracker plugin is enabled, so wiring it in changes
@@ -101,6 +90,9 @@ def _init_services() -> ServiceContainer:
     # scrobble has to reach in and drop those pools too — otherwise the row
     # keeps serving its pre-watch window until the pool ages out (daily).
     tracker_service.attach_catalog(catalog_service)
+    # Resolvers (debrid services) are plugins only; with none enabled, search
+    # still works and resolving reports "no resolver".
+    resolver_service = ResolverService(manager=plugin_manager, registry=plugin_registry)
     log.info(
         "plugin_system_initialized",
         installed=len(plugin_registry.all()),
@@ -110,8 +102,6 @@ def _init_services() -> ServiceContainer:
 
     # Wire into service container
     container = init_container(
-        torrent_orchestrator=torrent_orchestrator,
-        debrid_client=debrid_client,
         preload_session_manager=preload_session_manager,
         subtitle_service=subtitle_service,
         trakt_manager=trakt_manager,
@@ -121,14 +111,13 @@ def _init_services() -> ServiceContainer:
         plugin_manager=plugin_manager,
         tracker_service=tracker_service,
         catalog_service=catalog_service,
+        resolver_service=resolver_service,
     )
 
     # Wire into route modules (for backward compatibility with module-level globals)
-    set_orchestrator(torrent_orchestrator)
     set_scrobble_trakt(trakt_manager) if trakt_manager else None
     set_subtitle_service(subtitle_service)
     set_trakt_route(trakt_manager) if trakt_manager else None
-    set_debrid_client(debrid_client)
 
     log.info("all_services_wired")
     return container

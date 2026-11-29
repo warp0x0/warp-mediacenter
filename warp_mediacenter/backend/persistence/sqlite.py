@@ -14,7 +14,7 @@ from warp_mediacenter.config.settings import get_database_path
 
 log = get_logger(__name__)
 
-_SCHEMA_VERSION = 7
+_SCHEMA_VERSION = 8
 
 
 def _resolve_path(path: Optional[Path]) -> Path:
@@ -81,6 +81,8 @@ def migrate(connection: sqlite3.Connection) -> None:
         _apply_v6(connection)
     if current < 7:
         _apply_v7(connection)
+    if current < 8:
+        _apply_v8(connection)
 
     connection.execute(
         "INSERT OR REPLACE INTO schema_version (version) VALUES (?)",
@@ -349,6 +351,21 @@ def _apply_v7(connection: sqlite3.Connection) -> None:
             updated_at TEXT NOT NULL,
             PRIMARY KEY (plugin_id, k)
         );
+        """
+    )
+
+
+def _apply_v8(connection: sqlite3.Connection) -> None:
+    """Drop the host-side magnet → debrid torrent map.
+
+    Resolving moved into resolver plugins, which keep their own mapping in
+    their own ``plugin_*`` tables; nothing in the host reads this one anymore.
+    """
+
+    connection.executescript(
+        """
+        DROP INDEX IF EXISTS idx_debrid_magnet_created;
+        DROP TABLE IF EXISTS debrid_magnet_map;
         """
     )
 
@@ -1241,41 +1258,6 @@ def clear_all_torrent_cache(connection: sqlite3.Connection) -> int:
     return cursor.rowcount
 
 
-# ------------------------------------------------------------------
-# Debrid magnet map operations
-# ------------------------------------------------------------------
-
-def upsert_debrid_magnet_map(
-    connection: sqlite3.Connection,
-    magnet_hash: str,
-    torrent_id: str,
-) -> None:
-    """Store or update magnet hash to RealDebrid torrent_id mapping."""
-    now = _utcnow()
-    connection.execute(
-        """
-        INSERT INTO debrid_magnet_map (magnet_hash, torrent_id, created_at)
-        VALUES (?, ?, ?)
-        ON CONFLICT(magnet_hash) DO UPDATE SET
-            torrent_id=excluded.torrent_id,
-            created_at=excluded.created_at
-        """,
-        (magnet_hash, torrent_id, now),
-    )
-
-
-def get_debrid_torrent_id(
-    connection: sqlite3.Connection,
-    magnet_hash: str,
-) -> Optional[str]:
-    """Return RealDebrid torrent_id for a magnet hash, if mapped."""
-    row = connection.execute(
-        "SELECT torrent_id FROM debrid_magnet_map WHERE magnet_hash = ?",
-        (magnet_hash,),
-    ).fetchone()
-    return row["torrent_id"] if row else None
-
-
 def _utcnow() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -1434,8 +1416,6 @@ __all__ = [
     "cache_torrent_search",
     "get_cached_torrent_search",
     "clear_expired_torrent_cache",
-    "upsert_debrid_magnet_map",
-    "get_debrid_torrent_id",
     "upsert_collection_item",
     "remove_collection_item",
     "is_in_collection",

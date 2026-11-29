@@ -71,7 +71,6 @@ abstract class ProvidersResponse with _$ProvidersResponse {
   const factory ProvidersResponse({
     required ProviderStatus tmdb,
     required ProviderStatus trakt,
-    required ProviderStatus realdebrid,
     required ProviderStatus torrentApi,
   }) = _ProvidersResponse;
 

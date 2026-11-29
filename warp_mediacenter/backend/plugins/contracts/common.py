@@ -17,6 +17,7 @@ from typing import Any, Dict, Mapping, Optional
 
 CATEGORY_TRACKER = "tracker"
 CATEGORY_PROVIDER = "provider"
+CATEGORY_RESOLVER = "resolver"
 CATEGORY_CATALOG = "catalog"
 CATEGORY_SKIN = "skin"
 
@@ -49,8 +50,14 @@ PLUGIN_CATEGORIES: tuple[PluginCategory, ...] = (
     PluginCategory(
         id=CATEGORY_PROVIDER,
         label="Providers",
-        description="Source and resolve playable streams.",
+        description="Find sources: torrent indexers and link providers.",
         exclusive=False,
+    ),
+    PluginCategory(
+        id=CATEGORY_RESOLVER,
+        label="Resolvers",
+        description="Turn a torrent into a streamable link (debrid services).",
+        exclusive=True,
     ),
     PluginCategory(
         id=CATEGORY_CATALOG,
@@ -100,6 +107,10 @@ class ErrorCode:
     NOT_FOUND = "not_found"
     UPSTREAM_ERROR = "upstream_error"
     INTERNAL_ERROR = "internal_error"
+    #: A resolver refused this content (legal/copyright block, infringing file).
+    CONTENT_BLOCKED = "content_blocked"
+    #: The account behind a plugin lacks the plan this needs (expired, locked).
+    SUBSCRIPTION_REQUIRED = "subscription_required"
 
 
 #: Error code -> HTTP status.  Routes that need different handling for a code
@@ -116,6 +127,8 @@ ERROR_HTTP_STATUS: Dict[str, int] = {
     ErrorCode.NOT_FOUND: 404,
     ErrorCode.UPSTREAM_ERROR: 502,
     ErrorCode.INTERNAL_ERROR: 500,
+    ErrorCode.CONTENT_BLOCKED: 422,
+    ErrorCode.SUBSCRIPTION_REQUIRED: 402,
 }
 
 
@@ -424,6 +437,7 @@ class MediaRef:
 __all__ = [
     "CATEGORY_CATALOG",
     "CATEGORY_PROVIDER",
+    "CATEGORY_RESOLVER",
     "CATEGORY_SKIN",
     "CATEGORY_TRACKER",
     "ERROR_HTTP_STATUS",
