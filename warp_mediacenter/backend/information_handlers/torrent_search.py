@@ -98,6 +98,43 @@ def _parse_size_bytes(size_str: str) -> int:
     return int(value * multipliers.get(unit, 1))
 
 
+def _parse_count(value: Any) -> int:
+    """Seeder/leecher count from a site string such as ``"12,646"``."""
+    digits = re.sub(r"[^\d]", "", str(value or ""))
+    return int(digits) if digits else 0
+
+
+def _flatten_nested(raw_results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Expand YTS movie rows (torrents nested per quality) into torrent rows."""
+    rows: List[Dict[str, Any]] = []
+    for item in raw_results:
+        nested = item.get("torrents")
+        if item.get("magnet") or not isinstance(nested, list):
+            rows.append(item)
+            continue
+        title = item.get("name", "")
+        for torrent in nested:
+            if not isinstance(torrent, dict) or not torrent.get("magnet"):
+                continue
+            label = " ".join(
+                part for part in (torrent.get("quality"), torrent.get("type")) if part
+            )
+            rows.append(
+                {
+                    "name": f"{title} {label} YTS".strip(),
+                    "magnet": torrent["magnet"],
+                    "hash": torrent.get("hash", ""),
+                    "size": torrent.get("size", "0"),
+                    "seeders": torrent.get("seeders", 0),
+                    "leechers": torrent.get("leechers", 0),
+                    "source": item.get("source", "yts"),
+                    "uploader": "YTS",
+                    "date": item.get("date", ""),
+                }
+            )
+    return rows
+
+
 def _extract_quality(name: str) -> str:
     """Extract resolution tag from torrent name.
 
@@ -323,6 +360,8 @@ class TorrentSearchService:
             resp = requests.get(url, params=params, headers=headers, timeout=30)
             resp.raise_for_status()
             data = resp.json()
+            if data.get("failed_sites"):
+                log.warning("torrent_sites_failed", query=query, sites=data["failed_sites"])
             return data.get("data", [])
         except requests.exceptions.ConnectionError:
             log.error("torrent_api_unreachable", url=url)
@@ -337,24 +376,22 @@ class TorrentSearchService:
     def _parse_results(
         self, raw_results: List[Dict[str, Any]], query: str
     ) -> List[TorrentResult]:
-        """Parse raw API response into TorrentResult objects."""
+        """Parse raw API response into TorrentResult objects.
+
+        YTS rows are movies with their torrents nested under ``torrents``;
+        those are flattened into one row per torrent. Several sources index
+        the same torrent, so only the best-seeded row per info hash is kept.
+        """
         results: List[TorrentResult] = []
-        for item in raw_results:
+        by_hash: Dict[str, int] = {}
+        for item in _flatten_nested(raw_results):
             name = item.get("name", "")
             magnet = item.get("magnet", "")
             if not name or not magnet:
                 continue
 
-            seeders_str = str(item.get("seeders", "0"))
-            leechers_str = str(item.get("leechers", "0"))
-            try:
-                seeders = int(seeders_str)
-            except (ValueError, TypeError):
-                seeders = 0
-            try:
-                leechers = int(leechers_str)
-            except (ValueError, TypeError):
-                leechers = 0
+            seeders = _parse_count(item.get("seeders"))
+            leechers = _parse_count(item.get("leechers"))
 
             size_str = item.get("size", "0")
             size_bytes = _parse_size_bytes(size_str)
@@ -373,6 +410,14 @@ class TorrentSearchService:
                 uploader=item.get("uploader", ""),
                 date=item.get("date", ""),
             )
+            key = (result.hash or "").strip().lower()
+            if key and key in by_hash:
+                kept = results[by_hash[key]]
+                if result.seeders > kept.seeders:
+                    results[by_hash[key]] = result
+                continue
+            if key:
+                by_hash[key] = len(results)
             results.append(result)
 
         return results

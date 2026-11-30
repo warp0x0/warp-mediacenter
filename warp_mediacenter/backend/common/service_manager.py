@@ -150,14 +150,20 @@ class TorrentApiPyManager(ServiceManager):
             if p.exists() and p.is_file():
                 return str(p)
 
-        # 2. Sibling directory relative to warp-mediacenter project
+        # 2. torr-quest symlinked into the project, or checked out beside it
+        #    (Torrent-Api-py is the fork it replaced).
         project_root = Path(__file__).resolve().parents[3]
-        sibling_main = project_root / "Torrent-Api-py" / "main.py"
-        if sibling_main.exists() and sibling_main.is_file():
-            return str(sibling_main)
+        for sibling_main in (
+            project_root / "torr-quest" / "main.py",
+            project_root.parent / "torr-quest" / "main.py",
+            project_root / "Torrent-Api-py" / "main.py",
+        ):
+            if sibling_main.exists() and sibling_main.is_file():
+                return str(sibling_main)
 
         # 3. Common locations
         candidates = [
+            str(Path.home() / "torr-quest" / "main.py"),
             str(Path.home() / "Torrent-Api-py" / "main.py"),
             str(Path.home() / "torrent-api-py" / "main.py"),
             "/opt/torrent-api-py/main.py",

@@ -4,7 +4,7 @@
 
 - `warp_mediacenter/` is the Python backend/runtime package; there is no `pyproject.toml` or `setup.py`, so run Python module commands from the repo root.
 - `flutter_client/` is the only client. Shipped targets are macOS and Android TV; the iOS/Windows/Linux runners are kept but not built.
-- `Torrent-Api-py/` is a nested git repo with its own `AGENTS.md`; read it before editing there. Root `warp-startup` can launch its `main.py`.
+- `torr-quest/` is a symlink to the sibling torr-quest repo (the torrent search server; replaced the Torrent-Api-py fork), with its own `AGENTS.md`; read it before editing there. Root `warp-startup` can launch its `main.py`.
 - Root `.gitignore` ignores `.claude/`, `*.code-workspace`, root `Resources/`, and `warp-mediacenter-client/`; do not treat those as tracked app code unless asked.
 
 ## Commands
@@ -13,7 +13,7 @@
 - Backend startup smoke: `python -m warp_mediacenter.warpmc_startup`
 - CLI discovery: `python -m warp_mediacenter.cli.media --help` and `python -m warp_mediacenter.cli.admin --help`
 - Full API server with services wired: `python -m warp_mediacenter.cli.media serve --host 0.0.0.0 --port 8000`
-- API + Torrent-API-Py: `python -m warp_mediacenter.cli.media warp-startup --port 8000 --torrent-port 8009`
+- API + torr-quest: `python -m warp_mediacenter.cli.media warp-startup --port 8000 --torrent-port 8009`
 - Player API contract smoke: `python scripts/phase6_contract_smoke.py`; it imports `httpx`, which is not in root `requirements.txt`.
 - Catalog HTTP smoke, with API already running: `python scripts/catalog_smoke.py --base http://localhost:8000 [--source ID]`; this exercises rows the way the Flutter client fetches them.
 - Python focused verification: `python -m py_compile <changed .py files>` plus the relevant CLI/API smoke; there is no pytest config, Python linter, mypy config, pre-commit, or CI workflow.
@@ -30,7 +30,7 @@
 - Use `InformationProviders` (`warp_mediacenter/backend/information_handlers/providers.py`) as the TMDb/Trakt/public-archives facade; Trakt can be unavailable while other providers still work.
 - Normalized media types/models live in `warp_mediacenter/backend/information_handlers/models.py`; avoid returning raw provider payloads from new API surfaces unless an existing route already does.
 - Playback is client-owned. Backend player routes should stay limited to preload sessions, loopback stream proxying, subtitle search/download/file serving, and scrobble endpoints.
-- Torrent search depends on Torrent-API-Py. Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate it; code does not read `TORRENT_API_EXECUTABLE`.
+- Torrent search depends on torr-quest (`/api/v1/all/search`). Use `--torrent-executable` or `TORRENT_API_MAIN_PATH` to locate it; code does not read `TORRENT_API_EXECUTABLE`.
 - Debrid services are **resolver plugins only** (exclusive `resolver` category, `docs/plugins/resolver.md`); the base app must stay free of any specific debrid service's code, names or credentials. Routes: `/api/v1/torrent/{search,resolve,status,stream}` via `ResolverService`.
 - Plugins require a `plugin.json`; entrypoints must be `module:function` (`warp_mediacenter/backend/plugins/manifest.py`).
 
